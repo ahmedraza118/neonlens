@@ -7,7 +7,9 @@ import { type Locale, locales, otherLocale } from '@/i18n/config'
 import { getRequestLocale } from '@/i18n/server'
 import type { Location, Post, Project, Service, SiteSetting, Team, Testimonial } from '@/payload-types'
 
+import { type GalleryItem, galleryItems } from './gallery'
 import { getPayloadClient } from './payload'
+import { populated } from './populated'
 
 export { asMedia, populated } from './populated'
 
@@ -179,10 +181,10 @@ export function aggregateRating(testimonials: Testimonial[]) {
  * never sees empty pages. They come back on their own once content is published in /admin.
  */
 export const getContentPresence = cache(async () => {
-  const [settings, projects, posts, testimonials, team] = await Promise.all([getSettings(), getProjects(), getPosts(1), getTestimonials(), getTeam()])
+  const [settings, projects, posts, testimonials, team, gallery] = await Promise.all([getSettings(), getProjects(), getPosts(1), getTestimonials(), getTeam(), getGalleryItems()])
   return {
     team: team.length > 0,
-    portfolio: projects.length > 0,
+    portfolio: projects.length > 0 || gallery.length > 0,
     blog: posts.length > 0,
     reviews: testimonials.length > 0 || Boolean(settings.googleRating?.value && settings.googleRating.count),
   }
@@ -208,3 +210,23 @@ export const getTeam = cache(async (filter: TeamFilter = {}): Promise<Team[]> =>
 })
 
 export const getTeamMember = cache(async (slug: string): Promise<Team | null> => findBySlug('team', slug, 1, undefined, [VISIBLE]))
+
+/**
+ * Every published photo and video, for the portfolio gallery: each service's gallery first, then the
+ * photos of that service's projects, in service order. Each item's `section` is the service slug.
+ */
+export const getGalleryItems = cache(async (locale?: Locale): Promise<GalleryItem[]> => {
+  const [services, projects] = await Promise.all([getServices(locale), getProjects({ locale })])
+  return galleryItems(
+    services.flatMap((s) => [
+      ...(s.gallery ?? []).map((media) => ({ media, section: s.slug ?? null, label: s.title })),
+      // Uploaded films (video field, "upload" provider) belong in the gallery's Video section too.
+      ...(s.video?.provider === 'upload' ? [{ media: s.video.file, section: s.slug ?? null, label: s.title }] : []),
+      ...projects
+        .filter((p) => populated<Service>(p.service)?.id === s.id || p.service === s.id)
+        .flatMap((p) =>
+          [p.coverImage, ...(p.gallery ?? []), ...(p.video?.provider === 'upload' ? [p.video.file] : [])].map((media) => ({ media, section: s.slug ?? null, label: p.title || s.title })),
+        ),
+    ]),
+  )
+})

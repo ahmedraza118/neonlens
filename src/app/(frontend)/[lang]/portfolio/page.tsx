@@ -3,21 +3,23 @@ import Link from 'next/link'
 
 import { Breadcrumbs } from '@/components/Breadcrumbs'
 import { ProjectCard } from '@/components/Cards'
+import { Gallery } from '@/components/Gallery'
 import { InquirySection } from '@/components/InquirySection'
 import { SectionHeading } from '@/components/SectionHeading'
 import { fmt } from '@/i18n/config'
 import { localeFromParams } from '@/i18n/server'
-import { getContentPresence, getProjects, getService, getServices, getSettings } from '@/lib/queries'
+import { getContentPresence, getGalleryItems, getProjects, getService, getServices, getSettings, populated } from '@/lib/queries'
 import { buildMetadata } from '@/lib/seo'
 import { cn } from '@/lib/utils'
+import type { Service } from '@/payload-types'
 
 export const revalidate = 3600
 
-type Props = { params: Promise<{ lang: string }>; searchParams: Promise<{ service?: string }> }
+type Props = { params: Promise<{ lang: string }>; searchParams: Promise<{ service?: string; type?: string }> }
 
 export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
   const { lang, t } = await localeFromParams(params)
-  const { service } = await searchParams
+  const { service, type } = await searchParams
   const [settings, presence] = await Promise.all([getSettings(), getContentPresence()])
   return buildMetadata({
     title: t.portfolio.metaTitle,
@@ -25,53 +27,95 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
     path: '/portfolio',
     lang,
     // Filtered views are variations of the same page; keep them out of the index.
-    noIndexFollow: Boolean(service) || !presence.portfolio,
+    noIndexFollow: Boolean(service || type) || !presence.portfolio,
   })
 }
 
+/**
+ * The portfolio is the one place to see the work: a gallery split into sections (one per service,
+ * plus Video), then the full project stories. New visitors pick a category instead of scrolling
+ * one long mixed wall of photos.
+ */
 export default async function PortfolioPage({ params, searchParams }: Props) {
-  const { t, href } = await localeFromParams(params)
-  const { service: filter } = await searchParams
-  const services = await getServices()
+  const { lang, t, href } = await localeFromParams(params)
+  const { service: filter, type } = await searchParams
+  const [services, allItems, allProjects] = await Promise.all([getServices(), getGalleryItems(lang), getProjects()])
   // The slug in the URL may be the other language's, after using the language switcher.
   const active = filter ? await getService(filter) : null
-  const projects = await getProjects({ serviceId: active?.id })
+  const videoOnly = type === 'video' && !active
+
+  const projectService = (p: (typeof allProjects)[number]) => populated<Service>(p.service)?.id ?? p.service
+  // Only sections that have something to show: an empty tab would be a dead end.
+  const sections = services.filter((s) => allItems.some((i) => i.section === s.slug) || allProjects.some((p) => projectService(p) === s.id))
+  const hasVideo = allItems.some((i) => i.kind === 'video')
+
+  const items = videoOnly ? allItems.filter((i) => i.kind === 'video') : active ? allItems.filter((i) => i.section === active.slug) : allItems
+  const projects = videoOnly ? [] : active ? allProjects.filter((p) => projectService(p) === active.id) : allProjects
+
+  const tab = (isActive: boolean) =>
+    cn(
+      'shrink-0 rounded-full border px-4 py-2 text-sm whitespace-nowrap transition-colors',
+      isActive ? 'border-accent bg-accent text-white' : 'border-line bg-surface text-muted hover:border-accent/50 hover:text-fg',
+    )
 
   return (
     <>
-      <section className="container-x pt-12 pb-24">
+      <section className="container-x pt-12 pb-20">
         <Breadcrumbs items={[{ name: t.nav.portfolio, path: '/portfolio' }]} />
         <div className="mt-8">
           <SectionHeading as="h1" eyebrow={t.portfolio.eyebrow} title={t.portfolio.title}>
             {t.portfolio.intro}
           </SectionHeading>
         </div>
-        <nav aria-label={t.portfolio.filter} className="mb-10 flex flex-wrap gap-2">
-          <Link href={href('/portfolio')} scroll={false} className={cn('rounded-full border px-4 py-2 text-sm', !active ? 'border-accent bg-accent/10' : 'border-line text-muted hover:text-fg')}>
-            {t.portfolio.all}
-          </Link>
-          {services.map((s) => (
-            <Link
-              key={s.id}
-              href={href(`/portfolio?service=${s.slug}`)}
-              scroll={false}
-              className={cn('rounded-full border px-4 py-2 text-sm', active?.id === s.id ? 'border-accent bg-accent/10' : 'border-line text-muted hover:text-fg')}
-            >
-              {s.title}
+
+        {(sections.length > 1 || hasVideo) && (
+          <nav aria-label={t.gallery.sections} className="-mx-4 mb-8 flex gap-2 overflow-x-auto px-4 pb-2 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
+            <Link href={href('/portfolio')} scroll={false} aria-current={!active && !videoOnly ? 'page' : undefined} className={tab(!active && !videoOnly)}>
+              {t.gallery.all}
             </Link>
-          ))}
-        </nav>
-        {projects.length === 0 ? (
-          <p className="text-muted">{t.portfolio.empty}</p>
-        ) : (
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {projects.map((p, i) => (
-              <ProjectCard key={p.id} project={p} priority={i < 3} />
+            {sections.map((s) => (
+              <Link
+                key={s.id}
+                href={href(`/portfolio?service=${s.slug}`)}
+                scroll={false}
+                aria-current={active?.id === s.id ? 'page' : undefined}
+                className={tab(active?.id === s.id)}
+              >
+                {s.title}
+              </Link>
             ))}
-          </div>
+            {hasVideo && (
+              <Link href={href('/portfolio?type=video')} scroll={false} aria-current={videoOnly ? 'page' : undefined} className={tab(videoOnly)}>
+                {t.gallery.video}
+              </Link>
+            )}
+          </nav>
         )}
+
+        {items.length > 0 && (
+          <>
+            <p className="mb-4 text-sm text-muted">{items.length === 1 ? t.gallery.countOne : fmt(t.gallery.count, { n: items.length })}</p>
+            {/* key: switching tabs starts the new section from its first photos. */}
+            <Gallery key={`${active?.id ?? 'all'}-${videoOnly}`} items={items} initial={16} />
+          </>
+        )}
+
+        {items.length === 0 && projects.length === 0 && <p className="text-muted">{t.portfolio.empty}</p>}
       </section>
-      <InquirySection />
+
+      {projects.length > 0 && (
+        <section className="border-t border-line bg-surface-2/50 py-20">
+          <div className="container-x">
+            <SectionHeading eyebrow={t.portfolio.storiesEyebrow} title={t.portfolio.storiesTitle} />
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {projects.map((p, i) => (
+                <ProjectCard key={p.id} project={p} priority={items.length === 0 && i < 3} />
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+      <InquirySection defaultService={active?.title} />
     </>
   )
 }

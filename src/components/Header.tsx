@@ -15,7 +15,7 @@ export function Header({ businessName, phone, presence }: { businessName: string
         {t.nav.skip}
       </a>
       <div className="container-x flex h-16 items-center justify-between gap-3 sm:gap-6">
-        <Link href={href('/')} className="flex min-w-0 items-center gap-2 text-[15px] font-bold tracking-tight min-[400px]:text-base sm:text-lg">
+        <Link href={href('/')} className="flex min-h-11 min-w-0 items-center gap-2 text-[15px] font-bold tracking-tight min-[400px]:text-base sm:text-lg">
           <span aria-hidden className="h-2.5 w-2.5 shrink-0 rounded-full bg-accent" />
           <span className="truncate">{businessName}</span>
         </Link>

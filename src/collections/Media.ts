@@ -2,6 +2,7 @@ import path from 'path'
 import type { CollectionBeforeOperationHook, CollectionConfig } from 'payload'
 
 import { anyone, isAdmin } from '@/lib/access'
+import { isClientUpload } from '@/lib/unique-client-uploads'
 import { isGenericFilename, slugify } from '@/lib/utils'
 
 /**
@@ -11,6 +12,9 @@ import { isGenericFilename, slugify } from '@/lib/utils'
 const descriptiveFilename: CollectionBeforeOperationHook = ({ args, operation, req }) => {
   if (operation !== 'create' && operation !== 'update') return args
   const file = req.file
+  // A browser upload is already stored under its final name: renaming it here would point the
+  // record at a file that does not exist.
+  if (isClientUpload(req)) return args
   const data = (args as { data?: Record<string, unknown> }).data
   const alt = (data?.alt as string | undefined) ?? (req.data?.alt as string | undefined)
   if (file && alt && isGenericFilename(file.name)) {
@@ -41,7 +45,7 @@ export const Media: CollectionConfig = {
     useAsTitle: 'alt',
     defaultColumns: ['filename', 'alt', 'mimeType', 'tags'],
     description:
-      'Upload photos at full resolution (JPEG/PNG/WebP/AVIF/HEIC, any size) and videos (MP4 H.264 or WebM; MP4 H.265 for 4K). Originals are kept untouched; the site serves sharp, right-sized versions to each screen automatically.',
+      'Photos: JPEG, 2400–4000 px on the long side, under 15 MB (the site makes small, fast copies for every screen automatically). Videos: MP4 (H.264), 1080p, under 100 MB and ideally under 1 minute; for longer films use YouTube or Mux in a page\'s video field. Always write the alt text: what is in the photo and where.',
   },
   access: { read: anyone, create: isAdmin, update: isAdmin, delete: isAdmin },
   hooks: { beforeOperation: [descriptiveFilename], beforeChange: blurPlaceholder },

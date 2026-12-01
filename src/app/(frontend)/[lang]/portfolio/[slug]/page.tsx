@@ -13,9 +13,11 @@ import { VideoPlayer } from '@/components/VideoPlayer'
 import { fmt, toLocale } from '@/i18n/config'
 import { localeFromParams } from '@/i18n/server'
 import { projectSchema, videoSchema } from '@/lib/jsonld'
+import { Gallery } from '@/components/Gallery'
 import { CrewCredit } from '@/components/Team'
 import { getProject, getProjects, getSlugs, populated } from '@/lib/queries'
 import { buildMetadata, localizedPaths } from '@/lib/seo'
+import { galleryItems } from '@/lib/gallery'
 import { formatDate, PROSE } from '@/lib/utils'
 import type { Location, Media as MediaDoc, Service, Testimonial } from '@/payload-types'
 
@@ -57,7 +59,7 @@ export default async function ProjectPage({ params }: Props) {
   const service = populated<Service>(project.service)
   const location = populated<Location>(project.location)
   const testimonial = populated<Testimonial>(project.testimonial)
-  const gallery = (project.gallery ?? []).map((m) => populated<MediaDoc>(m)).filter((m): m is MediaDoc => !!m)
+  const gallery = galleryItems((project.gallery ?? []).map((media) => ({ media, label: project.title })))
   const related = service ? await getProjects({ serviceId: service.id, exclude: project.id, limit: 3 }) : []
 
   const facts: Array<[string, string | null | undefined]> = [
@@ -138,14 +140,7 @@ export default async function ProjectPage({ params }: Props) {
 
         {gallery.length > 0 && (
           <section className="container-x py-12" aria-label={t.portfolio.gallery}>
-            <div className="columns-1 gap-4 sm:columns-2 lg:columns-3">
-              {gallery.map((m) => (
-                <figure key={m.id} className="mb-4 break-inside-avoid overflow-hidden rounded-xl">
-                  <Media media={m} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" quality={90} className="h-auto w-full" />
-                  {m.caption && <figcaption className="mt-2 text-xs text-muted">{m.caption}</figcaption>}
-                </figure>
-              ))}
-            </div>
+            <Gallery items={gallery} initial={12} />
           </section>
         )}
 

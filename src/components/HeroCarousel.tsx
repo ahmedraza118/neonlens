@@ -219,7 +219,7 @@ export function HeroCarousel({ heading, slides, intervalSeconds }: Props) {
             className="mt-6 flex items-center justify-between gap-2 sm:gap-3 lg:absolute lg:top-8 lg:right-8 lg:mt-0 lg:justify-end"
           >
             {/* One short progress bar per service; the active one fills up. */}
-            <ol aria-label={t.hero.services} className="flex min-w-0 items-center gap-0.5 rounded-full bg-black/30 px-2 py-2.5 backdrop-blur-md sm:gap-1.5 sm:px-3">
+            <ol aria-label={t.hero.services} className="flex min-w-0 items-center gap-0 rounded-full bg-black/30 px-1.5 py-2.5 backdrop-blur-md sm:gap-1.5 sm:px-3">
               {slides.map((slide, i) => {
                 const active = i === index
                 return (
@@ -229,7 +229,7 @@ export function HeroCarousel({ heading, slides, intervalSeconds }: Props) {
                       onClick={() => go(i)}
                       aria-current={active ? 'true' : undefined}
                       aria-label={`${fmt(t.hero.slideOf, { n: i + 1, total: count })}: ${slide.eyebrow}`}
-                      className="group -my-2 block px-1 py-3.5 sm:px-1"
+                      className="group -my-2 flex min-w-7 justify-center px-1 py-3.5 sm:min-w-8"
                     >
                       <span className={cn('relative block h-1 overflow-hidden rounded-full bg-white/35 transition-all duration-500', active ? 'w-7 sm:w-12' : 'w-3 group-hover:bg-white/60 sm:w-4')}>
                         {active && (

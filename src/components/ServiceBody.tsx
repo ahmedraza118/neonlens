@@ -3,13 +3,13 @@ import Link from 'next/link'
 import { fmt } from '@/i18n/config'
 import { getI18n } from '@/i18n/server'
 import { getProjects, getTeam, getTestimonials } from '@/lib/queries'
-import { populated } from '@/lib/populated'
-import { formatMoney, isPlaceholderMedia } from '@/lib/utils'
-import type { Location, Media as MediaDoc, Service, SiteSetting } from '@/payload-types'
+import { galleryItems } from '@/lib/gallery'
+import { formatMoney } from '@/lib/utils'
+import type { Location, Service, SiteSetting } from '@/payload-types'
 
 import { ProjectCard, TestimonialCard } from './Cards'
 import { Faq } from './Faq'
-import { Media } from './Media'
+import { Gallery } from './Gallery'
 import { SectionHeading } from './SectionHeading'
 import { TeamSection } from './Team'
 import { VideoPlayer } from './VideoPlayer'
@@ -26,7 +26,7 @@ export async function ServiceBody({ service, settings, location }: { service: Se
   const projects = [...localProjects, ...allProjects.filter((p) => !localProjects.some((l) => l.id === p.id))].slice(0, 6)
   const faqs = [...(location?.faqs ?? []), ...(service.faqs ?? [])]
   // Real photos only: the launch placeholders never appear as a "gallery".
-  const gallery = (service.gallery ?? []).map((m) => populated<MediaDoc>(m)).filter((m): m is MediaDoc => Boolean(m) && !isPlaceholderMedia(m))
+  const gallery = galleryItems((service.gallery ?? []).map((media) => ({ media, label: location ? `${service.title}, ${location.name}` : service.title })))
   const { lang, t, href } = getI18n()
   const city = location?.name ?? ''
 
@@ -48,15 +48,13 @@ export async function ServiceBody({ service, settings, location }: { service: Se
 
       {gallery.length > 0 && (
         <section className="container-x py-12">
-          <SectionHeading eyebrow={t.services.galleryEyebrow} title={t.services.galleryTitle} />
-          {/* CSS columns keep every photo in its own proportions (portrait next to landscape). */}
-          <div className="columns-2 gap-3 sm:gap-4 lg:columns-3">
-            {gallery.map((m) => (
-              <div key={m.id} className="mb-3 break-inside-avoid overflow-hidden rounded-xl bg-surface-2 sm:mb-4 sm:rounded-2xl">
-                <Media media={m} quality={80} sizes="(min-width: 1024px) 33vw, 50vw" className="h-auto w-full" />
-              </div>
-            ))}
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <SectionHeading eyebrow={t.services.galleryEyebrow} title={t.services.galleryTitle} />
+            <Link href={href(`/portfolio?service=${service.slug}`)} className="btn-ghost -mt-6 mb-10 sm:mt-0 sm:mb-12 shrink-0">
+              {t.services.galleryAll}
+            </Link>
           </div>
+          <Gallery items={gallery} initial={8} />
         </section>
       )}
 

@@ -127,7 +127,7 @@ export function QuoteCalculator({
               step={0.5}
               value={hours}
               onChange={(e) => setHours(Number(e.target.value))}
-              className="mt-3 w-full accent-[var(--color-accent)]"
+              className="mt-1 h-10 w-full cursor-pointer accent-[var(--color-accent)]"
             />
             <div className="flex justify-between text-xs text-muted">
               <span>{rate.minHours}h</span>

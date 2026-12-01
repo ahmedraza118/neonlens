@@ -3,6 +3,7 @@ import path from 'path'
 import type { Access, CollectionBeforeOperationHook, CollectionConfig } from 'payload'
 
 import { galleryEntriesFromCookieHeader, validGalleryIds } from '@/lib/client-session'
+import { isClientUpload } from '@/lib/unique-client-uploads'
 
 /**
  * Private client photos. Not readable publicly: the visitor needs either an admin login or the
@@ -31,7 +32,9 @@ const readClientMedia: Access = async ({ req }) => {
  * names like "ana-mihai-001.jpg" could be guessed; a random suffix makes every URL a secret.
  */
 const randomFilename: CollectionBeforeOperationHook = ({ args, operation, req }) => {
-  if ((operation === 'create' || operation === 'update') && req.file) {
+  // Browser uploads got their random name before upload (uniqueClientUploads); renaming them here
+  // would point the record at a file that does not exist.
+  if ((operation === 'create' || operation === 'update') && req.file && !isClientUpload(req)) {
     const ext = path.extname(req.file.name).toLowerCase()
     const base = path.basename(req.file.name, path.extname(req.file.name)).slice(0, 60)
     req.file.name = `${base}-${randomBytes(12).toString('hex')}${ext}`

@@ -64,7 +64,7 @@ function DisciplineChips({ member, max = 3 }: { member: Team; max?: number }) {
   return (
     <p className="mb-2 flex flex-wrap gap-1.5">
       {disciplines.slice(0, max).map((d) => (
-        <span key={d} className="rounded-full bg-white/15 px-2.5 py-0.5 text-[11px] font-medium tracking-wide uppercase backdrop-blur-sm">
+        <span key={d} className="rounded-full bg-white/15 px-2.5 py-0.5 text-xs font-medium tracking-wide uppercase backdrop-blur-sm">
           {t.team.discipline[d]}
         </span>
       ))}
@@ -192,7 +192,7 @@ export function TeamSection({
           {intro}
         </SectionHeading>
         {showAllLink && (
-          <Link href={href('/team')} className="btn-ghost mb-12 shrink-0">
+          <Link href={href('/team')} className="btn-ghost -mt-6 mb-10 sm:mt-0 sm:mb-12 shrink-0">
             {t.team.seeAll}
           </Link>
         )}
@@ -280,7 +280,7 @@ export function CapabilityBoard({ capabilities }: { capabilities: Capability[] }
             <li key={c.key} className="flex flex-col rounded-2xl border border-white/10 bg-white/[0.04] p-5 transition hover:border-white/20 hover:bg-white/[0.07] sm:p-6">
               <div className="flex items-start justify-between gap-3">
                 <h3 className="text-lg leading-snug font-semibold">{c.name}</h3>
-                <span className="mt-1 shrink-0 text-[11px] font-semibold tracking-wide text-[#5eead4] uppercase">{t.team.levels[c.level]}</span>
+                <span className="mt-1 shrink-0 text-xs font-semibold tracking-wide text-[#5eead4] uppercase">{t.team.levels[c.level]}</span>
               </div>
               <div className="mt-4">
                 <SkillMeter level={c.level} tone="dark" label={`${c.name}: ${t.team.levels[c.level]}`} />
@@ -288,7 +288,7 @@ export function CapabilityBoard({ capabilities }: { capabilities: Capability[] }
               <div className="mt-auto flex items-center justify-between gap-3 pt-5">
                 <AvatarStack members={c.members} />
                 {c.service?.slug && (
-                  <Link href={href(`/services/${c.service.slug}`)} data-cta="team_capability_service" className="text-sm text-[#5eead4] hover:text-white">
+                  <Link href={href(`/services/${c.service.slug}`)} data-cta="team_capability_service" className="-my-2 inline-flex min-h-10 items-center text-sm text-[#5eead4] hover:text-white">
                     {t.team.seeService} <span aria-hidden>→</span>
                   </Link>
                 )}
@@ -334,7 +334,7 @@ export function SkillsDashboard({ member }: { member: Team }) {
               </div>
               <SkillMeter level={s.level} tone="dark" label={`${s.name}: ${t.team.levels[s.level]}`} />
               {service?.slug && (
-                <Link href={href(`/services/${service.slug}`)} data-cta="team_skill_service" className="mt-2.5 inline-flex items-center gap-1 text-sm text-[#5eead4] hover:text-white">
+                <Link href={href(`/services/${service.slug}`)} data-cta="team_skill_service" className="mt-1 inline-flex min-h-10 items-center gap-1 text-sm text-[#5eead4] hover:text-white">
                   {t.team.seeService} <span aria-hidden>→</span>
                 </Link>
               )}

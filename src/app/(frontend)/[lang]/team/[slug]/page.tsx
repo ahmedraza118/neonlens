@@ -80,7 +80,7 @@ export default async function TeamMemberPage({ params }: Props) {
             </div>
 
             <div className="min-w-0">
-              <Link href={href('/team')} className="eyebrow mb-4 inline-flex items-center gap-2 hover:text-accent-strong">
+              <Link href={href('/team')} className="eyebrow mb-2 inline-flex min-h-10 items-center gap-2 hover:text-accent-strong">
                 <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-accent" />
                 {fmt(t.team.memberEyebrow, { name: settings.businessName })}
               </Link>
@@ -186,7 +186,7 @@ export default async function TeamMemberPage({ params }: Props) {
           <div className="container-x">
             <div className="flex flex-wrap items-end justify-between gap-6">
               <SectionHeading eyebrow={t.team.sectionEyebrow} title={t.team.others} />
-              <Link href={href('/team')} className="btn-ghost mb-12">
+              <Link href={href('/team')} className="btn-ghost -mt-6 mb-10 sm:mt-0 sm:mb-12">
                 {t.team.seeAll}
               </Link>
             </div>

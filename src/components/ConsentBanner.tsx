@@ -75,7 +75,7 @@ export function ConsentBanner() {
 /** Footer link that reopens the banner. */
 export function ConsentSettingsButton({ label }: { label: string }) {
   return (
-    <button type="button" onClick={() => window.dispatchEvent(new Event(CONSENT_OPEN_EVENT))} className="hover:text-fg">
+    <button type="button" onClick={() => window.dispatchEvent(new Event(CONSENT_OPEN_EVENT))} className="-my-2 inline-flex min-h-10 items-center hover:text-fg">
       {label}
     </button>
   )

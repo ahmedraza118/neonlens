@@ -22,6 +22,7 @@ import { Services } from './collections/Services'
 import { Testimonials } from './collections/Testimonials'
 import { Team } from './collections/Team'
 import { Users } from './collections/Users'
+import { uniqueClientUploads } from './lib/unique-client-uploads'
 import { Availability } from './globals/Availability'
 import { Homepage } from './globals/Homepage'
 import { Pricing } from './globals/Pricing'
@@ -114,5 +115,7 @@ export default buildConfig({
       // migrations match production, where the Blob token is set.
       alwaysInsertFields: true,
     }),
+    // Must come after vercelBlobStorage: it wraps the browser-upload route that plugin adds.
+    uniqueClientUploads({ privateCollections: ['client-media'] }),
   ],
 })

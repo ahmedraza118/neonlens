@@ -127,7 +127,7 @@ export default async function HomePage({ params }: Props) {
         <section className="container-x py-24">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <SectionHeading eyebrow={t.home.workEyebrow} title={t.home.workTitle} />
-            <Link href={href('/portfolio')} className="btn-ghost mb-12">{t.common.allProjects}</Link>
+            <Link href={href('/portfolio')} className="btn-ghost -mt-6 mb-10 sm:mt-0 sm:mb-12">{t.common.allProjects}</Link>
           </div>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {projects.map((p) => (
@@ -192,7 +192,7 @@ export default async function HomePage({ params }: Props) {
         <section className="container-x py-24">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <SectionHeading eyebrow={t.home.reviewsEyebrow} title={t.home.reviewsTitle} />
-            <Link href={href('/reviews')} className="btn-ghost mb-12">{t.common.allReviews}</Link>
+            <Link href={href('/reviews')} className="btn-ghost -mt-6 mb-10 sm:mt-0 sm:mb-12">{t.common.allReviews}</Link>
           </div>
           <div className="grid gap-6 md:grid-cols-3">
             {testimonials.slice(0, 3).map((t) => (
