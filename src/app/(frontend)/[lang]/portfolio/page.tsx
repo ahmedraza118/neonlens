@@ -3,11 +3,12 @@ import Link from 'next/link'
 
 import { Breadcrumbs } from '@/components/Breadcrumbs'
 import { ProjectCard } from '@/components/Cards'
-import { Gallery } from '@/components/Gallery'
+import { Gallery, GroupedGallery } from '@/components/Gallery'
 import { InquirySection } from '@/components/InquirySection'
 import { SectionHeading } from '@/components/SectionHeading'
 import { fmt } from '@/i18n/config'
 import { localeFromParams } from '@/i18n/server'
+import { groupGalleryItems } from '@/lib/gallery'
 import { getContentPresence, getGalleryItems, getProjects, getService, getServices, getSettings, populated } from '@/lib/queries'
 import { buildMetadata } from '@/lib/seo'
 import { cn } from '@/lib/utils'
@@ -95,8 +96,18 @@ export default async function PortfolioPage({ params, searchParams }: Props) {
         {items.length > 0 && (
           <>
             <p className="mb-4 text-sm text-muted">{items.length === 1 ? t.gallery.countOne : fmt(t.gallery.count, { n: items.length })}</p>
-            {/* key: switching tabs starts the new section from its first photos. */}
-            <Gallery key={`${active?.id ?? 'all'}-${videoOnly}`} items={items} initial={16} />
+            {/* key: switching tabs starts the new section from its first photos. A picked service is
+                shown in its titled sections; "All" and "Video" stay one grid. */}
+            {active ? (
+              <GroupedGallery
+                key={active.id}
+                groups={groupGalleryItems(items, Object.fromEntries((active.gallerySections ?? []).map((g) => [g.title?.trim() ?? '', g.description])))}
+                initial={12}
+                headingLevel="h2"
+              />
+            ) : (
+              <Gallery key={`all-${videoOnly}`} items={items} initial={16} />
+            )}
           </>
         )}
 

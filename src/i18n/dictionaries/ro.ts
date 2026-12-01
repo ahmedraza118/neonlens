@@ -168,6 +168,7 @@ export const ro: Dictionary = {
     sections: 'Secțiuni galerie',
     count: '{n} fotografii și video-uri',
     countOne: '1 fotografie sau video',
+    more: 'Alte fotografii',
   },
   portfolio: {
     metaTitle: 'Portofoliu — nunți, branduri și evenimente',

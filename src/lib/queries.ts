@@ -7,7 +7,7 @@ import { type Locale, locales, otherLocale } from '@/i18n/config'
 import { getRequestLocale } from '@/i18n/server'
 import type { Location, Post, Project, Service, SiteSetting, Team, Testimonial } from '@/payload-types'
 
-import { type GalleryItem, galleryItems } from './gallery'
+import { type GalleryItem, galleryItems, serviceGalleryEntries } from './gallery'
 import { getPayloadClient } from './payload'
 import { populated } from './populated'
 
@@ -219,7 +219,7 @@ export const getGalleryItems = cache(async (locale?: Locale): Promise<GalleryIte
   const [services, projects] = await Promise.all([getServices(locale), getProjects({ locale })])
   return galleryItems(
     services.flatMap((s) => [
-      ...(s.gallery ?? []).map((media) => ({ media, section: s.slug ?? null, label: s.title })),
+      ...serviceGalleryEntries(s),
       // Uploaded films (video field, "upload" provider) belong in the gallery's Video section too.
       ...(s.video?.provider === 'upload' ? [{ media: s.video.file, section: s.slug ?? null, label: s.title }] : []),
       ...projects

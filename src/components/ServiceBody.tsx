@@ -3,13 +3,13 @@ import Link from 'next/link'
 import { fmt } from '@/i18n/config'
 import { getI18n } from '@/i18n/server'
 import { getProjects, getTeam, getTestimonials } from '@/lib/queries'
-import { galleryItems } from '@/lib/gallery'
+import { galleryItems, groupGalleryItems, serviceGalleryEntries } from '@/lib/gallery'
 import { formatMoney } from '@/lib/utils'
 import type { Location, Service, SiteSetting } from '@/payload-types'
 
 import { ProjectCard, TestimonialCard } from './Cards'
 import { Faq } from './Faq'
-import { Gallery } from './Gallery'
+import { GroupedGallery } from './Gallery'
 import { SectionHeading } from './SectionHeading'
 import { TeamSection } from './Team'
 import { VideoPlayer } from './VideoPlayer'
@@ -26,7 +26,8 @@ export async function ServiceBody({ service, settings, location }: { service: Se
   const projects = [...localProjects, ...allProjects.filter((p) => !localProjects.some((l) => l.id === p.id))].slice(0, 6)
   const faqs = [...(location?.faqs ?? []), ...(service.faqs ?? [])]
   // Real photos only: the launch placeholders never appear as a "gallery".
-  const gallery = galleryItems((service.gallery ?? []).map((media) => ({ media, label: location ? `${service.title}, ${location.name}` : service.title })))
+  const gallery = galleryItems(serviceGalleryEntries(service, location ? `${service.title}, ${location.name}` : service.title))
+  const galleryGroups = groupGalleryItems(gallery, Object.fromEntries((service.gallerySections ?? []).map((g) => [g.title?.trim() ?? '', g.description])))
   const { lang, t, href } = getI18n()
   const city = location?.name ?? ''
 
@@ -54,7 +55,7 @@ export async function ServiceBody({ service, settings, location }: { service: Se
               {t.services.galleryAll}
             </Link>
           </div>
-          <Gallery items={gallery} initial={8} />
+          <GroupedGallery groups={galleryGroups} initial={8} />
         </section>
       )}
 

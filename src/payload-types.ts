@@ -283,7 +283,27 @@ export interface Service {
   excerpt: string;
   heroImage: number | Media;
   /**
-   * Your best photos for this service (8–16 works well), shown as a gallery on the service page. After uploading, click Save at the top of the page: until then the photos are only in the Media library. Real photos with descriptive alt text: Google Images ranks them.
+   * Group the photos of this service under titles, e.g. "Ședință foto de cuplu", "Ceremonia religioasă", "Petrecerea". Each section is shown with its title on the service page and in the Portfolio. Add as many as you like and drag to reorder. After uploading, click Save at the top of the page.
+   */
+  gallerySections?:
+    | {
+        /**
+         * Section title shown above the photos, e.g. "Ședință foto de cuplu" (switch the editor to English for the English title).
+         */
+        title: string;
+        /**
+         * Optional: one or two sentences under the title.
+         */
+        description?: string | null;
+        /**
+         * Photos and short videos for this section. Give each one a title and caption in its upload form: they appear when visitors hover over the photo.
+         */
+        photos: (number | Media)[];
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Photos that do not belong to a section above. They are shown after the sections. To give them a title, create a gallery section and move them there.
    */
   gallery?: (number | Media)[] | null;
   /**
@@ -382,7 +402,7 @@ export interface Service {
   createdAt: string;
 }
 /**
- * Upload photos at full resolution (JPEG/PNG/WebP/AVIF/HEIC, any size) and videos (MP4 H.264 or WebM; MP4 H.265 for 4K). Originals are kept untouched; the site serves sharp, right-sized versions to each screen automatically.
+ * Photos: JPEG, 2400–4000 px on the long side, under 15 MB (the site makes small, fast copies for every screen automatically). Videos: MP4 (H.264), 1080p, under 100 MB and ideally under 1 minute; for longer films use YouTube or Mux in a page's video field. Always write the alt text: what is in the photo and where.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "media".
@@ -393,6 +413,13 @@ export interface Media {
    * Describe what is in the photo + where. E.g. "Miri la apus în grădina Palatului Mogoșoaia" (switch the editor to English for the English text). Run `npm run alt-text` to generate these with AI.
    */
   alt: string;
+  /**
+   * Optional short title, e.g. "Primul dans". Shown when visitors hover over the photo and in the full-screen view.
+   */
+  title?: string | null;
+  /**
+   * Optional one-line caption under the title, e.g. "Palatul Mogoșoaia, iunie 2026".
+   */
   caption?: string | null;
   /**
    * Still image shown before the video loads (recommended: a frame from the video, 1920px wide).
@@ -1194,6 +1221,14 @@ export interface ServicesSelect<T extends boolean = true> {
   tagline?: T;
   excerpt?: T;
   heroImage?: T;
+  gallerySections?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        photos?: T;
+        id?: T;
+      };
   gallery?: T;
   intro?: T;
   highlights?:
@@ -1408,6 +1443,7 @@ export interface TeamSelect<T extends boolean = true> {
  */
 export interface MediaSelect<T extends boolean = true> {
   alt?: T;
+  title?: T;
   caption?: T;
   poster?: T;
   tags?: T;

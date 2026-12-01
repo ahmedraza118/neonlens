@@ -60,7 +60,18 @@ export const Media: CollectionConfig = {
           'Describe what is in the photo + where. E.g. "Miri la apus în grădina Palatului Mogoșoaia" (switch the editor to English for the English text). Run `npm run alt-text` to generate these with AI.',
       },
     },
-    { name: 'caption', type: 'text', localized: true },
+    {
+      name: 'title',
+      type: 'text',
+      localized: true,
+      admin: { description: 'Optional short title, e.g. "Primul dans". Shown when visitors hover over the photo and in the full-screen view.' },
+    },
+    {
+      name: 'caption',
+      type: 'text',
+      localized: true,
+      admin: { description: 'Optional one-line caption under the title, e.g. "Palatul Mogoșoaia, iunie 2026".' },
+    },
     {
       name: 'poster',
       type: 'upload',

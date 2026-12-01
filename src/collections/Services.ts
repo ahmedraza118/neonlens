@@ -37,13 +37,46 @@ export const Services: CollectionConfig = {
     { name: 'excerpt', type: 'textarea', required: true, localized: true, admin: { description: 'Short summary for cards.' } },
     { name: 'heroImage', type: 'upload', relationTo: 'media', required: true },
     {
+      name: 'gallerySections',
+      type: 'array',
+      label: 'Gallery sections',
+      labels: { singular: 'Gallery section', plural: 'Gallery sections' },
+      admin: {
+        description:
+          'Group the photos of this service under titles, e.g. "Ședință foto de cuplu", "Ceremonia religioasă", "Petrecerea". Each section is shown with its title on the service page and in the Portfolio. Add as many as you like and drag to reorder. After uploading, click Save at the top of the page.',
+        components: { RowLabel: '@/components/admin/GallerySectionLabel#GallerySectionLabel' },
+      },
+      fields: [
+        {
+          name: 'title',
+          type: 'text',
+          required: true,
+          localized: true,
+          admin: { description: 'Section title shown above the photos, e.g. "Ședință foto de cuplu" (switch the editor to English for the English title).' },
+        },
+        { name: 'description', type: 'textarea', localized: true, admin: { description: 'Optional: one or two sentences under the title.' } },
+        {
+          name: 'photos',
+          type: 'upload',
+          relationTo: 'media',
+          hasMany: true,
+          required: true,
+          admin: {
+            description: 'Photos and short videos for this section. Give each one a title and caption in its upload form: they appear when visitors hover over the photo.',
+            components: { afterInput: ['@/components/admin/UnsavedPhotosNotice#UnsavedPhotosNotice'] },
+          },
+        },
+      ],
+    },
+    {
       name: 'gallery',
       type: 'upload',
       relationTo: 'media',
       hasMany: true,
+      label: 'Other photos (no section)',
       admin: {
         description:
-          'Your best photos for this service (8–16 works well), shown as a gallery on the service page. After uploading, click Save at the top of the page: until then the photos are only in the Media library. Real photos with descriptive alt text: Google Images ranks them.',
+          'Photos that do not belong to a section above. They are shown after the sections. To give them a title, create a gallery section and move them there.',
         components: { afterInput: ['@/components/admin/UnsavedPhotosNotice#UnsavedPhotosNotice'] },
       },
     },

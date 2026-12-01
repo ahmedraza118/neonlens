@@ -171,6 +171,7 @@ export const en = {
     sections: 'Gallery sections',
     count: '{n} photos and videos',
     countOne: '1 photo or video',
+    more: 'More photos',
   },
   portfolio: {
     metaTitle: 'Portfolio — Weddings, Brands & Events',

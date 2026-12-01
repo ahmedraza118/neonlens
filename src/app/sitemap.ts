@@ -48,7 +48,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       path: localizedPaths(serviceSlugs[i], (x) => `/services/${x}`),
       lastModified: s.updatedAt,
       priority: 0.9,
-      images: [...img(s.heroImage), ...(s.gallery ?? []).flatMap((m) => img(m))],
+      images: [...img(s.heroImage), ...(s.gallerySections ?? []).flatMap((g) => (g.photos ?? []).flatMap((m) => img(m))), ...(s.gallery ?? []).flatMap((m) => img(m))],
     })),
     // Only the service × area pages switched on for indexing (see areaPageIndexable): a sitemap must not list noindex pages.
     ...services.flatMap((s, i) =>
