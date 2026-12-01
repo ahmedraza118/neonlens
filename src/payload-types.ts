@@ -205,6 +205,9 @@ export interface Project {
    * e.g. "450 edited photos", "4-minute highlight film"
    */
   deliverables?: string[] | null;
+  /**
+   * The project photos, shown on the project page. After uploading, click "Publish changes" at the top: until then the photos are only in the Media library and do not appear on the website.
+   */
   gallery?: (number | Media)[] | null;
   video?: {
     provider?: ('none' | 'mux' | 'upload' | 'youtube') | null;
@@ -280,7 +283,7 @@ export interface Service {
   excerpt: string;
   heroImage: number | Media;
   /**
-   * Your best photos for this service (8–16 works well), shown as a gallery on the service page. Real photos from real shoots only, each with descriptive alt text: Google Images ranks them.
+   * Your best photos for this service (8–16 works well), shown as a gallery on the service page. After uploading, click Save at the top of the page: until then the photos are only in the Media library. Real photos with descriptive alt text: Google Images ranks them.
    */
   gallery?: (number | Media)[] | null;
   /**

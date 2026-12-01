@@ -50,7 +50,17 @@ export const Projects: CollectionConfig = {
       localized: true,
       admin: { description: 'e.g. "450 edited photos", "4-minute highlight film"' },
     },
-    { name: 'gallery', type: 'upload', relationTo: 'media', hasMany: true },
+    {
+      name: 'gallery',
+      type: 'upload',
+      relationTo: 'media',
+      hasMany: true,
+      admin: {
+        description:
+          'The project photos, shown on the project page. After uploading, click "Publish changes" at the top: until then the photos are only in the Media library and do not appear on the website.',
+        components: { afterInput: ['@/components/admin/UnsavedPhotosNotice#UnsavedPhotosNotice'] },
+      },
+    },
     videoField,
     { name: 'testimonial', type: 'relationship', relationTo: 'testimonials' },
     {

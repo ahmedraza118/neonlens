@@ -43,7 +43,8 @@ export const Services: CollectionConfig = {
       hasMany: true,
       admin: {
         description:
-          'Your best photos for this service (8–16 works well), shown as a gallery on the service page. Real photos from real shoots only, each with descriptive alt text: Google Images ranks them.',
+          'Your best photos for this service (8–16 works well), shown as a gallery on the service page. After uploading, click Save at the top of the page: until then the photos are only in the Media library. Real photos with descriptive alt text: Google Images ranks them.',
+        components: { afterInput: ['@/components/admin/UnsavedPhotosNotice#UnsavedPhotosNotice'] },
       },
     },
     {

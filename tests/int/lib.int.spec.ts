@@ -100,12 +100,20 @@ describe('i18n routing', () => {
 })
 
 describe('seo', () => {
-  it('clamps long meta descriptions at a word boundary', async () => {
+  it('clamps long meta descriptions to the last complete sentence', async () => {
     const { clampDescription } = await import('@/lib/seo')
     const long = 'Fotograf și videograf de nuntă în București și Ilfov. '.repeat(6)
     const out = clampDescription(long)
-    expect(out.length).toBeLessThanOrEqual(158)
-    expect(out.endsWith('…')).toBe(true)
+    expect(out.length).toBeLessThanOrEqual(155)
+    expect(out.endsWith('Ilfov.')).toBe(true)
     expect(clampDescription('Scurt.')).toBe('Scurt.')
+  })
+
+  it('cuts one very long sentence at a word, with an ellipsis', async () => {
+    const { clampDescription } = await import('@/lib/seo')
+    const out = clampDescription('fotograf nuntă București '.repeat(12).trim())
+    expect(out.length).toBeLessThanOrEqual(155)
+    expect(out.endsWith('…')).toBe(true)
+    expect(out).not.toMatch(/\s…$/)
   })
 })
