@@ -1,18 +1,25 @@
 'use client'
 
-import { useDocumentInfo, useFormModified } from '@payloadcms/ui'
+import { useDocumentInfo, useField } from '@payloadcms/ui'
+
+/** Upload ids in a gallery value, whether stored as ids or as populated documents. */
+const ids = (value: unknown): string =>
+  JSON.stringify(
+    (Array.isArray(value) ? value : []).map((v) => (v && typeof v === 'object' && 'id' in v ? String((v as { id: unknown }).id) : String(v))),
+  )
 
 /**
- * Shown under gallery fields while the page has unsaved changes.
+ * Shown under a gallery field while that gallery has unsaved changes.
  *
  * After a (bulk) upload Payload says "Successfully saved N files", which only means the photos are
  * in the Media library. They are linked to this page, and appear on the website, only once the
  * page itself is saved, which is easy to miss (photos were "uploaded" but never shown live).
  */
 export function UnsavedPhotosNotice() {
-  const modified = useFormModified()
+  // Inside a field's afterInput, useField reads that field (its path comes from the field context).
+  const { value, initialValue } = useField<unknown>()
   const { docConfig } = useDocumentInfo()
-  if (!modified) return null
+  if (ids(value) === ids(initialValue)) return null
   const hasDrafts = Boolean(docConfig && 'versions' in docConfig && typeof docConfig.versions === 'object' && docConfig.versions?.drafts)
   return (
     <div
@@ -28,10 +35,10 @@ export function UnsavedPhotosNotice() {
         lineHeight: 1.45,
       }}
     >
-      <strong>Not on the website yet.</strong>{' '}
+      <strong>Gallery not saved yet.</strong>{' '}
       {hasDrafts
-        ? 'The photos are uploaded, but this page is not saved. Click "Publish changes" at the top of the page to show them on the website.'
-        : 'The photos are uploaded, but this page is not saved. Click "Save" at the top of the page to show them on the website.'}
+        ? 'Your gallery changes are not on the website until you click "Publish changes" at the top of the page.'
+        : 'Your gallery changes are not on the website until you click "Save" at the top of the page.'}
     </div>
   )
 }

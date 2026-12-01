@@ -29,8 +29,9 @@ const nextConfig: NextConfig = {
   allowedDevOrigins: ['*.ngrok-free.app', '*.ngrok-free.dev', '*.ngrok.app', '*.ngrok.io', '*.trycloudflare.com', '192.168.*.*'],
   images: {
     formats: ['image/avif', 'image/webp'],
-    // 90 is used for full-screen heroes and gallery photos, 85 by default, 75 for small cards.
-    qualities: [75, 85, 90],
+    // 75 for small cards and carousel slides, 80 for heroes, portraits and galleries, 85 by
+    // default, 90 for a few full-width photos. A value missing here is silently rounded to the nearest.
+    qualities: [75, 80, 85, 90],
     // Up to 4K so photos stay razor-sharp on large high-DPI (Retina / 4K) screens.
     deviceSizes: [640, 828, 1080, 1280, 1600, 1920, 2560, 3840],
     // Full-resolution camera originals can be large; allow optimizing sources up to 100 MB.

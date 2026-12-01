@@ -11,6 +11,7 @@ import { findGalleryBySlug, getUnlockedGallery, isExpired, sessionEntries } from
 import { notifyStudio } from '@/lib/notify'
 import { getPayloadClient } from '@/lib/payload'
 import { verifyPassword } from '@/lib/password'
+import { clientIp } from '@/lib/request-guard'
 import { slugify } from '@/lib/utils'
 
 export type UnlockState = { message: string }
@@ -23,9 +24,9 @@ export type UnlockState = { message: string }
 const attempts = new Map<string, { count: number; until: number }>()
 const MAX_ATTEMPTS = 5
 
+/** Same rule as every other limit: the proxy-added address, never one the visitor can set. */
 async function visitorIp(): Promise<string> {
-  const h = await headers()
-  return h.get('x-real-ip') ?? h.get('x-forwarded-for')?.split(',')[0]?.trim() ?? 'unknown'
+  return clientIp({ headers: await headers() })
 }
 
 export async function unlockGallery(_prev: UnlockState, formData: FormData): Promise<UnlockState> {

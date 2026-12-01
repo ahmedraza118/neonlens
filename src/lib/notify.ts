@@ -56,10 +56,17 @@ export async function sendWhatsApp(text: string) {
   if (!res.ok) console.error('[notify] whatsapp failed', res.status, await res.text())
 }
 
+const whatsAppConfigured = () =>
+  Boolean(process.env.TWILIO_ACCOUNT_SID && process.env.TWILIO_AUTH_TOKEN && process.env.TWILIO_WHATSAPP_FROM && process.env.NOTIFY_WHATSAPP_TO)
+
 /** Notify the studio on every channel at once; never throws. */
 export async function notifyStudio(subject: string, rows: Array<[string, string | null | undefined]>, replyTo?: string) {
   const to = process.env.NOTIFY_EMAIL
   const text = `${subject}\n${rows.filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`).join('\n')}`
+  // On the live site a lead with no way to reach the studio must stand out in the logs, not pass as info.
+  if (process.env.NODE_ENV === 'production' && !(to && process.env.RESEND_API_KEY) && !whatsAppConfigured()) {
+    console.error(`[notify] NO NOTIFICATION CHANNEL CONFIGURED (set RESEND_API_KEY + NOTIFY_EMAIL, or Twilio). Lead only saved in /admin: ${subject}`)
+  }
   await Promise.allSettled([
     to ? sendEmail({ to, subject, html: rowsToHtml(subject, rows), replyTo }) : Promise.resolve(console.info(`[notify] ${text}`)),
     sendWhatsApp(text),
