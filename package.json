@@ -29,6 +29,7 @@
     "generate:types": "cross-env NODE_OPTIONS=--no-deprecation payload generate:types",
     "generate:importmap": "cross-env NODE_OPTIONS=--no-deprecation payload generate:importmap",
     "content:refresh": "cross-env PAYLOAD_MIGRATING=true NODE_OPTIONS=--no-deprecation payload run scripts/content-refresh/run.ts",
+    "content:seo-review": "cross-env PAYLOAD_MIGRATING=true NODE_OPTIONS=--no-deprecation payload run scripts/content-refresh/seo-review.ts",
     "content:posts": "cross-env PAYLOAD_MIGRATING=true NODE_OPTIONS=--no-deprecation payload run scripts/content-refresh/posts.ts",
     "db:copy-live": "node scripts/copy-live-db.mjs",
     "sample:testimonials": "cross-env DATABASE_URL=file:./neonlens-live-copy.db PAYLOAD_MIGRATING=true NODE_OPTIONS=--no-deprecation payload run scripts/sample-testimonials.ts",
