@@ -57,3 +57,5 @@ node_modules/
 
 # Content backups written by scripts/content-refresh (live data, keep out of git)
 .content-backups/
+# Local copy of the live database (npm run db:copy-live)
+neonlens-live-copy.db*

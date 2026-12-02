@@ -19,6 +19,16 @@
       ],
       "port": 3002,
       "autoPort": false
+    },
+    {
+      "name": "neonlens-copy",
+      "runtimeExecutable": "/bin/zsh",
+      "runtimeArgs": [
+        "-c",
+        "export PATH=$HOME/.nvm/versions/node/v22.19.0/bin:$PATH && npm run dev:copy -- -p 3005"
+      ],
+      "port": 3005,
+      "autoPort": false
     }
   ]
 }
