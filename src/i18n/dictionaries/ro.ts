@@ -7,7 +7,6 @@ export const ro: Dictionary = {
     services: 'Servicii',
     pricing: 'Prețuri',
     about: 'Despre noi',
-    reviews: 'Recenzii',
     team: 'Echipa',
     journal: 'Jurnal',
     contact: 'Contact',

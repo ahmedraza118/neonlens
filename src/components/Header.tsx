@@ -2,7 +2,7 @@ import Link from 'next/link'
 
 import { fmt } from '@/i18n/config'
 import { getI18n } from '@/i18n/server'
-import { type ContentPage, isInNav, NAV } from '@/lib/site'
+import { type ContentPage, isShown, NAV } from '@/lib/site'
 
 import { LanguageSwitcher } from './LanguageSwitcher'
 import { MobileMenu } from './MobileMenu'
@@ -20,7 +20,7 @@ export function Header({ businessName, phone, presence }: { businessName: string
           <span className="truncate">{businessName}</span>
         </Link>
         <nav aria-label={t.nav.main} className="hidden items-center gap-4 text-sm font-medium lg:flex xl:gap-7">
-          {NAV.filter((item) => isInNav(item.href, presence)).map((item) => (
+          {NAV.filter((item) => isShown(item.href, presence)).map((item) => (
             <Link key={item.href} href={href(item.href)} className="whitespace-nowrap text-muted transition-colors hover:text-fg">
               {t.nav[item.key]}
             </Link>

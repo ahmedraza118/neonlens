@@ -10,7 +10,6 @@ export const en = {
     services: 'Services',
     pricing: 'Pricing',
     about: 'About',
-    reviews: 'Reviews',
     team: 'Team',
     journal: 'Journal',
     contact: 'Contact',
