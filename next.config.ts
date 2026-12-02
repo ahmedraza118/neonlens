@@ -43,6 +43,30 @@ const nextConfig: NextConfig = {
   async headers() {
     return [{ source: '/:path*', headers: securityHeaders }]
   },
+  // Services renamed in Dec 2026 (weddings dropped, English slugs made keyword-first). Permanent
+  // redirects keep old links, bookmarks and any indexed URLs working, including the area pages.
+  async redirects() {
+    const moved: Array<[string, string]> = [
+      ['/servicii/fotograf-nunta', '/servicii/sedinta-foto-familie-portret'],
+      ['/servicii/videograf-nunta', '/servicii/fotografie-restaurante-hoteluri'],
+      ['/en/services/wedding-photography', '/en/services/family-portrait-photography'],
+      ['/en/services/wedding-videography', '/en/services/restaurant-hotel-photography'],
+      ['/en/services/travel-city-photography', '/en/services/bucharest-photoshoot'],
+      ['/en/services/events-celebrations', '/en/services/birthday-party-photographer'],
+      ['/en/services/arts-culture-community-photography', '/en/services/arts-culture-event-photography'],
+      // The three wedding posts, rewritten for the new services.
+      ['/blog/cat-costa-fotograf-nunta-bucuresti', '/blog/cat-costa-sedinta-foto-bucuresti'],
+      ['/blog/cat-costa-videograf-nunta-bucuresti', '/blog/cat-costa-fotograf-aniversare-petrecere-bucuresti'],
+      ['/blog/locatii-nunta-ilfov-locuri-poze-bucuresti', '/blog/locuri-sedinta-foto-bucuresti-ilfov'],
+      ['/en/blog/wedding-photographer-cost-bucharest', '/en/blog/photoshoot-cost-bucharest'],
+      ['/en/blog/wedding-videographer-cost-bucharest', '/en/blog/birthday-party-photographer-cost-bucharest'],
+      ['/en/blog/wedding-venues-photo-spots-ilfov', '/en/blog/best-photoshoot-locations-bucharest-ilfov'],
+    ]
+    return moved.flatMap(([from, to]) => [
+      { source: from, destination: to, permanent: true },
+      { source: `${from}/:area`, destination: `${to}/:area`, permanent: true },
+    ])
+  },
   // Browsers and some crawlers ask for /favicon.ico even when the page names an SVG icon.
   async rewrites() {
     return [{ source: '/favicon.ico', destination: '/icon.svg' }]

@@ -57,10 +57,10 @@ export const en = {
     carousel: 'Featured services',
   },
   home: {
-    metaDescription: 'English-speaking wedding photographer and videographer in Bucharest and Ilfov: photography, film, christenings and events. {years} years of experience.',
+    metaDescription: 'English-speaking photographer and videographer in Bucharest: family and couple photoshoots, birthdays, events, restaurants and brands. {years} years of experience.',
     servicesEyebrow: 'What we do',
     servicesTitle: 'Photo & film, made to be felt.',
-    servicesIntro: 'Weddings, brands, events and portraits — shot with a cinematic eye across {cities}.',
+    servicesIntro: 'Family and couple photoshoots, birthdays, events, restaurants and brands, shot with a cinematic eye across {cities}.',
     workEyebrow: 'Selected work',
     workTitle: 'Recent stories',
     processEyebrow: 'How it works',
@@ -74,7 +74,7 @@ export const en = {
   },
   inquiry: {
     eyebrow: "Let's talk",
-    heading: 'Tell us about your day',
+    heading: 'Tell us what you are planning',
     subheading: 'Dates fill up fast — send a quick message and we will confirm availability within 24 hours.',
     name: 'Name *',
     email: 'Email *',
@@ -88,7 +88,7 @@ export const en = {
     selectRange: 'Select a range',
     budgets: ['Under €1,000', '€1,000 – €2,000', '€2,000 – €3,500', '€3,500 – €5,000', '€5,000+', 'Not sure yet'],
     message: 'Tell us about it',
-    placeholder: 'Venue, number of guests, style you love, deliverables…',
+    placeholder: 'Location, number of people, style you love, the photos or video you need…',
     promise: 'We reply within 24 hours. No spam, ever.',
     privacyNote: 'We use your details only to reply ({link}).',
     privacyLink: 'privacy policy',
@@ -104,7 +104,7 @@ export const en = {
     galleryTitle: 'A few of our frames',
     metaTitle: 'Photography & Videography Services in {city}',
     metaDescription:
-      'Wedding, brand, event and portrait photography and films in {city} and beyond. Transparent packages and online booking with {name}.',
+      'Family and couple photoshoots, birthdays, events, restaurant, product and brand photography and video in {city}. Clear prices and online booking with {name}.',
     eyebrow: 'Services',
     h1: '{service} in {area}',
     title: 'Photo & video services in Bucharest & Ilfov',
@@ -147,7 +147,7 @@ export const en = {
     intro: 'Based locally, happy to travel. Pick a city to see the venues we know and work we have made there.',
     detailMetaTitle: 'Photographer & Videographer in {city}',
     detailMetaDescription:
-      'Wedding, christening, brand and event photography and video in {place}. We know the local venues. Instant quote from {name}.',
+      'Photoshoots, birthdays, christenings, events and brand photography in {place}. We know the local spots. Instant quote from {name}.',
     detailTitle: 'Photographer & videographer in {city}',
     alsoCovering: 'Also covering {areas}.',
     offerEyebrow: 'Services',
@@ -174,10 +174,10 @@ export const en = {
     more: 'More photos',
   },
   portfolio: {
-    metaTitle: 'Portfolio — Weddings, Brands & Events',
-    metaDescription: 'Photos and films by {name}, sorted by category: weddings, christenings, events, brand and travel, plus full project stories.',
+    metaTitle: 'Photo & Video Portfolio: Families, Events, Brands',
+    metaDescription: 'Photos and films by {name}, sorted by category: family and couple photoshoots, birthdays, events, restaurants, exhibitions and Bucharest photoshoots.',
     eyebrow: 'Portfolio',
-    title: 'Portfolio: weddings, christenings and events in Bucharest & Ilfov',
+    title: 'Portfolio: photoshoots, events and brands in Bucharest',
     intro: 'Browse our photos and films by category, then read the full stories behind selected projects.',
     storiesEyebrow: 'Project stories',
     storiesTitle: 'The full story: brief, approach and result',
@@ -197,7 +197,7 @@ export const en = {
     inquiry: 'Want something like this?',
   },
   blog: {
-    metaTitle: 'Journal — Prices, Venues & Planning Guides',
+    metaTitle: 'Journal: Prices, Locations & Planning Guides',
     metaDescription:
       'Honest guides from {name}: what photography and video cost, the best venues and photo spots, and how to plan your shoot.',
     eyebrow: 'Journal',
@@ -215,13 +215,13 @@ export const en = {
   team: {
     metaTitle: 'Our team — photographers & videographers in Bucharest',
     metaDescription:
-      'Meet the {name} team: photographers and videographers with experience in weddings, christenings, events and commercial work in Bucharest and Ilfov.',
+      'Meet the {name} team: photographers and videographers with experience in photoshoots, events, christenings and commercial work in Bucharest and Ilfov.',
     crumb: 'Team',
     eyebrow: 'The team',
     title: 'The {name} team:',
     titleAccent: 'photographers and videographers in Bucharest',
     intro:
-      'We work as one team. Photography, film and editing are planned together, so every wedding, christening, event or brand project gets the full set of skills it needs.',
+      'We work as one team. Photography, film and editing are planned together, so every photoshoot, event, christening or brand project gets the full set of skills it needs.',
     ctaPrimary: 'Check availability',
     ctaServices: 'See our services',
     statPeople: 'people on the team',
@@ -294,15 +294,15 @@ export const en = {
     detailMetaDescription: '{name}, {role} at {business} in Bucharest. {bio}',
   },
   reviews: {
-    metaTitle: 'Client Reviews',
-    metaDescription: 'What couples, parents and companies in Bucharest & Ilfov say about working with {name}: real reviews for photography and video.',
+    metaTitle: 'Client Reviews: Photographer in Bucharest',
+    metaDescription: 'What families, couples and companies in Bucharest & Ilfov say about working with {name}: real reviews for photography and video.',
     eyebrow: 'Reviews',
     title: 'Client reviews: photographer & videographer in Bucharest',
     summary: '{value} from {count} reviews',
     leave: 'Leave us a Google review',
   },
   faq: {
-    metaTitle: 'FAQ — Booking, Pricing & Delivery',
+    metaTitle: 'FAQ: Booking, Pricing & Delivery',
     metaDescription: 'Answers to common questions about booking {name}: deposits, travel, delivery times, galleries and more.',
     crumb: 'FAQ',
     title: 'Questions, answered.',
@@ -312,7 +312,7 @@ export const en = {
   contact: {
     metaTitle: 'Contact & Check Availability',
     metaDescription:
-      'Tell {name} about your wedding, event or brand project. We reply within 24 hours — or message us on WhatsApp.',
+      'Tell {name} about your photoshoot, event or brand project. We reply within 24 hours, or message us on WhatsApp.',
     eyebrow: 'Contact',
     title: 'Contact an English-speaking photographer & videographer in Bucharest',
     intro: "Share a few details and we'll come back with availability and a tailored quote — usually the same day.",
@@ -331,7 +331,7 @@ export const en = {
     days: { Monday: 'Monday', Tuesday: 'Tuesday', Wednesday: 'Wednesday', Thursday: 'Thursday', Friday: 'Friday', Saturday: 'Saturday', Sunday: 'Sunday' },
   },
   pricing: {
-    metaTitle: 'Pricing & Instant Quote Calculator',
+    metaTitle: 'Photoshoot & Event Photography Prices in Bucharest',
     metaDescription:
       'Transparent photography and videography prices from {from}. Build your package and get an instant estimate.',
     fairRates: 'fair rates',
@@ -365,7 +365,7 @@ export const en = {
     summaryEstimate: 'Estimate: {low} – {high}',
   },
   book: {
-    metaTitle: 'Book Your Date',
+    metaTitle: 'Book a Photoshoot or Event Online',
     metaDescription: 'Check live availability, choose a package and reserve your date with a secure online deposit.',
     crumb: 'Book',
     eyebrow: 'Booking',
@@ -421,7 +421,7 @@ export const en = {
     title: 'Your private gallery',
     intro: 'Enter the gallery code and password from your email to view, favourite and download your photos.',
     code: 'Gallery code',
-    codePlaceholder: 'e.g. ana-and-mihai-wedding',
+    codePlaceholder: 'e.g. popescu-family',
     password: 'Password',
     opening: 'Opening…',
     open: 'Open gallery',
@@ -498,7 +498,7 @@ export const en = {
     title: 'Virtual assistant',
     subtitle: 'Prices, dates and quick answers',
     hello: "Hi! I'm an AI assistant for the studio. Ask me about prices, your date or the areas we cover.",
-    quick: ['How much does a wedding cost?', 'Is my date free?', 'How much is the deposit?', 'I want to talk to someone'],
+    quick: ['How much does a photoshoot cost?', 'Is my date free?', 'How much is the deposit?', 'I want to talk to someone'],
     placeholder: 'Write your question…',
     sendShort: 'Send',
     typing: 'Writing…',

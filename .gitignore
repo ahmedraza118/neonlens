@@ -54,3 +54,6 @@ node_modules/
 *.db
 *.db-journal
 .env
+
+# Content backups written by scripts/content-refresh (live data, keep out of git)
+.content-backups/

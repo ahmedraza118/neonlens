@@ -54,10 +54,10 @@ export const ro: Dictionary = {
     carousel: 'Servicii recomandate',
   },
   home: {
-    metaDescription: 'Fotograf și videograf de nuntă în București și Ilfov. Fotografie, film, botez și evenimente, cu {years} ani de experiență. Verifică data.',
+    metaDescription: 'Fotograf și videograf în București și Ilfov: ședințe foto de familie și cuplu, aniversări, botezuri, evenimente, restaurante și branduri. {years} ani de experiență.',
     servicesEyebrow: 'Ce facem',
     servicesTitle: 'Foto și film, făcute să fie simțite.',
-    servicesIntro: 'Nunți, branduri, evenimente și portrete — filmate cu ochi cinematografic în {cities}.',
+    servicesIntro: 'Ședințe foto de familie și cuplu, aniversări, evenimente, restaurante și branduri, fotografiate și filmate cu ochi cinematografic în {cities}.',
     workEyebrow: 'Lucrări alese',
     workTitle: 'Povești recente',
     processEyebrow: 'Cum lucrăm',
@@ -71,7 +71,7 @@ export const ro: Dictionary = {
   },
   inquiry: {
     eyebrow: 'Hai să vorbim',
-    heading: 'Povestește-ne despre ziua ta',
+    heading: 'Povestește-ne ce plănuiești',
     subheading: 'Datele se ocupă repede — trimite-ne un mesaj scurt și îți confirmăm disponibilitatea în 24 de ore.',
     name: 'Nume *',
     email: 'Email *',
@@ -85,7 +85,7 @@ export const ro: Dictionary = {
     selectRange: 'Alege un interval',
     budgets: ['Sub 1.000 €', '1.000 – 2.000 €', '2.000 – 3.500 €', '3.500 – 5.000 €', 'Peste 5.000 €', 'Încă nu știu'],
     message: 'Spune-ne mai multe',
-    placeholder: 'Locația, numărul de invitați, stilul preferat, ce livrabile vă doriți…',
+    placeholder: 'Locația, numărul de persoane, stilul preferat, ce fotografii sau video-uri vă doriți…',
     promise: 'Răspundem în 24 de ore. Fără spam, niciodată.',
     privacyNote: 'Folosim datele tale doar ca să-ți răspundem ({link}).',
     privacyLink: 'politica de confidențialitate',
@@ -99,9 +99,9 @@ export const ro: Dictionary = {
     galleryAll: 'Vezi toată galeria',
     galleryEyebrow: 'Galerie',
     galleryTitle: 'Câteva dintre cadrele noastre',
-    metaTitle: 'Servicii de fotografie și videografie în {city}',
+    metaTitle: 'Servicii foto și video în {city}: ședințe foto, evenimente, branduri',
     metaDescription:
-      'Fotografie și film de nuntă, brand, evenimente și portret în {city} și nu numai. Pachete transparente și rezervare online cu {name}.',
+      'Ședințe foto de familie și cuplu, aniversări, evenimente, restaurante, produse și video pentru firme în {city}. Prețuri clare și rezervare online cu {name}.',
     eyebrow: 'Servicii',
     h1: '{service} în {area}',
     title: 'Servicii foto și video în București și Ilfov',
@@ -136,7 +136,7 @@ export const ro: Dictionary = {
     localInquiry: '{service} în {city}?',
   },
   locations: {
-    metaTitle: 'Fotograf în București și Ilfov — zone acoperite',
+    metaTitle: 'Fotograf în București și Ilfov: zone acoperite',
     metaDescription: '{name} fotografiază și filmează în {cities}. Vezi locațiile pe care le cunoaștem în fiecare zonă și taxele de deplasare.',
     crumb: 'Zone acoperite',
     eyebrow: 'Zone acoperite',
@@ -144,7 +144,7 @@ export const ro: Dictionary = {
     intro: 'Suntem de aici, dar călătorim cu drag. Alege un oraș ca să vezi locațiile pe care le știm și lucrările făcute acolo.',
     detailMetaTitle: 'Fotograf și videograf în {city}',
     detailMetaDescription:
-      'Fotografie și video de nuntă, botez, brand și evenimente în {place}. Cunoaștem locațiile din zonă. Ofertă instant de la {name}.',
+      'Ședințe foto, aniversări, botezuri, evenimente și fotografie pentru branduri în {place}. Cunoaștem locurile din zonă. Ofertă instant de la {name}.',
     detailTitle: 'Fotograf și videograf în {city}',
     alsoCovering: 'Acoperim și {areas}.',
     offerEyebrow: 'Servicii',
@@ -171,10 +171,10 @@ export const ro: Dictionary = {
     more: 'Alte fotografii',
   },
   portfolio: {
-    metaTitle: 'Portofoliu — nunți, branduri și evenimente',
-    metaDescription: 'Fotografii și filme {name} pe categorii: nunți, botezuri, evenimente, brand și travel, plus povești complete ale proiectelor.',
+    metaTitle: 'Portofoliu foto și video: familie, evenimente, branduri',
+    metaDescription: 'Fotografii și filme {name} pe categorii: ședințe foto de familie și cuplu, aniversări, evenimente, restaurante, expoziții și ședințe foto în București.',
     eyebrow: 'Portofoliu',
-    title: 'Portofoliu: nunți, botezuri și evenimente în București și Ilfov',
+    title: 'Portofoliu: ședințe foto, evenimente și branduri în București',
     intro: 'Răsfoiește fotografiile și filmele noastre pe categorii, apoi citește poveștile complete din spatele unor proiecte alese.',
     storiesEyebrow: 'Povești de proiect',
     storiesTitle: 'Povestea completă: cerința, abordarea și rezultatul',
@@ -194,7 +194,7 @@ export const ro: Dictionary = {
     inquiry: 'Îți dorești ceva asemănător?',
   },
   blog: {
-    metaTitle: 'Blog foto-video nuntă: prețuri, locații, sfaturi',
+    metaTitle: 'Blog foto-video: prețuri, locații și sfaturi în București',
     metaDescription:
       'Ghiduri sincere de la {name}: cât costă fotografia și filmarea, cele mai frumoase locații și cum să-ți planifici ședința.',
     eyebrow: 'Jurnal',
@@ -212,13 +212,13 @@ export const ro: Dictionary = {
   team: {
     metaTitle: 'Echipa noastră — fotografi și videografi în București',
     metaDescription:
-      'Cunoaște echipa {name}: fotografi și videografi cu experiență în nunți, botezuri, evenimente și proiecte comerciale în București și Ilfov.',
+      'Cunoaște echipa {name}: fotografi și videografi cu experiență în ședințe foto, evenimente, botezuri și proiecte comerciale în București și Ilfov.',
     crumb: 'Echipa',
     eyebrow: 'Echipa',
     title: 'Echipa {name}:',
     titleAccent: 'fotografi și videografi în București',
     intro:
-      'Lucrăm ca o singură echipă. Fotografia, filmul și montajul sunt gândite împreună, astfel încât fiecare nuntă, botez, eveniment sau proiect de brand să primească toate priceperile de care are nevoie.',
+      'Lucrăm ca o singură echipă. Fotografia, filmul și montajul sunt gândite împreună, astfel încât fiecare ședință foto, eveniment, botez sau proiect de brand să primească toate priceperile de care are nevoie.',
     ctaPrimary: 'Verifică disponibilitatea',
     ctaServices: 'Vezi serviciile',
     statPeople: 'oameni în echipă',
@@ -291,15 +291,15 @@ export const ro: Dictionary = {
     detailMetaDescription: '{name}, {role} la {business}, București. {bio}',
   },
   reviews: {
-    metaTitle: 'Recenziile clienților',
-    metaDescription: 'Ce spun mirii, părinții și companiile din București și Ilfov despre colaborarea cu {name}: recenzii reale pentru fotografie și video.',
+    metaTitle: 'Recenzii clienți: fotograf și videograf București',
+    metaDescription: 'Ce spun familiile, cuplurile și companiile din București și Ilfov despre colaborarea cu {name}: recenzii reale pentru fotografie și video.',
     eyebrow: 'Recenzii',
     title: 'Recenzii clienți: fotograf și videograf în București',
     summary: '{value} din {count} recenzii',
     leave: 'Lasă-ne o recenzie pe Google',
   },
   faq: {
-    metaTitle: 'Întrebări frecvente — rezervare și prețuri',
+    metaTitle: 'Întrebări frecvente: rezervare, prețuri și livrare',
     metaDescription: 'Răspunsuri la întrebările despre rezervarea {name}: avans, deplasare, termene de livrare, galerii și altele.',
     crumb: 'Întrebări frecvente',
     title: 'Întrebări, cu răspunsuri.',
@@ -309,7 +309,7 @@ export const ro: Dictionary = {
   contact: {
     metaTitle: 'Contact fotograf și videograf București',
     metaDescription:
-      'Povestește-i lui {name} despre nunta, evenimentul sau proiectul tău de brand. Răspundem în 24 de ore — sau scrie-ne pe WhatsApp.',
+      'Povestește-i lui {name} despre ședința foto, evenimentul sau proiectul tău de brand. Răspundem în 24 de ore sau scrie-ne pe WhatsApp.',
     eyebrow: 'Contact',
     title: 'Contact fotograf și videograf în București',
     intro: 'Spune-ne câteva detalii și revenim cu disponibilitatea și o ofertă pe măsură — de obicei în aceeași zi.',
@@ -328,7 +328,7 @@ export const ro: Dictionary = {
     days: { Monday: 'Luni', Tuesday: 'Marți', Wednesday: 'Miercuri', Thursday: 'Joi', Friday: 'Vineri', Saturday: 'Sâmbătă', Sunday: 'Duminică' },
   },
   pricing: {
-    metaTitle: 'Prețuri fotograf și videograf nuntă București',
+    metaTitle: 'Prețuri ședință foto și fotograf eveniment București',
     metaDescription:
       'Prețuri transparente pentru fotografie și videografie, de la {from}. Construiește-ți pachetul și primește o estimare instant.',
     fairRates: 'tarife corecte',
@@ -362,7 +362,7 @@ export const ro: Dictionary = {
     summaryEstimate: 'Estimare: {low} – {high}',
   },
   book: {
-    metaTitle: 'Rezervă-ți data',
+    metaTitle: 'Rezervă online o ședință foto sau un eveniment',
     metaDescription: 'Verifică disponibilitatea în timp real, alege un pachet și rezervă data cu un avans online securizat.',
     crumb: 'Rezervare',
     eyebrow: 'Rezervare',
@@ -417,7 +417,7 @@ export const ro: Dictionary = {
     title: 'Galeria ta privată',
     intro: 'Introdu codul galeriei și parola primite pe email ca să vezi, să alegi favoritele și să descarci fotografiile.',
     code: 'Codul galeriei',
-    codePlaceholder: 'ex. nunta-ana-si-mihai',
+    codePlaceholder: 'ex. familia-popescu',
     password: 'Parolă',
     opening: 'Se deschide…',
     open: 'Deschide galeria',
@@ -494,7 +494,7 @@ export const ro: Dictionary = {
     title: 'Asistent virtual',
     subtitle: 'Prețuri, date și răspunsuri rapide',
     hello: 'Bună! Sunt asistentul AI al studioului. Mă poți întreba despre prețuri, data ta sau zonele în care lucrăm.',
-    quick: ['Cât costă o nuntă?', 'Este liberă data mea?', 'Cât este avansul?', 'Vreau să vorbesc cu cineva'],
+    quick: ['Cât costă o ședință foto?', 'Este liberă data mea?', 'Cât este avansul?', 'Vreau să vorbesc cu cineva'],
     placeholder: 'Scrie întrebarea ta…',
     sendShort: 'Trimite',
     typing: 'Scrie…',
