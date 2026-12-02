@@ -6,6 +6,7 @@ export const NAV = [
   { href: '/services', key: 'services' },
   { href: '/pricing', key: 'pricing' },
   { href: '/about', key: 'about' },
+  { href: '/reviews', key: 'reviews' },
   { href: '/team', key: 'team' },
   { href: '/blog', key: 'journal' },
   { href: '/contact', key: 'contact' },
@@ -19,3 +20,7 @@ export const isShown = (path: string, presence: Partial<Record<ContentPage, bool
   const key = CONTENT_PAGES[path as keyof typeof CONTENT_PAGES]
   return !key || !presence || presence[key] !== false
 }
+
+/** Header menu: Reviews stays visible even before the first review (the page then invites clients to leave one). */
+export const isInNav = (path: string, presence: Partial<Record<ContentPage, boolean>> | undefined) =>
+  path === '/reviews' || isShown(path, presence)

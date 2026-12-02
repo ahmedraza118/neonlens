@@ -10,6 +10,7 @@ export const en = {
     services: 'Services',
     pricing: 'Pricing',
     about: 'About',
+    reviews: 'Reviews',
     team: 'Team',
     journal: 'Journal',
     contact: 'Contact',
@@ -300,6 +301,9 @@ export const en = {
     title: 'Client reviews: photographer & videographer in Bucharest',
     summary: '{value} from {count} reviews',
     leave: 'Leave us a Google review',
+    emptyTitle: 'Our first reviews are on their way',
+    emptyBody: 'Have you worked with us on a photoshoot, an event or a company project? We would love to hear how it went: your words help others choose us too.',
+    emptyContact: 'Write to us',
   },
   faq: {
     metaTitle: 'FAQ: Booking, Pricing & Delivery',

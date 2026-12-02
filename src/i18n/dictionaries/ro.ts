@@ -7,6 +7,7 @@ export const ro: Dictionary = {
     services: 'Servicii',
     pricing: 'Prețuri',
     about: 'Despre noi',
+    reviews: 'Recenzii',
     team: 'Echipa',
     journal: 'Jurnal',
     contact: 'Contact',
@@ -297,6 +298,9 @@ export const ro: Dictionary = {
     title: 'Recenzii clienți: fotograf și videograf în București',
     summary: '{value} din {count} recenzii',
     leave: 'Lasă-ne o recenzie pe Google',
+    emptyTitle: 'Adunăm aici primele recenzii',
+    emptyBody: 'Ați lucrat cu noi la o ședință foto, un eveniment sau un proiect pentru firmă? Ne-ar ajuta mult să ne spuneți cum a fost: părerea voastră îi ajută și pe alții să ne aleagă.',
+    emptyContact: 'Scrieți-ne',
   },
   faq: {
     metaTitle: 'Întrebări frecvente: rezervare, prețuri și livrare',

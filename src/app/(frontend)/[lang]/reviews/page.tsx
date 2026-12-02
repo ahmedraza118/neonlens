@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 
 import { Breadcrumbs } from '@/components/Breadcrumbs'
 import { Stars, TestimonialCard } from '@/components/Cards'
@@ -25,7 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function ReviewsPage({ params }: Props) {
-  const { t } = await localeFromParams(params)
+  const { t, href } = await localeFromParams(params)
   const [settings, testimonials] = await Promise.all([getSettings(), getTestimonials()])
   const rating =
     settings.googleRating?.value && settings.googleRating.count
@@ -52,11 +53,28 @@ export default async function ReviewsPage({ params }: Props) {
             </a>
           )}
         </div>
-        <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {testimonials.map((t) => (
-            <TestimonialCard key={t.id} testimonial={t} />
-          ))}
-        </div>
+        {testimonials.length > 0 ? (
+          <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {testimonials.map((t) => (
+              <TestimonialCard key={t.id} testimonial={t} />
+            ))}
+          </div>
+        ) : (
+          <div className="mt-12 max-w-2xl rounded-2xl border border-line p-8 sm:p-10">
+            <h2 className="text-2xl font-bold">{t.reviews.emptyTitle}</h2>
+            <p className="mt-3 text-muted">{t.reviews.emptyBody}</p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              {settings.googleReviewUrl && (
+                <a href={settings.googleReviewUrl} target="_blank" rel="noopener" className="btn-primary">
+                  {t.reviews.leave}
+                </a>
+              )}
+              <Link href={href('/contact')} className={settings.googleReviewUrl ? 'btn-ghost' : 'btn-primary'}>
+                {t.reviews.emptyContact}
+              </Link>
+            </div>
+          </div>
+        )}
       </section>
       <InquirySection />
     </>
