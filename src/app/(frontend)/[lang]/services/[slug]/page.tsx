@@ -14,7 +14,9 @@ import { serviceSchema, videoSchema } from '@/lib/jsonld'
 import { getLocations, getService, getServices, getSettings, getSlugs, populated } from '@/lib/queries'
 import { buildMetadata, localizedPaths } from '@/lib/seo'
 import { hasAreaPage } from '@/lib/areas'
-import { formatMoney } from '@/lib/utils'
+import { serviceGalleryEntries } from '@/lib/gallery'
+import { formatMoney, isPlaceholderMedia } from '@/lib/utils'
+import type { Media } from '@/payload-types'
 
 export const revalidate = 3600
 
@@ -50,6 +52,17 @@ export default async function ServicePage({ params }: Props) {
   if (!service) notFound()
   if (service.slug !== slug) permanentRedirect(href(`/services/${service.slug}`))
 
+  // Header slideshow: the hero photo first, then the gallery photos taken in turn from each section
+  // (so a dozen slides show every section, not just the first one). Images only; copies of a photo (same title) appear once.
+  const groups = new Map<string, unknown[]>()
+  for (const e of serviceGalleryEntries(service)) groups.set(e.group ?? '', [...(groups.get(e.group ?? '') ?? []), e.media])
+  const lists = [...groups.values()]
+  const mixed = Array.from({ length: Math.max(0, ...lists.map((l) => l.length)) }, (_, i) => lists.map((l) => l[i])).flat()
+  const slides: Media[] = []
+  for (const m of [service.heroImage, ...mixed] as Array<Media | number | null | undefined>) {
+    if (m && typeof m === 'object' && m.url && m.mimeType?.startsWith('image/') && !isPlaceholderMedia(m) && !slides.some((s) => s.id === m.id || (s.title && s.title === m.title))) slides.push(m)
+  }
+
   return (
     <>
       <PageHero
@@ -58,6 +71,7 @@ export default async function ServicePage({ params }: Props) {
         title={fmt(t.services.h1, { service: service.title, area: t.common.area })}
         subtitle={<>{t.common.fromCap} <span className="font-semibold text-fg">{formatMoney(service.startingPrice, settings.currency, lang)}</span></>}
         image={service.heroImage}
+        slides={slides.slice(0, 12)}
       >
         <Link href="#inquire" className="btn-primary">{t.common.checkAvailability}</Link>
         <Link href={href(`/pricing?service=${service.slug}`)} className="btn-ghost">{t.common.instantQuote}</Link>
