@@ -1,6 +1,5 @@
 import { sqliteAdapter } from '@payloadcms/db-sqlite'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
-import { vercelBlobStorage } from '@payloadcms/storage-vercel-blob'
 import { en } from '@payloadcms/translations/languages/en'
 import { ro } from '@payloadcms/translations/languages/ro'
 import path from 'path'
@@ -22,6 +21,7 @@ import { Services } from './collections/Services'
 import { Testimonials } from './collections/Testimonials'
 import { Team } from './collections/Team'
 import { Users } from './collections/Users'
+import { storagePlugins } from './lib/storage'
 import { uniqueClientUploads } from './lib/unique-client-uploads'
 import { Availability } from './globals/Availability'
 import { Homepage } from './globals/Homepage'
@@ -96,26 +96,10 @@ export default buildConfig({
   }),
   sharp,
   plugins: [
-    // Serverless hosts have no persistent disk. When a Vercel Blob token is present,
-    // uploads go to Blob storage; otherwise they are stored on local disk.
-    vercelBlobStorage({
-      enabled: Boolean(process.env.BLOB_READ_WRITE_TOKEN),
-      token: process.env.BLOB_READ_WRITE_TOKEN,
-      collections: {
-        media: true,
-        'client-media': { prefix: 'private' },
-      },
-      // No random suffix: Blob would rename stored files, but Payload keeps the original names for
-      // the resized versions, so those URLs would 404. Payload already makes filenames unique.
-      addRandomSuffix: false,
-      // Vercel functions reject request bodies over 4.5 MB. With client uploads the admin sends
-      // the file directly from the browser to Blob storage, so high-res photos and videos work.
-      clientUploads: true,
-      // Keep the storage columns in the schema even locally (no token), so the database
-      // migrations match production, where the Blob token is set.
-      alwaysInsertFields: true,
-    }),
-    // Must come after vercelBlobStorage: it wraps the browser-upload route that plugin adds.
+    // Serverless hosts have no persistent disk: uploads go to Cloudflare R2 or Vercel Blob
+    // (src/lib/storage.ts), or to local disk when neither is configured.
+    ...storagePlugins(),
+    // Must come after the storage plugins: it wraps the browser-upload routes they add.
     uniqueClientUploads({ privateCollections: ['client-media'] }),
   ],
 })

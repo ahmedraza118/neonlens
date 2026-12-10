@@ -15,6 +15,7 @@ import type { Media } from '@/payload-types'
 import { business, missingBusinessDetails } from './business'
 import * as data from './data'
 import * as dataRo from './data.ro'
+import { storageBackend } from '../lib/storage'
 import { markdownToLexical } from './lexical'
 import { applyRomanian } from './romanian'
 
@@ -118,8 +119,8 @@ async function seed() {
   if (remoteDb && process.env.PAYLOAD_MIGRATING !== 'true') {
     throw new Error('Seeding a remote database: use `npm run seed:prod` so the schema is not switched to development mode.')
   }
-  if (remoteDb && !process.env.BLOB_READ_WRITE_TOKEN) {
-    throw new Error('Set BLOB_READ_WRITE_TOKEN (Vercel → Storage → Blob → .env.local tab) so photos are uploaded to Vercel Blob, not your disk.')
+  if (remoteDb && storageBackend === 'local') {
+    throw new Error('Set the R2_* variables (or BLOB_READ_WRITE_TOKEN) so photos are uploaded to cloud storage, not your disk.')
   }
 
   const payload = await getPayload({ config })

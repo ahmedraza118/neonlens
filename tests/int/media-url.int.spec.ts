@@ -23,7 +23,7 @@ const photo = {
 
 const load = async (base: string) => {
   vi.resetModules()
-  vi.stubEnv('NEXT_PUBLIC_BLOB_BASE_URL', base)
+  vi.stubEnv('NEXT_PUBLIC_MEDIA_BASE_URL', base)
   return import('@/lib/media-url')
 }
 

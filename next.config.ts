@@ -24,9 +24,10 @@ const blobHostname = blobStoreId ? `${blobStoreId}.public.blob.vercel-storage.co
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
-  // Public media is served straight from the Blob CDN (src/lib/media-url.ts). Only the store's
-  // public hostname is exposed, never the token. Empty without a token: /api/media/file is used.
-  env: { NEXT_PUBLIC_BLOB_BASE_URL: process.env.NEXT_PUBLIC_BLOB_BASE_URL || (blobHostname ? `https://${blobHostname}` : '') },
+  // Public media is served straight from storage's CDN (src/lib/media-url.ts): the R2 custom
+  // domain when set, else the Blob store's public hostname (never the token). Empty without
+  // either: /api/media/file is used.
+  env: { NEXT_PUBLIC_MEDIA_BASE_URL: process.env.NEXT_PUBLIC_MEDIA_BASE_URL || (blobHostname ? `https://${blobHostname}` : '') },
   // Dev server only: allow opening it through a tunnel (ngrok / Cloudflare) or from other devices
   // on your Wi-Fi, e.g. to let someone test it. Has no effect on production builds.
   allowedDevOrigins: ['*.ngrok-free.app', '*.ngrok-free.dev', '*.ngrok.app', '*.ngrok.io', '*.trycloudflare.com', '192.168.*.*'],

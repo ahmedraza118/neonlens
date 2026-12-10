@@ -2,8 +2,15 @@ import { randomBytes } from 'crypto'
 import path from 'path'
 import type { Config, Endpoint, PayloadRequest } from 'payload'
 
-/** Path of the endpoint @payloadcms/storage-vercel-blob adds for direct browser → Blob uploads. */
-const CLIENT_UPLOAD_ROUTE = '/vercel-blob-client-upload-route'
+/**
+ * Endpoints the storage plugins add for direct browser uploads, and how to tell the request that
+ * names the file: Vercel Blob marks it with `?issue-client-upload=1`; the S3/R2 plugin only gets
+ * that one request.
+ */
+const CLIENT_UPLOAD_ROUTES: { path: string; namesFile: (req: PayloadRequest) => boolean }[] = [
+  { path: '/vercel-blob-client-upload-route', namesFile: (req) => req.searchParams.get('issue-client-upload') === '1' },
+  { path: '/storage-s3-generate-signed-url', namesFile: () => true },
+]
 
 /** True for an upload the browser sent straight to Blob storage (the server only gets a reference). */
 export const isClientUpload = (req: Pick<PayloadRequest, 'file'>): boolean =>
@@ -24,10 +31,9 @@ async function filenameTaken(req: PayloadRequest, collection: string, filename: 
 /**
  * Gives every direct browser upload a file name no other document uses, before the browser stores it.
  *
- * Why: when the name already belongs to a document, the Vercel Blob plugin lets the browser
- * overwrite that document's file in place, but Payload then saves the NEW document under a
+ * Why: when the name already belongs to a document, Payload saves the NEW document under a
  * de-duplicated name ("photo-1.jpg"). The new record points at a file that was never stored (a 404
- * on the website) and the old record's photo has been replaced. Re-uploading a photo with the same
+ * on the website), and with Vercel Blob the old record's photo was overwritten too. Re-uploading a photo with the same
  * name triggered it. With a unique name, both always agree.
  *
  * Private client photos also get a random suffix here (the browser cannot rename them later), so
@@ -38,10 +44,11 @@ export const uniqueClientUploads =
   (config: Config): Config => {
     const endpoints = (config.endpoints ?? []) as Endpoint[]
     for (const endpoint of endpoints) {
-      if (!endpoint.path?.startsWith(CLIENT_UPLOAD_ROUTE) || endpoint.method !== 'post') continue
+      const route = CLIENT_UPLOAD_ROUTES.find((r) => endpoint.path?.startsWith(r.path))
+      if (!route || endpoint.method !== 'post') continue
       const original = endpoint.handler
       endpoint.handler = async (req) => {
-        if (req.searchParams.get('issue-client-upload') !== '1' || !req.json) return original(req)
+        if (!route.namesFile(req) || !req.json) return original(req)
         const body = (await req.json()) as { collectionSlug?: unknown; filename?: unknown } & Record<string, unknown>
         if (typeof body.collectionSlug === 'string' && typeof body.filename === 'string' && body.collectionSlug in req.payload.collections) {
           const { base, ext } = sanitize(body.filename)

@@ -1,11 +1,12 @@
 import type { Media } from '@/payload-types'
 
 /**
- * Public base URL of the Vercel Blob store (https://<store>.public.blob.vercel-storage.com), set
- * in next.config.ts from the Blob token. Empty locally without a token: URLs then fall back to
- * Payload's own /api/media/file route.
+ * Public base URL of the media storage, set in next.config.ts: the R2 custom domain
+ * (NEXT_PUBLIC_MEDIA_BASE_URL, e.g. https://media.lumenza.ro) or the Vercel Blob store
+ * (https://<store>.public.blob.vercel-storage.com). Empty locally without either: URLs then fall
+ * back to Payload's own /api/media/file route.
  */
-const BLOB_BASE = process.env.NEXT_PUBLIC_BLOB_BASE_URL || ''
+const BLOB_BASE = process.env.NEXT_PUBLIC_MEDIA_BASE_URL || ''
 
 type StoredFile = Pick<Media, 'url' | 'filename' | 'prefix' | '_objectKey'>
 
