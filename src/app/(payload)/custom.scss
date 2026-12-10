@@ -24,6 +24,9 @@ html[data-theme='dark'] .growth { --growth-bar: #2dd4bf; }
 .growth-pill-high { background: var(--theme-error-100); color: var(--theme-error-900); }
 .growth-pill-medium { background: var(--theme-warning-100); color: var(--theme-warning-900); }
 .growth-pill-low { background: var(--theme-elevation-100); color: var(--theme-elevation-800); }
+.growth-progress { height: 10px; border-radius: 999px; background: var(--theme-elevation-100); overflow: hidden; margin: 8px 0 16px; }
+.growth-progress span { display: block; height: 100%; background: var(--growth-bar); border-radius: 999px; }
+.growth-tasks { margin: 6px 0 14px; padding-left: 18px; display: grid; gap: 6px; }
 .growth-bars { display: flex; align-items: stretch; gap: 2px; height: 160px; border-bottom: 1px solid var(--theme-elevation-150); }
 .growth-bar-slot { position: relative; flex: 1; display: flex; align-items: flex-end; min-width: 0; }
 .growth-bar { display: block; width: 100%; max-width: 28px; margin: 0 auto; background: var(--growth-bar); border-radius: 4px 4px 0 0; }

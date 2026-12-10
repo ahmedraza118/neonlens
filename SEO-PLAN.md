@@ -222,3 +222,19 @@ business across many sites; (c) reviews and mentions on third-party sites.
   - Linked from the footer and listed in the sitemap and `/llms.txt`. Has FAQ and Service structured data.
   - **After deploy:** request indexing for both URLs in Search Console and submit them in Bing Webmaster.
 - Fixed "1 hours coverage" → "1 hour coverage" (and "1 oră" in Romanian) on package cards.
+- **Deployed:** the tourist page, the 24/7 support line and the llms.txt changes are live.
+  - Bing: submitted both tourist URLs and both contact pages.
+  - Google: requested indexing for `/en/vacation-photographer-bucharest`, `/fotograf-vacanta-bucuresti` and `/contact`.
+  - Still to request on Google: the remaining Romanian service pages (corporate, birthdays, exhibitions, product, restaurants, video) and the English service pages.
+- **Google index status of service pages (2026-12-10 evening):**
+  - Indexing requested today for `/en/services/bucharest-photoshoot`. The daily limit was then reached again.
+  - Already indexed: RO corporate, RO product, RO video.
+  - **Request tomorrow, in this order:**
+    1. RO restaurants (unknown to Google)
+    2. RO birthdays (discovered, not indexed)
+    3. RO exhibitions (discovered, not indexed)
+    4. EN christening (old "page with redirect"; it returns 200 now)
+    5. EN family (discovered)
+    6. EN birthday (discovered)
+    7. EN restaurant (discovered)
+    8. EN corporate, product, brand video and arts & culture (all unknown)

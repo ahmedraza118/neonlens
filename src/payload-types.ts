@@ -78,6 +78,7 @@ export interface Config {
     bookings: Booking;
     'chat-conversations': ChatConversation;
     'analytics-events': AnalyticsEvent;
+    'growth-tasks': GrowthTask;
     'client-galleries': ClientGallery;
     'client-media': ClientMedia;
     users: User;
@@ -99,6 +100,7 @@ export interface Config {
     bookings: BookingsSelect<false> | BookingsSelect<true>;
     'chat-conversations': ChatConversationsSelect<false> | ChatConversationsSelect<true>;
     'analytics-events': AnalyticsEventsSelect<false> | AnalyticsEventsSelect<true>;
+    'growth-tasks': GrowthTasksSelect<false> | GrowthTasksSelect<true>;
     'client-galleries': ClientGalleriesSelect<false> | ClientGalleriesSelect<true>;
     'client-media': ClientMediaSelect<false> | ClientMediaSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
@@ -924,6 +926,46 @@ export interface AnalyticsEvent {
   createdAt: string;
 }
 /**
+ * Everything left to grow Lumenza. Set Status to Done when a task is finished; add what happened in Notes.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "growth-tasks".
+ */
+export interface GrowthTask {
+  id: number;
+  title: string;
+  status: 'todo' | 'doing' | 'waiting' | 'done' | 'skipped';
+  phase: 'week' | 'next' | 'later' | 'habit';
+  /**
+   * Who does it. "Claude" tasks: ask Claude Code to do them.
+   */
+  owner: 'owner' | 'claude' | 'both';
+  area: 'reviews' | 'photos' | 'google' | 'indexing' | 'website' | 'platforms' | 'directories' | 'facts';
+  due?: string | null;
+  /**
+   * Lower numbers come first in the list.
+   */
+  order?: number | null;
+  /**
+   * What to do and how.
+   */
+  details?: string | null;
+  /**
+   * Where to do it (a page, account or tool).
+   */
+  link?: string | null;
+  /**
+   * Progress, results, what is left.
+   */
+  notes?: string | null;
+  /**
+   * Set automatically when Status becomes Done.
+   */
+  doneAt?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * Upload photos in "Client photos" and pick this gallery. Share the link /client/<slug> + the password.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1108,6 +1150,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'analytics-events';
         value: number | AnalyticsEvent;
+      } | null)
+    | ({
+        relationTo: 'growth-tasks';
+        value: number | GrowthTask;
       } | null)
     | ({
         relationTo: 'client-galleries';
@@ -1594,6 +1640,25 @@ export interface AnalyticsEventsSelect<T extends boolean = true> {
   country?: T;
   value?: T;
   label?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "growth-tasks_select".
+ */
+export interface GrowthTasksSelect<T extends boolean = true> {
+  title?: T;
+  status?: T;
+  phase?: T;
+  owner?: T;
+  area?: T;
+  due?: T;
+  order?: T;
+  details?: T;
+  link?: T;
+  notes?: T;
+  doneAt?: T;
   updatedAt?: T;
   createdAt?: T;
 }

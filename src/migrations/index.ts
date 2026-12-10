@@ -8,6 +8,7 @@ import * as migration_20261113_210024_team from './20261113_210024_team';
 import * as migration_20261113_213051_team_skills from './20261113_213051_team_skills';
 import * as migration_20261114_095618_service_gallery_area_index from './20261114_095618_service_gallery_area_index';
 import * as migration_20261201_170843_gallery_sections_photo_title from './20261201_170843_gallery_sections_photo_title';
+import * as migration_20261210_175239_growth_tasks from './20261210_175239_growth_tasks';
 
 export const migrations = [
   {
@@ -58,6 +59,11 @@ export const migrations = [
   {
     up: migration_20261201_170843_gallery_sections_photo_title.up,
     down: migration_20261201_170843_gallery_sections_photo_title.down,
-    name: '20261201_170843_gallery_sections_photo_title'
+    name: '20261201_170843_gallery_sections_photo_title',
+  },
+  {
+    up: migration_20261210_175239_growth_tasks.up,
+    down: migration_20261210_175239_growth_tasks.down,
+    name: '20261210_175239_growth_tasks'
   },
 ];

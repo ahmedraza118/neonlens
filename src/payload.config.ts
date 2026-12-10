@@ -12,6 +12,7 @@ import { Bookings } from './collections/Bookings'
 import { ChatConversations } from './collections/ChatConversations'
 import { ClientGalleries } from './collections/ClientGalleries'
 import { ClientMedia } from './collections/ClientMedia'
+import { GrowthTasks } from './collections/GrowthTasks'
 import { Inquiries } from './collections/Inquiries'
 import { Locations } from './collections/Locations'
 import { Media } from './collections/Media'
@@ -58,6 +59,7 @@ export default buildConfig({
     Bookings,
     ChatConversations,
     AnalyticsEvents,
+    GrowthTasks,
     ClientGalleries,
     ClientMedia,
     Users,

@@ -9,6 +9,7 @@ import { loadReport } from '@/lib/growth'
 const PERIODS = [7, 30, 90]
 const SEVERITY = { high: 'Fix first', medium: 'Worth fixing', low: 'Note' }
 const num = new Intl.NumberFormat('en-GB')
+const OWNER = { owner: 'You', claude: 'Claude', both: 'Together' }
 
 function Stat({ label, value, note }: { label: string; value: string; note?: string }) {
   return (
@@ -38,7 +39,14 @@ export async function GrowthView({ initPageResult, params, searchParams }: Admin
   if (!req.user) redirect('/admin/login')
   const requested = Number((searchParams as Record<string, string> | undefined)?.days)
   const days = PERIODS.includes(requested) ? requested : 30
-  const r = await loadReport(req.payload, days)
+  const [r, tasks] = await Promise.all([
+    loadReport(req.payload, days),
+    req.payload.find({ collection: 'growth-tasks', limit: 1000, depth: 0, pagination: false, sort: 'order', overrideAccess: false, user: req.user }),
+  ])
+  const counted = tasks.docs.filter((t) => t.phase !== 'habit' && t.status !== 'skipped')
+  const finished = counted.filter((t) => t.status === 'done').length
+  const progress = counted.length ? Math.round((finished / counted.length) * 100) : 0
+  const openNow = tasks.docs.filter((t) => t.phase === 'week' && !['done', 'skipped'].includes(t.status))
   const peak = Math.max(1, ...r.daily.map((d) => d.sessions))
 
   return (
@@ -71,6 +79,31 @@ export async function GrowthView({ initPageResult, params, searchParams }: Admin
           <Stat label="Engaged time" value={`${r.totals.avgEngaged}s`} note={`${r.totals.pagesPerSession} pages per visit`} />
           <Stat label="Conversion" value={`${r.totals.conversionRate}%`} note={`${r.totals.conversions} leads or booking attempts`} />
         </section>
+
+        {tasks.docs.length > 0 && (
+          <section className="growth-card">
+            <h2>Growth tasks: {finished} of {counted.length} done ({progress}%)</h2>
+            <div className="growth-progress" role="progressbar" aria-valuenow={progress} aria-valuemin={0} aria-valuemax={100} aria-label="Growth tasks done">
+              <span style={{ width: `${progress}%` }} />
+            </div>
+            {openNow.length > 0 ? (
+              <>
+                <p className="growth-muted">Still open this week:</p>
+                <ul className="growth-tasks">
+                  {openNow.map((t) => (
+                    <li key={t.id}>
+                      <Link href={`/admin/collections/growth-tasks/${t.id}`}>{t.title}</Link>{' '}
+                      <span className="growth-muted">· {OWNER[t.owner]}{t.status === 'doing' ? ' · in progress' : t.status === 'waiting' ? ' · waiting' : ''}</span>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            ) : (
+              <p className="growth-muted">Nothing left for this week.</p>
+            )}
+            <p><Link href="/admin/collections/growth-tasks">Open all growth tasks →</Link></p>
+          </section>
+        )}
 
         <section className="growth-card">
           <h2>What to fix first</h2>
