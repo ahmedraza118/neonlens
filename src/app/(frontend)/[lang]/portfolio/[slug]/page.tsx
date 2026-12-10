@@ -15,6 +15,7 @@ import { localeFromParams } from '@/i18n/server'
 import { projectSchema, videoSchema } from '@/lib/jsonld'
 import { Gallery } from '@/components/Gallery'
 import { CrewCredit } from '@/components/Team'
+import { richTextConverters } from '@/components/richTextConverters'
 import { getProject, getProjects, getSlugs, populated } from '@/lib/queries'
 import { buildMetadata, localizedPaths } from '@/lib/seo'
 import { galleryItems } from '@/lib/gallery'
@@ -114,7 +115,7 @@ export default async function ProjectPage({ params }: Props) {
             {project.approach && (
               <section>
                 <h2 className="eyebrow mb-3">{t.portfolio.approach}</h2>
-                <RichText data={project.approach} className={PROSE} />
+                <RichText converters={richTextConverters} data={project.approach} className={PROSE} />
               </section>
             )}
             {project.result && (

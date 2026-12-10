@@ -1,5 +1,6 @@
 import type { Media, Service } from '@/payload-types'
 
+import { mediaFileUrl } from './media-url'
 import { isPlaceholderMedia } from './utils'
 
 type Rendition = { url: string; width: number; height: number }
@@ -36,9 +37,14 @@ const rendition = (url: string | null | undefined, width: number | null | undefi
 export function toGalleryItem(media: Media | number | null | undefined, section: string | null = null, fallbackAlt = '', group: string | null = null): GalleryItem | null {
   if (!media || typeof media !== 'object' || !media.url || isPlaceholderMedia(media)) return null
   const isVideo = Boolean(media.mimeType?.startsWith('video/'))
-  const original = rendition(media.url, media.width, media.height)
+  // Direct Blob CDN URLs: the gallery shows Payload's stored versions as they are (see media-url.ts).
+  const sized = (name: 'card' | 'large') => {
+    const size = media.sizes?.[name]
+    return rendition(size?.filename ? mediaFileUrl(media, size.filename, size.url) : null, size?.width, size?.height)
+  }
+  const original = rendition(mediaFileUrl(media), media.width, media.height)
   const poster = typeof media.poster === 'object' && media.poster ? media.poster : null
-  const posterUrl = poster?.sizes?.large?.url || poster?.url || null
+  const posterUrl = (poster && (mediaFileUrl(poster, poster.sizes?.large?.filename, poster.sizes?.large?.url) || mediaFileUrl(poster))) || null
   return {
     id: media.id,
     kind: isVideo ? 'video' : 'image',
@@ -46,9 +52,9 @@ export function toGalleryItem(media: Media | number | null | undefined, section:
     alt: (media.alt ?? '').trim().length >= 3 ? media.alt.trim() : fallbackAlt,
     title: media.title?.trim() || null,
     caption: media.caption?.trim() || null,
-    tile: isVideo ? null : rendition(media.sizes?.card?.url, media.sizes?.card?.width, media.sizes?.card?.height) ?? original,
-    full: isVideo ? null : rendition(media.sizes?.large?.url, media.sizes?.large?.width, media.sizes?.large?.height) ?? original,
-    video: isVideo ? media.url : null,
+    tile: isVideo ? null : (sized('card') ?? original),
+    full: isVideo ? null : (sized('large') ?? original),
+    video: isVideo ? (mediaFileUrl(media) ?? null) : null,
     poster: posterUrl,
     blur: media.blurDataURL || null,
     focus: media.focalX != null && media.focalY != null ? `${media.focalX}% ${media.focalY}%` : null,

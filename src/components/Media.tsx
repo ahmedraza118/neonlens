@@ -1,6 +1,9 @@
-import Image, { type ImageProps } from 'next/image'
+import type { ImageProps } from 'next/image'
 
+import { imageVariants, mediaFileUrl } from '@/lib/media-url'
 import type { Media as MediaDoc } from '@/payload-types'
+
+import { MediaImage } from './MediaImage'
 
 type Props = Omit<ImageProps, 'src' | 'alt' | 'width' | 'height' | 'placeholder' | 'blurDataURL'> & {
   media: MediaDoc | number | null | undefined
@@ -10,24 +13,25 @@ type Props = Omit<ImageProps, 'src' | 'alt' | 'width' | 'height' | 'placeholder'
 export const isVideo = (media: MediaDoc | null | undefined) => Boolean(media?.mimeType?.startsWith('video/'))
 
 /**
- * Renders a CMS upload at full quality.
+ * Renders a CMS upload.
  *
- * Images: next/image builds a responsive srcset (up to 4K) in AVIF/WebP from the untouched
- * original, with lazy-loading and a blur-up placeholder. Pass `fill` + `sizes` for fluid layouts,
- * `priority` for the LCP image above the fold, and `quality` (75 default, 90 for heroes).
+ * Images: a responsive srcset over the 480 / 960 / 1920 px WebP versions Payload made on upload,
+ * served from the Blob CDN, with lazy-loading and a blur-up placeholder. Pass `fill` + `sizes` for
+ * fluid layouts and `priority` for the LCP image above the fold. (`quality` is accepted for
+ * compatibility but has no effect: the stored versions are already compressed.)
  *
  * Videos: a muted, looping, inline <video> (for showreels/backgrounds), using the poster image.
  * For films with sound, use <VideoPlayer> instead.
  */
-export function Media({ media, alt, fill, sizes, quality, ...rest }: Props) {
+export function Media({ media, alt, fill, sizes, quality: _quality, ...rest }: Props) {
   if (!media || typeof media !== 'object' || !media.url) return null
 
   if (isVideo(media)) {
-    const poster = typeof media.poster === 'object' ? media.poster?.url : undefined
+    const poster = typeof media.poster === 'object' && media.poster ? mediaFileUrl(media.poster, media.poster.sizes?.large?.filename, media.poster.sizes?.large?.url) : undefined
     return (
       <video
-        src={media.url}
-        poster={poster ?? undefined}
+        src={mediaFileUrl(media)}
+        poster={poster}
         aria-label={alt ?? media.alt}
         className={rest.className}
         style={{ ...(fill ? { position: 'absolute', inset: 0, width: '100%', height: '100%' } : {}), objectFit: 'cover' }}
@@ -41,9 +45,8 @@ export function Media({ media, alt, fill, sizes, quality, ...rest }: Props) {
   }
 
   const common = {
-    src: media.url,
+    variants: imageVariants(media),
     alt: alt ?? media.alt,
-    quality: quality ?? 85,
     placeholder: media.blurDataURL ? ('blur' as const) : ('empty' as const),
     blurDataURL: media.blurDataURL ?? undefined,
     sizes: sizes ?? (fill ? '100vw' : undefined),
@@ -51,7 +54,6 @@ export function Media({ media, alt, fill, sizes, quality, ...rest }: Props) {
     // Merge (not replace) so a caller's style keeps the focal point set in the CMS.
     style: { ...(media.focalX != null && media.focalY != null ? { objectPosition: `${media.focalX}% ${media.focalY}%` } : {}), ...rest.style },
   }
-  const altText = alt ?? media.alt
-  if (fill) return <Image {...common} alt={altText} fill />
-  return <Image {...common} alt={altText} width={media.width ?? 1600} height={media.height ?? 1067} />
+  if (fill) return <MediaImage {...common} fill />
+  return <MediaImage {...common} width={media.width ?? 1600} height={media.height ?? 1067} />
 }

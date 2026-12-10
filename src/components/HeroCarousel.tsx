@@ -5,6 +5,7 @@ import { type CSSProperties, useCallback, useEffect, useRef, useState, useSyncEx
 
 import { useI18n } from '@/i18n/client'
 import { fmt } from '@/i18n/config'
+import { mediaFileUrl } from '@/lib/media-url'
 import { cn } from '@/lib/utils'
 import type { Media as MediaDoc } from '@/payload-types'
 
@@ -148,8 +149,9 @@ export function HeroCarousel({ heading, slides, intervalSeconds }: Props) {
                     videos.current[i] = el
                   }}
                   className="absolute inset-0 h-full w-full object-cover"
-                  src={slide.video.url}
-                  poster={typeof slide.video.poster === 'object' && slide.video.poster?.url ? slide.video.poster.url : undefined}
+                  // Straight from the Blob CDN, not through a server function (see media-url.ts).
+                  src={mediaFileUrl(slide.video)}
+                  poster={typeof slide.video.poster === 'object' && slide.video.poster ? mediaFileUrl(slide.video.poster, slide.video.poster.sizes?.large?.filename, slide.video.poster.sizes?.large?.url) : undefined}
                   muted
                   loop
                   playsInline

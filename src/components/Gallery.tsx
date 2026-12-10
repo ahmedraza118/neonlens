@@ -50,6 +50,8 @@ export function Gallery({ items, initial = 12, step = 12, className }: { items: 
             >
               {item.kind === 'image' && item.tile ? (
                 <Image
+                  // Already the stored 960px version on the Blob CDN: no re-optimizing (see media-url.ts).
+                  unoptimized
                   src={item.tile.url}
                   alt={item.alt}
                   fill
@@ -61,7 +63,7 @@ export function Gallery({ items, initial = 12, step = 12, className }: { items: 
                   className="object-cover transition duration-500 group-hover:scale-[1.04]"
                 />
               ) : item.poster ? (
-                <Image src={item.poster} alt={item.alt} fill quality={75} sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw" className="object-cover" />
+                <Image unoptimized src={item.poster} alt={item.alt} fill quality={75} sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw" className="object-cover" />
               ) : item.video ? (
                 // No poster: the first frame only (preload="metadata" fetches a few hundred KB, not the film).
                 <video src={`${item.video}#t=0.1`} preload="metadata" muted playsInline aria-hidden className="absolute inset-0 h-full w-full object-cover" />
@@ -159,6 +161,7 @@ function Lightbox({ items, index, onIndex, onClose }: { items: GalleryItem[]; in
       <div className="relative min-h-0 flex-1" onClick={(e) => e.target === e.currentTarget && onClose()}>
         {item.kind === 'image' && item.full ? (
           <Image
+            unoptimized
             key={item.id}
             src={item.full.url}
             alt={item.alt}
@@ -224,7 +227,7 @@ function Lightbox({ items, index, onIndex, onClose }: { items: GalleryItem[]; in
       </div>
 
       {next.kind === 'image' && next.full && next.id !== item.id && (
-        <Image src={next.full.url} alt="" width={16} height={16} quality={85} sizes="100vw" className="pointer-events-none absolute h-0 w-0 opacity-0" aria-hidden />
+        <Image unoptimized src={next.full.url} alt="" width={16} height={16} quality={85} sizes="100vw" className="pointer-events-none absolute h-0 w-0 opacity-0" aria-hidden />
       )}
     </div>
   )

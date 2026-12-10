@@ -9,6 +9,7 @@ import { Faq } from '@/components/Faq'
 import { InquirySection } from '@/components/InquirySection'
 import { JsonLd } from '@/components/JsonLd'
 import { Media } from '@/components/Media'
+import { richTextConverters } from '@/components/richTextConverters'
 import { toLocale } from '@/i18n/config'
 import { localeFromParams } from '@/i18n/server'
 import { articleSchema } from '@/lib/jsonld'
@@ -68,7 +69,7 @@ export default async function PostPage({ params }: Props) {
           <Media media={post.coverImage} fill priority quality={90} sizes="(min-width: 1024px) 1024px, 100vw" className="object-cover" />
         </div>
         <div className="mx-auto mt-12 max-w-3xl">
-          <RichText data={post.content} className={`${PROSE} prose-lg`} />
+          <RichText converters={richTextConverters} data={post.content} className={`${PROSE} prose-lg`} />
           {services.length > 0 && (
             <aside className="card mt-12 p-6">
               <p className="eyebrow mb-3">{t.blog.related}</p>
