@@ -5,6 +5,7 @@ import { getI18n } from '@/i18n/server'
 import { type ContentPage, isShown, NAV } from '@/lib/site'
 
 import { LanguageSwitcher } from './LanguageSwitcher'
+import { LogoMark } from './LogoMark'
 import { MobileMenu } from './MobileMenu'
 
 export function Header({ businessName, phone, presence }: { businessName: string; phone?: string | null; presence?: Record<ContentPage, boolean> }) {
@@ -16,7 +17,7 @@ export function Header({ businessName, phone, presence }: { businessName: string
       </a>
       <div className="container-x flex h-16 items-center justify-between gap-3 sm:gap-6">
         <Link href={href('/')} className="flex min-h-11 min-w-0 items-center gap-2 text-[15px] font-bold tracking-tight min-[400px]:text-base sm:text-lg">
-          <span aria-hidden className="h-2.5 w-2.5 shrink-0 rounded-full bg-accent" />
+          <LogoMark className="h-7 w-7 shrink-0 text-accent" />
           <span className="truncate">{businessName}</span>
         </Link>
         <nav aria-label={t.nav.main} className="hidden items-center gap-4 text-sm font-medium lg:flex xl:gap-7">

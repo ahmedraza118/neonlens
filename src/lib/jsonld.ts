@@ -74,7 +74,8 @@ export function localBusiness(
     telephone: settings.phone,
     priceRange: settings.priceRange ?? undefined,
     image: imageUrl(settings.defaultOgImage),
-    logo: imageUrl(settings.logo),
+    // Falls back to the brand mark in /public/brand until a logo is uploaded in Business & SEO settings.
+    logo: imageUrl(settings.logo) ?? absoluteUrl('/brand/lumenza-logo-512.png'),
     foundingDate: settings.foundingYear ? String(settings.foundingYear) : undefined,
     address: {
       '@type': 'PostalAddress',

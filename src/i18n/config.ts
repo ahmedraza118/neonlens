@@ -39,6 +39,7 @@ const RO_SEGMENTS: Record<string, string> = {
   client: 'galerie-client',
   team: 'echipa',
   'vacation-photographer-bucharest': 'fotograf-vacanta-bucuresti',
+  links: 'linkuri',
 }
 /** Second-level segments that are translated too (book/success → rezervare/confirmare). */
 const RO_SUB_SEGMENTS: Record<string, Record<string, string>> = { book: { success: 'confirmare' } }

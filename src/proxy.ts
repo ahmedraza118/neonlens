@@ -47,5 +47,5 @@ export function proxy(req: NextRequest) {
 
 export const config = {
   // Skip the CMS, its API (uploads must not pass through here), Next internals and root-level files.
-  matcher: ['/((?!api|admin|_next|og|webhooks|sitemap.xml|robots.txt|manifest.webmanifest|icon.svg|favicon.ico|llms.txt).*)'],
+  matcher: ['/((?!api|admin|_next|og|webhooks|sitemap.xml|robots.txt|manifest.webmanifest|icon.svg|apple-icon.png|brand/|favicon.ico|llms.txt).*)'],
 }

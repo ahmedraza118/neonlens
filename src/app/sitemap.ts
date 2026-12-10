@@ -48,6 +48,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.8,
     })),
     { path: '/vacation-photographer-bucharest', changeFrequency: 'monthly', priority: 0.9 },
+  { path: '/links', changeFrequency: 'monthly', priority: 0.3 },
     { path: '/privacy', changeFrequency: 'yearly', priority: 0.2 },
     ...services.map((s, i) => ({
       path: localizedPaths(serviceSlugs[i], (x) => `/services/${x}`),

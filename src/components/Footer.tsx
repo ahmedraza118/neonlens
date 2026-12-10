@@ -5,6 +5,7 @@ import { areaPageIndexable } from '@/lib/areas'
 import { ConsentSettingsButton } from './ConsentBanner'
 import { getI18n } from '@/i18n/server'
 import { type ContentPage, isShown } from '@/lib/site'
+import { LogoMark } from './LogoMark'
 import type { Location, Service, SiteSetting } from '@/payload-types'
 
 /**
@@ -23,7 +24,10 @@ export function Footer({ settings, services, locations, presence }: { settings: 
     <footer className="border-t border-line bg-surface">
       <div className="container-x grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-4">
         <div>
-          <p className="font-display text-xl font-bold">{settings.businessName}</p>
+          <p className="flex items-center gap-2 font-display text-xl font-bold">
+            <LogoMark className="h-7 w-7 shrink-0 text-accent" />
+            {settings.businessName}
+          </p>
           <p className="mt-3 text-sm text-muted">{settings.tagline}</p>
           <address className="mt-6 space-y-1 text-sm not-italic text-muted">
             {settings.address?.street && <p>{settings.address.street}</p>}
