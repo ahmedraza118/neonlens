@@ -27,6 +27,19 @@ const tasks: Task[] = [
   { title: 'Tourist landing page (EN + RO) live', status: 'done', phase: 'week', owner: 'claude', area: 'website', link: 'https://lumenza.ro/en/vacation-photographer-bucharest' },
   { title: 'llms.txt for AI assistants (hours, services, tourists)', status: 'done', phase: 'week', owner: 'claude', area: 'website', link: 'https://lumenza.ro/llms.txt' },
   { title: 'Site settings: Instagram, Google profile and review links', status: 'done', phase: 'week', owner: 'claude', area: 'website' },
+  { title: 'Fix blank live admin (storage import map)', status: 'done', phase: 'week', owner: 'claude', area: 'website', notes: 'Both storage plugins are now always registered, so the admin import map is the same locally and on Vercel. Admin sign-in now lasts 30 days.' },
+  { title: 'Team: add Iulian with real photos', status: 'done', phase: 'week', owner: 'both', area: 'website', link: 'https://lumenza.ro/echipa/iulian', notes: 'Iulian (10 years, RO+EN) live at /echipa/iulian with 2 real photos. Mani moved to /echipa/mani with SEO text (no unconfirmed claims). Iulian listed first.' },
+  { title: 'Logo: L-camera mark, profile photos, covers', status: 'done', phase: 'week', owner: 'claude', area: 'facts', notes: 'Files in the repo folder brand/ (see brand/README.md). Header, footer, favicon, share image and Google logo data updated in code.' },
+  { title: 'Links-in-bio page lumenza.ro/linkuri', status: 'done', phase: 'week', owner: 'claude', area: 'directories', link: 'https://lumenza.ro/linkuri', notes: 'Built: WhatsApp, booking, tourist page, services, prices, Google review and Maps, call, email, and every social account filled in Site settings.' },
+
+  // ── Logo and social profiles (10 Dec) ──────────────────────────────
+  { title: 'Push the logo and links page so they go live', status: 'todo', phase: 'week', owner: 'owner', area: 'website', details: 'Push the latest changes. Then check lumenza.ro: new logo in the header and browser tab, and lumenza.ro/linkuri works.' },
+  { title: 'Instagram: new profile photo and bio link', status: 'todo', phase: 'week', owner: 'owner', area: 'directories', link: 'https://www.instagram.com/official.lumenza/', details: 'Profile photo: brand/png/profile-teal-1080.png. Bio link: https://lumenza.ro/linkuri. Bio idea: "Fotograf și videograf în București 📷 Ședințe foto · Evenimente · Branduri · Turiști · RO/EN".' },
+  { title: 'Google profile: upload the new logo', status: 'todo', phase: 'week', owner: 'owner', area: 'google', link: GBP, details: 'Google Business Profile → Photos → Logo: brand/png/profile-teal-1080.png. Cover: a real work photo, not the logo.' },
+  { title: 'Create TikTok account "Lumenza"', status: 'todo', phase: 'next', owner: 'owner', area: 'directories', details: 'Profile photo: brand/png/profile-teal-1080.png. Bio link: https://lumenza.ro/linkuri. Short behind-the-scenes clips work well.' },
+  { title: 'Create YouTube channel "Lumenza"', status: 'todo', phase: 'next', owner: 'owner', area: 'directories', details: 'Profile photo: brand/png/profile-teal-1080.png. Banner: brand/png/youtube-banner-2560x1440.png. Link: https://lumenza.ro/linkuri.' },
+  { title: 'Send Claude every new social account link', status: 'todo', phase: 'next', owner: 'both', area: 'directories', details: 'Claude adds each one in Admin → Business & SEO settings → Social. It then shows on lumenza.ro/linkuri and Google connects it to the business.' },
+  { title: 'Confirm: Mani\'s real role and experience', status: 'todo', phase: 'week', owner: 'owner', area: 'facts', link: 'https://lumenza.ro/echipa/mani', details: 'His page now has general SEO text. Tell Claude his real role, years and specialities, or say to hide him.' },
 
   // ── Search Console ─────────────────────────────────────────────────
   {
@@ -65,13 +78,11 @@ const tasks: Task[] = [
   },
   { title: 'Replace stock photos on the site with real ones', status: 'todo', phase: 'week', owner: 'claude', area: 'photos', details: 'After the photos arrive: upload to R2 with RO/EN descriptions, replace page by page (home, services, tourist page, areas, about).' },
   { title: 'Build the first portfolio projects (3–6)', status: 'todo', phase: 'week', owner: 'both', area: 'photos', details: 'For each: client OK, 10–20 photos, 2–3 lines on the session (type, place, date). Claude builds them in Admin → Projects.', link: 'https://lumenza.ro/admin/collections/projects' },
-  { title: 'Google profile: logo, cover and 10–20 work photos', status: 'todo', phase: 'week', owner: 'owner', area: 'google', details: 'Logo square ≥250×250 px. Cover: best landscape photo. Mix of tourists, family, christening, events, product. Or send them to Claude to upload.', link: GBP },
-  { title: 'Logo file (for Google, Bing, Apple and the site)', status: 'todo', phase: 'week', owner: 'owner', area: 'facts', details: 'Send the logo (SVG or PNG). If there is none, Claude can make a simple text logo.' },
+  { title: 'Google profile: cover and 10–20 work photos', status: 'todo', phase: 'week', owner: 'owner', area: 'google', details: 'Cover: best landscape photo. Mix of tourists, family, christening, events, product. Or send them to Claude to upload.', link: GBP },
   { title: 'Publish the winter / Christmas post before Christmas', status: 'todo', phase: 'week', owner: 'owner', area: 'website', due: '2026-12-15T00:00:00.000Z', details: 'Admin → Posts → "Ședință foto de iarnă și de Crăciun…": swap the cover for a real winter photo, click Publish (RO and EN). Then tell Claude to submit it to Google and Bing.', link: 'https://lumenza.ro/admin/collections/posts' },
 
   // ── This week: facts to confirm ────────────────────────────────────
   { title: 'Confirm: is "since 2016 / ten years" true?', status: 'todo', phase: 'week', owner: 'owner', area: 'facts', details: 'Shown on About and in structured data; also needed for Google "Opening date" and Airbnb/Flytographer (2+ years).' },
-  { title: 'Confirm: team member\'s real name and page address', status: 'todo', phase: 'week', owner: 'owner', area: 'facts', details: 'Today: name "Mani", address /echipa/iulian, bio lists weddings.' },
   { title: 'Decide: offer weddings or not', status: 'todo', phase: 'week', owner: 'owner', area: 'facts', details: 'Yes → Claude builds wedding pages (RO+EN); needs wedding photos. No → remove weddings from the team bio.' },
   { title: 'Confirm: online card deposit (Stripe) switched on?', status: 'todo', phase: 'week', owner: 'owner', area: 'facts' },
   { title: 'Confirm: group size limit per session?', status: 'todo', phase: 'week', owner: 'owner', area: 'facts', details: 'Are prices per session for any group, or up to N people?' },
@@ -84,7 +95,7 @@ const tasks: Task[] = [
   { title: 'Airbnb Services: photography listing', status: 'todo', phase: 'next', owner: 'both', area: 'platforms', link: 'https://www.airbnb.com/help/article/1451', details: 'Needs 2+ years of photography work, 15+ portfolio photos, ID check. Claude writes the listing in English once you are signed in.' },
   { title: 'Flytographer: apply when the portfolio is strong', status: 'todo', phase: 'later', owner: 'owner', area: 'platforms', link: 'https://www.flytographer.com/join/', details: '2+ years of portrait experience, natural warm style, pro camera. Bucharest packages from about $325 / 30 min.' },
   { title: 'GetYourGuide / Viator supplier account', status: 'todo', phase: 'later', owner: 'owner', area: 'platforms', details: 'Needs CUI, insurance and a supplier account. Better once you have reviews.' },
-  { title: 'Facebook page "Lumenza"', status: 'todo', phase: 'next', owner: 'owner', area: 'directories', details: 'Same name, phone 0757 097 435, hours 08:00–22:00 every day, website https://lumenza.ro, Instagram link.' },
+  { title: 'Facebook page "Lumenza"', status: 'todo', phase: 'next', owner: 'owner', area: 'directories', details: 'Same name, phone 0757 097 435, hours 08:00–22:00 every day, website https://lumenza.ro, Instagram link. Profile photo: brand/png/profile-teal-1080.png. Cover: brand/png/facebook-cover-1640x624.png.' },
   { title: 'Directories: Cylex, Firmania, Pagini Aurii, ListaFirme', status: 'todo', phase: 'next', owner: 'owner', area: 'directories', details: 'Use exactly the same name, phone, website and hours everywhere.' },
   { title: 'Directory: Fotografi-Cameramani.ro profile', status: 'todo', phase: 'next', owner: 'owner', area: 'directories', link: 'https://www.fotografi-cameramani.ro' },
   { title: 'Google profile: opening date and attributes', status: 'todo', phase: 'next', owner: 'claude', area: 'google', link: GBP, details: 'After the start year is confirmed. Attributes: online appointments, appointment required, languages.' },
