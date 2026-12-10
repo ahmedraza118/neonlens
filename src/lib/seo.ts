@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 import { defaultLocale, type Locale, locales, ogLocale, withLocale } from '@/i18n/config'
 import type { Media } from '@/payload-types'
 
+import { absoluteMediaUrl } from './media-url'
 import { absoluteUrl, isPlaceholderMedia } from './utils'
 
 type SeoGroup = { title?: string | null; description?: string | null; image?: number | Media | null; noIndex?: boolean | null } | null | undefined
@@ -30,8 +31,8 @@ type BuildArgs = {
 /** Picks the 1200×630 JPEG crop generated for every upload, falling back to the original. */
 export function ogImageUrl(media: Media | null | undefined): string | undefined {
   if (!media || isPlaceholderMedia(media)) return undefined
-  const url = media.sizes?.og?.url || media.url
-  return url ? absoluteUrl(url) : undefined
+  const og = media.sizes?.og
+  return og?.filename ? absoluteMediaUrl(media, og.filename, og.url) : absoluteMediaUrl(media)
 }
 
 /**

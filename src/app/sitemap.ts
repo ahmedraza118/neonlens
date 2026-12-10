@@ -5,12 +5,16 @@ import { getContentPresence, getLocations, getPosts, getProjects, getServices, g
 import { isShown } from '@/lib/site'
 import { areaPageIndexable } from '@/lib/areas'
 import { localizedPaths } from '@/lib/seo'
+import { absoluteMediaUrl } from '@/lib/media-url'
 import { absoluteUrl, isPlaceholderMedia } from '@/lib/utils'
 import type { Media } from '@/payload-types'
 
 export const revalidate = 3600
 
-const img = (m: Media | number | null | undefined) => (m && typeof m === 'object' && m.url && !isPlaceholderMedia(m) ? [absoluteUrl(m.url)] : [])
+const img = (m: Media | number | null | undefined) => {
+  const url = m && typeof m === 'object' && m.url && !isPlaceholderMedia(m) ? absoluteMediaUrl(m) : undefined
+  return url ? [url] : []
+}
 
 type Entry = Omit<MetadataRoute.Sitemap[number], 'url'> & { path: string | Record<Locale, string> }
 

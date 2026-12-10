@@ -60,4 +60,13 @@ describe('media-url', () => {
     const { imageVariants } = await load(BASE)
     expect(imageVariants({ ...photo, sizes: {}, width: 300 })).toEqual([{ url: `${BASE}/00e0df5c-f0c2-4c25-8628-19154740b44a/couple.jpg`, width: 300 }])
   })
+
+  it('gives search engines absolute URLs: the CDN when set, else the site route', async () => {
+    vi.stubEnv('NEXT_PUBLIC_SERVER_URL', 'https://lumenza.ro')
+    const cdn = await load('https://media.lumenza.ro')
+    expect(cdn.absoluteMediaUrl(photo, 'couple-1200x630.jpg')).toBe('https://media.lumenza.ro/00e0df5c-f0c2-4c25-8628-19154740b44a/couple-1200x630.jpg')
+    vi.stubEnv('NEXT_PUBLIC_SERVER_URL', 'https://lumenza.ro')
+    const none = await load('')
+    expect(none.absoluteMediaUrl(photo)).toBe('https://lumenza.ro/api/media/file/couple.jpg')
+  })
 })

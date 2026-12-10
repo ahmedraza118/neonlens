@@ -1,5 +1,7 @@
 import type { Media } from '@/payload-types'
 
+import { absoluteUrl } from './utils'
+
 /**
  * Public base URL of the media storage, set in next.config.ts: the R2 custom domain
  * (NEXT_PUBLIC_MEDIA_BASE_URL, e.g. https://media.lumenza.ro) or the Vercel Blob store
@@ -53,4 +55,14 @@ export function imageVariants(media: Media): ImageVariant[] {
 /** Smallest variant at least `width` wide, else the widest one. */
 export function pickVariant(variants: ImageVariant[], width: number): string {
   return (variants.find((v) => v.width >= width) ?? variants[variants.length - 1]).url
+}
+
+/**
+ * Full https:// address of a stored file, for search engines and link previews (sitemap images,
+ * structured data, og:image): the storage CDN when configured, else the site's own file route.
+ */
+export function absoluteMediaUrl(media: StoredFile | null | undefined, filename?: string | null, fallback?: string | null): string | undefined {
+  const url = mediaFileUrl(media, filename, fallback)
+  if (!url) return undefined
+  return /^https?:\/\//.test(url) ? url : absoluteUrl(url)
 }

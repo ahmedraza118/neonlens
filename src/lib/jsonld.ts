@@ -1,6 +1,7 @@
 import { intlLocale, type Locale, withLocale } from '@/i18n/config'
 import type { Location, Media, Post, Project, Service, SiteSetting, Team, Testimonial } from '@/payload-types'
 
+import { absoluteMediaUrl } from './media-url'
 import { absoluteUrl, isPlaceholderMedia } from './utils'
 
 /**
@@ -13,15 +14,15 @@ const ORG_ID = absoluteUrl('/#business')
 
 function imageUrl(media: Media | number | null | undefined): string | undefined {
   if (!media || typeof media !== 'object' || !media.url || isPlaceholderMedia(media)) return undefined
-  return absoluteUrl(media.url)
+  return absoluteMediaUrl(media)
 }
 
 export function imageObject(media: Media | number | null | undefined, extra: Json = {}): Json | undefined {
   if (!media || typeof media !== 'object' || !media.url || isPlaceholderMedia(media)) return undefined
   return {
     '@type': 'ImageObject',
-    contentUrl: absoluteUrl(media.url),
-    url: absoluteUrl(media.url),
+    contentUrl: absoluteMediaUrl(media),
+    url: absoluteMediaUrl(media),
     width: media.width ?? undefined,
     height: media.height ?? undefined,
     caption: media.caption || media.alt,
@@ -205,7 +206,7 @@ export function videoSchema(
     video.provider === 'mux' && video.muxPlaybackId
       ? `https://stream.mux.com/${video.muxPlaybackId}.m3u8`
       : file?.url
-        ? absoluteUrl(file.url)
+        ? absoluteMediaUrl(file)
         : undefined
   const embedUrl =
     video.provider === 'youtube' && video.youtubeId ? `https://www.youtube.com/embed/${video.youtubeId}` : undefined
