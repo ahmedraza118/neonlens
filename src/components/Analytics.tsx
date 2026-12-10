@@ -1,3 +1,5 @@
+import { Analytics as VercelAnalytics } from '@vercel/analytics/next'
+import { SpeedInsights } from '@vercel/speed-insights/next'
 import Script from 'next/script'
 
 import { CONSENT_COOKIE } from '@/lib/consent'
@@ -33,6 +35,9 @@ export function Analytics() {
       {/* The studio's own analytics and the consent banner run even when GA4 is not set up. */}
       <ConsentBanner />
       <Pulse />
+      {/* Vercel Web Analytics and Speed Insights: cookieless, so they need no consent. */}
+      <VercelAnalytics />
+      <SpeedInsights />
     </>
   )
 }

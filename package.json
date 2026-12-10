@@ -47,6 +47,8 @@
     "@payloadcms/storage-vercel-blob": "3.94.2",
     "@payloadcms/translations": "3.94.2",
     "@payloadcms/ui": "3.94.2",
+    "@vercel/analytics": "2.0.1",
+    "@vercel/speed-insights": "2.1.1",
     "cross-env": "10.1.0",
     "dotenv": "18.0.8",
     "graphql": "16.14.2",
