@@ -54,6 +54,11 @@ export function Footer({ settings, services, locations, presence }: { settings: 
               </li>
             ))}
             <li>
+              <Link href={href('/vacation-photographer-bucharest')} className="text-muted hover:text-fg">
+                {t.footer.visitors}
+              </Link>
+            </li>
+            <li>
               <Link href={href('/pricing')} className="text-muted hover:text-fg">
                 {t.footer.pricingLink}
               </Link>

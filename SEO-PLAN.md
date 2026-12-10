@@ -1,0 +1,224 @@
+# Lumenza growth and SEO plan (written 2026-12-10)
+
+Goal: be the first result in Romania for photoshoots in Bucharest, and the studio that Google and AI
+assistants (ChatGPT, Gemini, Claude, Perplexity) recommend to locals and to tourists, including
+winter photoshoots.
+
+## 0. Honest expectations
+
+- **Nobody can put a site in first place in a few days.** Google takes weeks to months to trust a new
+  domain. Anyone who promises page one in days is selling spam that later gets sites penalised.
+- **What *can* happen in days:**
+  - Google indexes the new pages.
+  - The Google Business Profile starts showing in Maps.
+  - Listings on tourist platforms go live.
+  - The winter page catches this December's searches.
+- **Realistic timeline:**
+  - First local rankings for long, specific searches in 2–6 weeks. Examples: "ședință foto de iarnă
+    București", "vacation photographer Bucharest", "fotograf botez Voluntari".
+  - Competitive searches like "fotograf București" take 3–6+ months. They need real photos, reviews
+    and links.
+- **AI assistants copy what the web already says about you.** They recommend studios that appear in
+  Google, Tripadvisor, directories and reviews. Lumenza has to exist in those places first.
+
+## 1. Infrastructure verdict: Vercel + Cloudflare R2 is good, keep it
+
+Checked live on 2026-12-10:
+- **Pages:** `lumenza.ro` is served from Vercel's cache (`x-vercel-cache: HIT`). www redirects
+  (308) to it, and canonical, sitemap and hreflang all match.
+- **Images:** they come from `media.lumenza.ro` (R2 behind Cloudflare). They are served as cached
+  WebP with a one-year cache (`cf-cache-status: HIT`). No Blob or `/api/media` loads remain.
+- **Crawlers:** robots.txt, the sitemap (68 pages) and `/llms.txt` are all reachable. AI crawlers
+  are allowed.
+- **Code SEO is already strong:**
+  - Romanian and English with hreflang.
+  - LocalBusiness, Service, FAQ, Breadcrumb, Article, Video and Person structured data.
+  - Image sitemap and per-area pages.
+
+**No hosting change is needed for SEO.** The hosting is not what's holding the site back; the
+content is (section 2).
+
+## 2. What is actually holding the site back (fix in this order)
+
+| # | Problem | Why it matters | Fix |
+|---|---|---|---|
+| 1 | **About 85% of the photos are stock photos.** Examples: 18 of 22 on the homepage, 56 of 60 on the Bucharest photoshoot page, 17 of 21 on the family page (file names like `pexels-...`). | Google knows these images exist on hundreds of sites, so they earn no image-search traffic. Clients and AI tools judge a photographer by original work, and stock photos on a photographer's site are a trust risk. | Replace them with Lumenza's own photos, starting with the homepage hero, the Bucharest photoshoot, family and christening pages. If no shoot exists for a service yet, do a free or discounted shoot with friends to build the portfolio. |
+| 2 | **No portfolio projects** (the page is empty). | A photographer without a portfolio rarely gets clicks or AI mentions. | Publish 6–10 real projects. Each gets a short story, the location, the service and 10–20 photos. You send the photos; I write everything else. |
+| 3 | **No reviews**, on the site or on Google. | Reviews matter most for Maps ranking and for whether AI tools recommend you. | Ask every past client for a Google review (I draft the message and link). Never post fake reviews. |
+| 4 | **Prices look high for the market.** Family starts at €1,200 and birthdays at €800. Local competitors charge about 500–800 lei (€100–160) for a portrait or family shoot, and Flytographer starts at about $325. | Visitors who find you compare prices and leave. Google sees the short visits. | Your decision. Consider an entry package around €150–250 for family/portrait and a "visitor 1-hour" package around €200–300. |
+| 5 | **Small content bugs:** "Product  Marketing Photography" (missing "&"). The christening excerpt says "From €450. From €450." The team profile still lists wedding photography as a skill. | These show in `/llms.txt` and in AI answers. | Fix them in the CMS (5 minutes, with your OK). |
+| 6 | **Google still shows old snippets** ("Zece ani de nunți…", "Blog foto-video nuntă") and www URLs. | Searchers see outdated text. | Request reindexing in Search Console (step 1 of the 7-day plan). |
+
+## 3. Tourists visiting Romania (the biggest opportunity)
+
+Tourists don't search like locals. For "photographer Bucharest tourists" the top 10 are all booking
+platforms: Flytographer, Tripadvisor, Localgrapher, Viator, GetYourGuide, Airbnb and LocalLens.
+A small site won't outrank them soon, so **be on the platforms and on Google at the same time.**
+
+1. **Listings on tourist platforms.** These are the fastest route to tourist bookings, and each one
+   is also a link and a source AI tools quote.
+   - **Airbnb Services** (photographers in Bucharest)
+   - **GetYourGuide** and **Viator/Tripadvisor**, listed as a "private photoshoot" experience
+   - Apply to **Localgrapher** and **Flytographer** as the local photographer.
+   - You create the accounts and sign in yourself. I write every listing: title, description,
+     itinerary, FAQ, photo picks and prices.
+2. **A dedicated English landing page: "Vacation & travel photographer in Bucharest"**, with a
+   Romanian version. It covers:
+   - a 1-hour shoot, with pickup at your hotel or the Old Town
+   - the Athenaeum, Calea Victoriei, Old Town, Stavropoleos and Carturesti Carusel
+   - edited photos delivered in 48–72 h
+   - proposals, honeymoons, families and solo travellers
+   - a clear price and a WhatsApp button
+   - an FAQ: what to wear, the weather, rain plan, payment in EUR.
+3. **Romania beyond Bucharest. This needs your decision.** Do you travel for shoots?
+   - Day trips to **Peleș Castle (Sinaia)**, **Brașov** and **Bran** are what tourists book most.
+   - If yes, add a "Photoshoot at Peleș Castle / Brașov — day trip from Bucharest" page and
+     platform listings.
+   - If not, skip it. Pages for places you don't serve would be misleading.
+
+## 4. Winter and Christmas: do it this week
+
+People search for Christmas photoshoots right now, through about 25 Dec. The current results are
+mostly studio Christmas sets. **Outdoor winter photos in the city are underserved.**
+- A new page or post: **"Ședință foto de iarnă și Crăciun în București"**, plus an English
+  version "Winter & Christmas photoshoot in Bucharest". It covers:
+  - the Christmas Market in Piața Constituției, the Calea Victoriei lights, the Old Town at night,
+    Herăstrău, and snow at Mogoșoaia and Snagov
+  - a 45–60 minute package, what to wear, and the dates you have free
+  - real winter photos if you have any.
+- Each year, refresh it from November.
+- Follow it with "Ședință foto de primăvară / Mărțișor" (February) and Easter.
+
+## 5. Being recommended by AI assistants
+
+AI assistants quote: (a) pages that answer a question directly; (b) consistent facts about the
+business across many sites; (c) reviews and mentions on third-party sites.
+- **(a) Already in place in the code:** `/llms.txt`, FAQ structured data and crawlers allowed.
+  - I'll add a "for visitors" section and the winter offer to `/llms.txt`.
+  - Each service page will open with one factual answer paragraph: who, what, where, from how
+    much, how long, how fast the photos arrive.
+- **(b) Same name, phone, area and site everywhere:**
+  - Google Business Profile, Bing Places, Apple Business Connect
+  - Romanian directories: Cylex, Paginiaurii, Firmo, Infoisinfo, Listafirme, necesit.ro (which
+    ranks for "top 20 fotografi București")
+  - Instagram, Facebook and Pinterest.
+- **(c) Real third-party mentions:**
+  - the tourist platforms above
+  - a photo credit with a link from venues you shoot at
+  - genuine answers (not spam) where travellers ask, e.g. "photographer in Bucharest" questions
+    on Reddit r/bucharest and r/travel and Tripadvisor forums, posted by you as yourself.
+- **Monthly check:** ask ChatGPT, Gemini, Claude and Perplexity "best photographer Bucharest for
+  tourists", "ședință foto București" and "winter photoshoot Bucharest". Record whether Lumenza
+  appears and which sources they cite, then get listed on those sources.
+
+## 6. The next 7 days
+
+| Day | Work | Who |
+|---|---|---|
+| 1 | Search Console: confirm the sitemap shows Success, remove the old www sitemap, request indexing for the homepage and the 9 service pages. Bing: same. Fix the content bugs in the CMS. | You sign in, I do the work in the browser pane |
+| 1–2 | Write and publish the winter/Christmas page in Romanian and English. Update `/llms.txt`. | Me (you approve before publishing) |
+| 2 | Google Business Profile: categories, all services with prices, service area, English description, photos, first post (the winter offer), review link. | You sign in, I fill it in |
+| 2–3 | Send the review request to every past client. | I draft, you send |
+| 3–4 | Write and publish the English and Romanian "Vacation photographer in Bucharest" landing page. | Me |
+| 3–5 | Create listings on Airbnb Services, GetYourGuide, Viator and Tripadvisor, and apply to Localgrapher and Flytographer. | You create the accounts, I write and fill in the listings |
+| 4–7 | Replace stock photos on the top pages with your own. Publish the first 3 portfolio projects. | You send photos, I build the pages |
+| 5–7 | Directory listings: Bing Places, Apple Business Connect, Cylex, Paginiaurii, necesit.ro. | Me, with you approving each submission |
+
+## 7. After the first week
+
+- **Weekly:**
+  - 1 blog post (Romanian and English), from the HANDOFF.md topic list plus tourist topics such as
+    "Best photo spots in Bucharest for visitors" and "Proposal photographer Bucharest"
+  - 5–10 new Business Profile photos and 1 post
+  - reply to reviews
+  - a short report on Search Console, GA4 and the Business Profile.
+- **Monthly:**
+  - 2–4 genuine new links or citations
+  - the AI visibility check
+  - an update to prices and FAQ.
+- **Days 30–90:**
+  - a page per area for the services that have real projects there
+  - a page for proposals and honeymoons
+  - seasonal pages (spring, Easter)
+  - video on YouTube with the site linked.
+
+## 8. What I need from you
+
+1. **Sign-ins in the browser pane.** You type the passwords and codes yourself; I can't type
+   passwords, but I can work once you're signed in.
+   - Google Search Console
+   - Google Business Profile
+   - Bing Webmaster Tools
+   - the Payload admin (`lumenza.ro/admin`)
+   - later, the tourist platforms.
+2. **Real photos**, as many as you have, grouped by shoot. Winter photos first.
+3. **Decisions:**
+   - prices (an entry and visitor package?)
+   - whether you travel to Sinaia, Brașov or Bran
+   - a list of past clients to ask for reviews.
+
+## 9. Progress log
+
+**2026-12-10**
+- **Search Console:**
+  - Removed the old www sitemap.
+  - Requested indexing for the Bucharest photoshoot, family and christening pages. All three
+    were "Discovered – currently not indexed".
+  - Google's daily request limit was then reached. **To do tomorrow:** the other 6 Romanian
+    service pages, then the English ones. Check the homepage, which is already indexed.
+- **Bing:** both sitemaps read successfully (68 pages). Submitted 66 page URLs; Bing's index also
+  feeds ChatGPT search and Copilot.
+- **CMS text fixes:**
+  - "Product & Marketing Photography" (the "&" was missing).
+  - Removed the repeated "From €…" from the christening excerpt (English and Romanian) and the
+    product excerpt (Romanian).
+- **Site settings:** added the Instagram link, the Google Business Profile link and the review
+  link (`https://g.page/r/CRz8tTDc9rfdEAE/review`).
+  - Result: the reviews page now has a Google review button, and structured data `sameAs` lists
+    Instagram and the Business Profile.
+- **Google Business Profile:**
+  - New description without weddings, mentioning tourists and winter shoots (live).
+  - Added the categories Photography service, Commercial photographer and Video production
+    service (pending Google review).
+  - Added Voluntari, Pipera, Snagov and Corbeanca to the service area (pending review).
+- **Winter post:** "Ședință foto de iarnă și de Crăciun în București" created as a **draft**
+  (post 6, Romanian and English), using the script `npm run content:winter`.
+  - Its cover is a placeholder (media 65). Swap in a real winter photo, then publish in
+    /admin → Posts.
+
+**Still open, needs the owner:**
+- Opening hours do not match: the site says Mon–Fri 10–18, while the Business Profile says
+  "Open 24 hours". Pick the real hours. Weekends matter for christenings and birthdays.
+- The team profile has slug `iulian` but the name "Mani", and lists wedding photography skills.
+  Confirm the name and whether to keep weddings in their bio.
+- **Hours (decided by the owner):** open every day 08:00–22:00, plus online support 24/7 by phone, WhatsApp or email.
+  - Business Profile: main hours set to 08:00–22:00 (pending Google review); online service hours set to 24/7.
+  - Site settings: every day 08:00–22:00 (live on /contact and in structured data).
+  - Code (needs deploy): an "Online support / Suport online" line on the contact page, and hours plus 24/7 support in /llms.txt.
+- **Listings check (2026-12-10):**
+  - Google Maps: listed as Photographer, "Closes 10 pm", no reviews.
+  - Bing Maps: not listed. Bing search does not show lumenza.ro yet (pages submitted today).
+  - Apple Maps: not listed.
+  - No Romanian directories found that carry the phone number.
+  - Google search snippets are stale: www URLs, "Luni–Vineri 10:00–18:00", and wedding mentions. They update as Google recrawls the apex pages.
+  - Indexing request for /contact failed (daily quota); retry tomorrow.
+- **To do:**
+  - Bing Places: import from the Google Business Profile.
+  - Apple Business Connect: the owner signs in with an Apple ID.
+  - Directories: Cylex, Firmania, Paginiaurie, Facebook page.
+- **Bing Places (2026-12-10):**
+  - Imported from the Google Business Profile and verified. Weekly sync with Google is on.
+  - Hours Sun–Sat 8 AM–10 PM; phone, website, categories, description, Instagram and WhatsApp all copied.
+  - Status "Pending publish", with an expected time of 7–12 days.
+  - The imported "Services provided" list includes items Lumenza may not offer: boudoir, school portraits, senior class, real estate, pets, weddings. It comes from the Google profile's services, so change it there.
+- **Holiday hours:** the owner wants Lumenza open every day 8–22 with no holiday closures. Google holiday hours are set to 8 AM–10 PM for:
+  - Dec 25 and 26, 2026
+  - Jan 1, 2, 6, 7 and 24, 2027
+
+  This is pending Google review. Repeat it each time Google lists new public holidays (Easter, May 1, Jun 1, Aug 15, Nov 30, Dec 1). The services list is kept as is (owner's decision).
+- **Tourist landing page (code, needs deploy):**
+  - URLs: `/en/vacation-photographer-bucharest` and `/fotograf-vacanta-bucuresti`.
+  - The copy is in `src/content/visitors.ts`. Packages, prices and photos come from the Bucharest photoshoot service (id 7) in the CMS.
+  - Linked from the footer and listed in the sitemap and `/llms.txt`. Has FAQ and Service structured data.
+  - **After deploy:** request indexing for both URLs in Search Console and submit them in Bing Webmaster.
+- Fixed "1 hours coverage" → "1 hour coverage" (and "1 oră" in Romanian) on package cards.

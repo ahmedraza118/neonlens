@@ -97,6 +97,10 @@ export default async function ContactPage({ params }: Props) {
               </div>
             )}
             <div>
+              <dt className="label">{t.contact.support}</dt>
+              <dd className="text-lg">{t.contact.supportValue}</dd>
+            </div>
+            <div>
               <dt className="label">{t.contact.reply}</dt>
               <dd className="text-lg">{t.contact.replyValue}</dd>
             </div>

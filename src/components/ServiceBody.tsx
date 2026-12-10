@@ -96,7 +96,7 @@ export async function ServiceBody({ service, settings, location }: { service: Se
                   {p.popular && <span className="absolute -top-3 left-8 rounded-full bg-accent px-3 py-1 text-xs font-semibold text-white">{t.services.mostBooked}</span>}
                   <h3 className="text-xl font-bold">{p.name}</h3>
                   <p className="mt-3 font-display text-4xl font-bold">{formatMoney(p.price, settings.currency, lang)}</p>
-                  {p.hours && <p className="text-sm text-muted">{fmt(t.common.hoursLong, { hours: p.hours })}</p>}
+                  {p.hours && <p className="text-sm text-muted">{p.hours === 1 ? t.common.hourLong : fmt(t.common.hoursLong, { hours: p.hours })}</p>}
                   {p.description && <p className="mt-4 text-sm text-muted">{p.description}</p>}
                   <ul className="mt-6 flex-1 space-y-2 text-sm">
                     {(p.includes ?? []).map((item) => (

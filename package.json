@@ -33,7 +33,8 @@
     "content:posts": "cross-env PAYLOAD_MIGRATING=true NODE_OPTIONS=--no-deprecation payload run scripts/content-refresh/posts.ts",
     "db:copy-live": "node scripts/copy-live-db.mjs",
     "sample:testimonials": "cross-env DATABASE_URL=file:./neonlens-live-copy.db PAYLOAD_MIGRATING=true NODE_OPTIONS=--no-deprecation payload run scripts/sample-testimonials.ts",
-    "dev:copy": "cross-env DATABASE_URL=file:./neonlens-live-copy.db PAYLOAD_MIGRATING=true next dev"
+    "dev:copy": "cross-env DATABASE_URL=file:./neonlens-live-copy.db PAYLOAD_MIGRATING=true next dev",
+    "content:winter": "cross-env PAYLOAD_MIGRATING=true NODE_OPTIONS=--no-deprecation payload run scripts/content-refresh/winter-post.ts"
   },
   "engines": {
     "node": "22.x"
