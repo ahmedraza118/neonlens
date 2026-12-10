@@ -71,9 +71,28 @@ function blobPlugin(): Plugin {
     // the file directly from the browser to Blob storage, so high-res photos and videos work.
     clientUploads: true,
     // Keep the storage columns in the schema even locally (no token), so the database
-    // migrations match production.
-    alwaysInsertFields: true,
+    // migrations match production. With R2 active, the R2 plugins add the same columns.
+    alwaysInsertFields: storageBackend !== 'r2',
   })
 }
 
-export const storagePlugins = (): Plugin[] => (storageBackend === 'r2' ? r2Plugins() : [blobPlugin()])
+/**
+ * Switched-off R2 plugin, used when R2 is not configured (local development). It adds no fields,
+ * but registers R2's admin upload component, so the generated admin import map
+ * (src/app/(payload)/admin/importMap.js) is the same on every machine. Without it, running the
+ * dev server locally drops that component from the map, and committing that blanks the live admin.
+ */
+function r2PluginDisabled(): Plugin {
+  return s3Storage({
+    enabled: false,
+    bucket: '',
+    config: {},
+    collections: { media: true, 'client-media': { prefix: 'private' } },
+    clientUploads: true,
+  })
+}
+
+// Every plugin is always registered (unused ones switched off) so the admin import map never
+// depends on which storage settings this machine has.
+export const storagePlugins = (): Plugin[] =>
+  storageBackend === 'r2' ? [...r2Plugins(), blobPlugin()] : [r2PluginDisabled(), blobPlugin()]
