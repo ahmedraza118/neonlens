@@ -238,3 +238,16 @@ business across many sites; (c) reviews and mentions on third-party sites.
     6. EN birthday (discovered)
     7. EN restaurant (discovered)
     8. EN corporate, product, brand video and arts & culture (all unknown)
+
+**2026-12-12**
+- Prices removed everywhere (pages, chat, structured data, 4 blog posts). The booking form is now a flexible request with email and phone required. Code changes go live with the next deploy; the blog posts are already changed in the CMS.
+- Site settings (live): Instagram `lumenza.ro`, TikTok `@lumenza.ro` and YouTube `@lumenzaframes` saved. They show in the footer, on /links and in `sameAs`. The About photo is now Mani instead of the placeholder (media 20).
+- Code (needs deploy): the About hero is a 2×2 grid of the service cover photos, with placeholders skipped.
+- Placeholders still live (real photos needed):
+  - Location heroes: Snagov, Ilfov, Corbeanca, Mogoșoaia, Voluntari.
+  - Homepage hero/share image (media 21).
+  - Service covers: brand video, corporate event, product, christening.
+  - Winter post cover (media 65).
+- **After the deploy:**
+  - Google: request indexing for /rezervare, /en/book, /despre-noi, /en/about, the 4 rewritten posts, then the service-page list from 2026-12-10.
+  - Bing: resubmit the same URLs.
