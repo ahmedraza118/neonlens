@@ -20,7 +20,7 @@ export type LeadInput = {
   sourcePage?: string
   referrer?: string
   utm?: Record<string, string>
-  source: 'form' | 'quote' | 'chat'
+  source: 'form' | 'quote' | 'chat' | 'booking'
 }
 
 /** Saves a lead, alerts the studio and sends the client's auto-reply. Shared by every lead channel. */
@@ -62,7 +62,7 @@ export async function createLead(input: LeadInput, locale: Locale) {
   ]
 
   await Promise.allSettled([
-    notifyStudio(`New inquiry: ${input.name}${input.service ? ` — ${input.service}` : ''}`, rows, input.email),
+    notifyStudio(`${input.source === 'booking' ? 'New booking request' : 'New inquiry'}: ${input.name}${input.service ? ` — ${input.service}` : ''}`, rows, input.email),
     // Instant auto-reply: fast responses win bookings.
     sendEmail({
       to: input.email,

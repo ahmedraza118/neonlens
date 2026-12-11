@@ -2,6 +2,7 @@ import { intlLocale, type Locale, withLocale } from '@/i18n/config'
 import type { Location, Media, Post, Project, Service, SiteSetting, Team, Testimonial } from '@/payload-types'
 
 import { absoluteMediaUrl } from './media-url'
+import { SHOW_PRICES } from './site'
 import { absoluteUrl, isPlaceholderMedia } from './utils'
 
 /**
@@ -110,7 +111,7 @@ export function localBusiness(
           itemListElement: opts.services.map((s) => ({
             '@type': 'Offer',
             itemOffered: { '@type': 'Service', name: s.title, url: absoluteUrl(withLocale(`/services/${s.slug}`, lang)) },
-            priceSpecification: { '@type': 'PriceSpecification', minPrice: s.startingPrice, priceCurrency: settings.currency },
+            priceSpecification: SHOW_PRICES ? { '@type': 'PriceSpecification', minPrice: s.startingPrice, priceCurrency: settings.currency } : undefined,
           })),
         }
       : undefined,
@@ -143,14 +144,17 @@ export function serviceSchema(service: Service, settings: SiteSetting, location?
     image: imageUrl(service.heroImage),
     provider: { '@id': ORG_ID },
     areaServed: location ? placeSchema(location, false) : undefined,
-    offers: (service.packages ?? []).map((p) => ({
-      '@type': 'Offer',
-      name: p.name,
-      price: p.price,
-      priceCurrency: settings.currency,
-      description: p.description ?? undefined,
-      url: absoluteUrl(withLocale(`/book?service=${service.slug}`, lang)),
-    })),
+    // No Offer prices while prices are hidden on the site: structured data must match the page.
+    offers: SHOW_PRICES
+      ? (service.packages ?? []).map((p) => ({
+          '@type': 'Offer',
+          name: p.name,
+          price: p.price,
+          priceCurrency: settings.currency,
+          description: p.description ?? undefined,
+          url: absoluteUrl(withLocale(`/book?service=${service.slug}`, lang)),
+        }))
+      : undefined,
   }
 }
 

@@ -6,6 +6,7 @@ import { localeFromParams } from '@/i18n/server'
 import type { Locale } from '@/i18n/config'
 import { getSettings } from '@/lib/queries'
 import { buildMetadata } from '@/lib/seo'
+import { whatsappHref } from '@/lib/utils'
 
 export const revalidate = 3600
 
@@ -27,7 +28,6 @@ const copy: Record<Locale, {
   call: string
   visitors: string
   services: string
-  pricing: string
   review: string
   maps: string
   email: string
@@ -37,14 +37,13 @@ const copy: Record<Locale, {
 }> = {
   ro: {
     metaTitle: 'Lumenza: toate linkurile, fotograf și videograf în București',
-    metaDescription: 'Rezervă o ședință foto în București, scrie-ne pe WhatsApp, vezi prețurile și urmărește Lumenza pe Instagram. Toate linkurile într-un singur loc.',
+    metaDescription: 'Rezervă o ședință foto în București, scrie-ne pe WhatsApp, vezi serviciile și urmărește Lumenza pe Instagram. Toate linkurile într-un singur loc.',
     intro: 'Fotograf și videograf în București și Ilfov. Ședințe foto, evenimente, branduri și turiști, în română și engleză.',
     whatsapp: 'Scrie-ne pe WhatsApp',
     book: 'Rezervă o dată',
     call: 'Sună-ne',
     visitors: 'Ședință foto pentru turiști în București',
     services: 'Toate serviciile',
-    pricing: 'Prețuri',
     review: 'Lasă-ne o recenzie pe Google',
     maps: 'Lumenza pe Google Maps',
     email: 'Trimite-ne un email',
@@ -54,14 +53,13 @@ const copy: Record<Locale, {
   },
   en: {
     metaTitle: 'Lumenza links: photographer and videographer in Bucharest',
-    metaDescription: 'Book a photoshoot in Bucharest, message us on WhatsApp, see prices and follow Lumenza on Instagram. All our links in one place.',
+    metaDescription: 'Book a photoshoot in Bucharest, message us on WhatsApp, see our services and follow Lumenza on Instagram. All our links in one place.',
     intro: 'Photographer and videographer in Bucharest and Ilfov. Photoshoots, events, brands and visitors, in English and Romanian.',
     whatsapp: 'Message us on WhatsApp',
     book: 'Book a date',
     call: 'Call us',
     visitors: 'Vacation photoshoot in Bucharest',
     services: 'All services',
-    pricing: 'Prices',
     review: 'Leave us a Google review',
     maps: 'Lumenza on Google Maps',
     email: 'Send us an email',
@@ -92,7 +90,7 @@ export default async function LinksPage({ params }: Props) {
   const { lang, href } = await localeFromParams(params)
   const c = copy[lang]
   const settings = await getSettings()
-  const whatsapp = settings.whatsapp?.replace(/\D/g, '')
+  const whatsapp = whatsappHref(settings.whatsapp)
   const phoneHref = settings.phone ? `tel:${settings.phone.replace(/[^\d+]/g, '')}` : null
   const socials = Object.entries(settings.social ?? {}).filter(
     (e): e is [string, string] => typeof e[1] === 'string' && e[1].length > 0 && e[0] in SOCIAL_LABELS,
@@ -109,7 +107,7 @@ export default async function LinksPage({ params }: Props) {
         <ul className="mt-8 space-y-3">
           {whatsapp && (
             <li>
-              <a className={primary} href={`https://wa.me/${whatsapp}`} target="_blank" rel="noopener noreferrer">
+              <a className={primary} href={whatsapp} target="_blank" rel="noopener noreferrer">
                 {c.whatsapp}
               </a>
             </li>
@@ -127,11 +125,6 @@ export default async function LinksPage({ params }: Props) {
           <li>
             <Link className={secondary} href={href('/services')}>
               {c.services}
-            </Link>
-          </li>
-          <li>
-            <Link className={secondary} href={href('/pricing')}>
-              {c.pricing}
             </Link>
           </li>
           {settings.googleReviewUrl && (

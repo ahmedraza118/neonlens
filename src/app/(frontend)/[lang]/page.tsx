@@ -13,6 +13,7 @@ import { fmt } from '@/i18n/config'
 import { localeFromParams } from '@/i18n/server'
 import { asMedia, getHomepage, getLocations, getProjects, getServices, getSettings, getTeam, getTestimonials, populated } from '@/lib/queries'
 import { buildMetadata } from '@/lib/seo'
+import { SHOW_PRICES } from '@/lib/site'
 import { formatMoney } from '@/lib/utils'
 import type { Project, Service } from '@/payload-types'
 
@@ -60,7 +61,7 @@ export default async function HomePage({ params }: Props) {
     eyebrow: service?.title ?? '',
     title: service?.tagline ?? '',
     text: service?.excerpt,
-    price: service ? `${t.common.fromCap} ${formatMoney(service.startingPrice, settings.currency, lang)}` : null,
+    price: service && SHOW_PRICES ? `${t.common.fromCap} ${formatMoney(service.startingPrice, settings.currency, lang)}` : null,
     href: href(service ? `/services/${service.slug}` : '/services'),
     ctaLabel: fmt(t.hero.explore, { service: service?.title.toLocaleLowerCase(lang) ?? t.nav.services.toLocaleLowerCase(lang) }),
     image: asMedia(service?.heroImage),

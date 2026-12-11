@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { fmt } from '@/i18n/config'
 import { getI18n } from '@/i18n/server'
 import { populated } from '@/lib/populated'
+import { SHOW_PRICES } from '@/lib/site'
 import { formatDate, formatMoney } from '@/lib/utils'
 import type { Location, Post, Project, Service, Testimonial } from '@/payload-types'
 
@@ -40,8 +41,14 @@ export function ServiceCard({ service, currency }: { service: Service; currency:
         <h3 className="text-lg font-semibold">{service.title}</h3>
         <p className="mt-2 flex-1 text-sm text-muted">{service.excerpt}</p>
         <p className="mt-5 text-sm">
-          <span className="text-muted">{t.common.from} </span>
-          <span className="font-semibold text-fg">{formatMoney(service.startingPrice, currency, lang)}</span>
+          {SHOW_PRICES ? (
+            <>
+              <span className="text-muted">{t.common.from} </span>
+              <span className="font-semibold text-fg">{formatMoney(service.startingPrice, currency, lang)}</span>
+            </>
+          ) : (
+            <span className="font-semibold text-fg">{t.common.viewService}</span>
+          )}
           <span aria-hidden className="float-right text-accent transition group-hover:translate-x-1">→</span>
         </p>
       </div>

@@ -65,6 +65,7 @@ export const Inquiries: CollectionConfig = {
         { label: 'Inquiry form', value: 'form' },
         { label: 'Quote calculator', value: 'quote' },
         { label: 'Website assistant', value: 'chat' },
+        { label: 'Booking request', value: 'booking' },
       ],
     },
     { name: 'contactedAt', type: 'date', admin: { position: 'sidebar', readOnly: true, description: 'Set automatically when the status first leaves New.' } },

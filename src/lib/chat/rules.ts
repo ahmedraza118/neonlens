@@ -3,6 +3,7 @@
  * Everything comes from the studio's own CMS data, so it can never invent a price or a promise.
  */
 import { type Locale, withLocale } from '@/i18n/config'
+import { SHOW_PRICES } from '@/lib/site'
 import { formatMoney } from '@/lib/utils'
 
 export type Knowledge = {
@@ -124,6 +125,11 @@ const L = {
     unknown: 'Nu am un răspuns sigur la asta și prefer să nu ghicesc. Lasă-ne datele tale și îți răspunde direct cineva din echipă, de obicei în aceeași zi.',
     portfolio: 'Vezi portofoliul',
     pricing: 'Vezi prețurile',
+    tailored: (s?: string) => `${s ? `${s}: fiecare` : 'Fiecare'} ședință e planificată în funcție de tine: durată, locuri, foto sau video. Trimite-ne o cerere de rezervare cu ce îți dorești și îți pregătim oferta potrivită, de obicei în aceeași zi.`,
+    depositHidden: 'Confirmăm personal fiecare rezervare. După ce ne trimiți cererea, primești toate detaliile pentru data ta.',
+    areasPlain: (a: string) => `Lucrăm în ${a}.`,
+    placeServe: (p: string) => `Da, lucrăm în ${p}.`,
+    helloPlain: (n: string) => `Bună! Sunt asistentul virtual ${n}. Te pot ajuta cu serviciile noastre, cu verificarea unei date sau cu o rezervare. Cu ce începem?`,
   },
   en: {
     hello: (n: string) => `Hi! I'm the ${n} virtual assistant. I can help with prices, checking a date or the areas we cover. Where shall we start?`,
@@ -146,6 +152,11 @@ const L = {
     unknown: "I don't have a reliable answer to that and would rather not guess. Leave your details and someone from the team will reply directly, usually the same day.",
     portfolio: 'See the portfolio',
     pricing: 'See prices',
+    tailored: (s?: string) => `${s ? `${s}: every` : 'Every'} session is planned around you: length, places, photos or video. Send us a booking request with what you have in mind and we will prepare the right offer for you, usually the same day.`,
+    depositHidden: 'We confirm every booking personally. Once you send your request, you get all the details for your date.',
+    areasPlain: (a: string) => `We work across ${a}.`,
+    placeServe: (p: string) => `Yes, we work in ${p}.`,
+    helloPlain: (n: string) => `Hi! I'm the ${n} virtual assistant. I can help with our services, checking a date or making a booking. Where shall we start?`,
   },
 } as const
 
@@ -165,7 +176,10 @@ export async function answerWithRules(opts: {
   const href = (p: string) => withLocale(p, lang)
   const money = (n: number) => formatMoney(n, k.business.currency, lang)
   const service = findService(k, t)
-  const pricingLink: ChatAction = { type: 'link', label: l.calc, href: href(service ? `/pricing?service=${service.slug}` : '/pricing') }
+  // With prices hidden, every "see prices" button becomes a booking request.
+  const pricingLink: ChatAction = SHOW_PRICES
+    ? { type: 'link', label: l.calc, href: href(service ? `/pricing?service=${service.slug}` : '/pricing') }
+    : { type: 'link', label: l.book, href: href(service ? `/book?service=${service.slug}` : '/book') }
 
   const date = parseDate(message, today)
   const wantsDate = has(t, /liber|disponibil|ocupat|avail|free on|\bfree\b|data mea|data de|check.*date/)
@@ -179,9 +193,10 @@ export async function answerWithRules(opts: {
   }
   if (wantsDate) return { text: l.askDate, topic: 'availability', answered: true, actions: [] }
 
-  if (has(t, /avans|garantie|deposit|arvun/)) return { text: l.deposit(k.business.depositPercent), topic: 'deposit', answered: true, actions: [{ type: 'link', label: l.book, href: href('/book') }] }
+  if (has(t, /avans|garantie|deposit|arvun/)) return { text: SHOW_PRICES ? l.deposit(k.business.depositPercent) : l.depositHidden, topic: 'deposit', answered: true, actions: [{ type: 'link', label: l.book, href: href('/book') }] }
 
   if (has(t, /pret|\bcost|tarif|pachet|price|how much|cat e\b|cat este|package|\brates?\b/)) {
+    if (!SHOW_PRICES) return { text: l.tailored(service?.title), topic: 'price', answered: true, actions: [pricingLink, { type: 'lead_form', service: service?.title }] }
     if (service?.packages.length) {
       return { text: [l.pkgIntro(service.title), ...service.packages.map((p) => l.pkgLine(p.name, money(p.price), p.hours))].join('\n'), topic: 'price', answered: true, actions: [pricingLink, { type: 'link', label: l.book, href: href(`/book?service=${service.slug}`) }] }
     }
@@ -195,14 +210,14 @@ export async function answerWithRules(opts: {
   if (has(t, /telefon|\bsun|whatsapp|email|contact|vorbesc|vorbi|om real|persoana|human|person|\bcall\b|talk to|speak to/)) {
     return { text: l.contact(k.business), topic: 'contact', answered: true, actions: [{ type: 'lead_form', service: service?.title, location: place?.name }] }
   }
-  if (place) return { text: place.travelFee ? l.placeFee(place.name, money(place.travelFee)) : l.placeFree(place.name), topic: 'areas', answered: true, actions: [pricingLink, { type: 'link', label: l.book, href: href('/book') }] }
+  if (place) return { text: !SHOW_PRICES ? l.placeServe(place.name) : place.travelFee ? l.placeFee(place.name, money(place.travelFee)) : l.placeFree(place.name), topic: 'areas', answered: true, actions: SHOW_PRICES ? [pricingLink, { type: 'link', label: l.book, href: href('/book') }] : [pricingLink] }
   if (has(t, /zona|zone|deplasar|ilfov|bucuresti|travel|area|location|unde lucrati/)) {
-    return { text: l.areas(k.locations.map((p) => p.name).join(', ')), topic: 'areas', answered: true, actions: [pricingLink] }
+    return { text: (SHOW_PRICES ? l.areas : l.areasPlain)(k.locations.map((p) => p.name).join(', ')), topic: 'areas', answered: true, actions: [pricingLink] }
   }
   if (has(t, /rezerv|\bbook|programez/)) return { text: l.askDate, topic: 'booking', answered: true, actions: [{ type: 'link', label: l.book, href: href(`/book${service ? `?service=${service.slug}` : ''}`) }] }
   if (has(t, /portofoliu|portfolio|exemple|examples|poze|lucrari/)) return { text: service ? service.excerpt : k.services.map((s) => s.title).join(', '), topic: 'portfolio', answered: true, actions: [{ type: 'link', label: l.portfolio, href: href('/portfolio') }] }
-  if (service) return { text: `${service.excerpt}\n${l.from(service.title, money(service.startingPrice))}`, topic: 'service', answered: true, actions: [pricingLink, { type: 'link', label: l.book, href: href(`/book?service=${service.slug}`) }] }
-  if (has(t, /^(buna|salut|hello|hi|hey|neata|servus)\b/)) return { text: l.hello(k.business.name), topic: 'greeting', answered: true, actions: [] }
+  if (service) return { text: SHOW_PRICES ? `${service.excerpt}\n${l.from(service.title, money(service.startingPrice))}` : service.excerpt, topic: 'service', answered: true, actions: SHOW_PRICES ? [pricingLink, { type: 'link', label: l.book, href: href(`/book?service=${service.slug}`) }] : [pricingLink] }
+  if (has(t, /^(buna|salut|hello|hi|hey|neata|servus)\b/)) return { text: (SHOW_PRICES ? l.hello : l.helloPlain)(k.business.name), topic: 'greeting', answered: true, actions: [] }
 
   return { text: l.unknown, topic: 'unknown', answered: false, actions: [{ type: 'lead_form' }] }
 }

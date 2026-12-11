@@ -8,6 +8,7 @@ import { fmt } from '@/i18n/config'
 import { localeFromParams } from '@/i18n/server'
 import { getLocations, getServices, getSettings } from '@/lib/queries'
 import { buildMetadata } from '@/lib/seo'
+import { whatsappHref } from '@/lib/utils'
 
 export const revalidate = 3600
 
@@ -39,6 +40,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function ContactPage({ params }: Props) {
   const { t, href } = await localeFromParams(params)
   const [settings, services, locations] = await Promise.all([getSettings(), getServices(), getLocations()])
+  const whatsapp = whatsappHref(settings.whatsapp)
   const phoneHref = `tel:${settings.phone.replace(/[^\d+]/g, '')}`
   const hours = (settings.openingHours ?? []).filter((o) => o.days && o.days.length > 0 && o.opens && o.closes)
   const street = settings.address?.street
@@ -60,8 +62,8 @@ export default async function ContactPage({ params }: Props) {
             <a href={phoneHref} className="btn-primary" data-cta="contact_call">
               {fmt(t.contact.call, { phone: settings.phone })}
             </a>
-            {settings.whatsapp && (
-              <a href={`https://wa.me/${settings.whatsapp}`} target="_blank" rel="noopener" className="btn-ghost" data-cta="contact_whatsapp">
+            {whatsapp && (
+              <a href={whatsapp} target="_blank" rel="noopener" className="btn-ghost" data-cta="contact_whatsapp">
                 {t.contact.whatsappCta}
               </a>
             )}

@@ -4,6 +4,7 @@ import { fmt } from '@/i18n/config'
 import { getI18n } from '@/i18n/server'
 import { getProjects, getTeam, getTestimonials } from '@/lib/queries'
 import { galleryItems, groupGalleryItems, serviceGalleryEntries } from '@/lib/gallery'
+import { SHOW_PRICES } from '@/lib/site'
 import { formatMoney } from '@/lib/utils'
 import type { Location, Service, SiteSetting } from '@/payload-types'
 
@@ -86,16 +87,22 @@ export async function ServiceBody({ service, settings, location }: { service: Se
         <section className="bg-accent-soft py-20">
           <div className="container-x">
             <SectionHeading eyebrow={t.services.packagesEyebrow} title={t.services.packagesTitle}>
-              {t.services.packagesIntro.split('{link}')[0]}
-              <Link href={href(`/pricing?service=${service.slug}`)} className="text-accent-2 underline">{t.services.quoteCalculator}</Link>
-              {t.services.packagesIntro.split('{link}')[1]}
+              {SHOW_PRICES ? (
+                <>
+                  {t.services.packagesIntro.split('{link}')[0]}
+                  <Link href={href(`/pricing?service=${service.slug}`)} className="text-accent-2 underline">{t.services.quoteCalculator}</Link>
+                  {t.services.packagesIntro.split('{link}')[1]}
+                </>
+              ) : (
+                t.services.packagesIntroOffer
+              )}
             </SectionHeading>
             <div className="grid gap-6 lg:grid-cols-3">
               {service.packages.map((p) => (
                 <div key={p.id} className={`card relative flex flex-col p-8 ${p.popular ? 'border-accent ring-1 ring-accent' : ''}`}>
                   {p.popular && <span className="absolute -top-3 left-8 rounded-full bg-accent px-3 py-1 text-xs font-semibold text-white">{t.services.mostBooked}</span>}
                   <h3 className="text-xl font-bold">{p.name}</h3>
-                  <p className="mt-3 font-display text-4xl font-bold">{formatMoney(p.price, settings.currency, lang)}</p>
+                  {SHOW_PRICES && <p className="mt-3 font-display text-4xl font-bold">{formatMoney(p.price, settings.currency, lang)}</p>}
                   {p.hours && <p className="text-sm text-muted">{p.hours === 1 ? t.common.hourLong : fmt(t.common.hoursLong, { hours: p.hours })}</p>}
                   {p.description && <p className="mt-4 text-sm text-muted">{p.description}</p>}
                   <ul className="mt-6 flex-1 space-y-2 text-sm">

@@ -13,7 +13,8 @@ import { serviceSchema } from '@/lib/jsonld'
 import { serviceGalleryEntries } from '@/lib/gallery'
 import { getServices, getSettings, populated } from '@/lib/queries'
 import { buildMetadata } from '@/lib/seo'
-import { formatMoney, isPlaceholderMedia } from '@/lib/utils'
+import { SHOW_PRICES } from '@/lib/site'
+import { formatMoney, isPlaceholderMedia, whatsappHref } from '@/lib/utils'
 import type { Media } from '@/payload-types'
 
 export const revalidate = 3600
@@ -46,8 +47,7 @@ export default async function VacationPhotographerPage({ params }: Props) {
   for (const m of [service?.heroImage, ...(service ? serviceGalleryEntries(service).map((e) => e.media) : [])] as Array<Media | number | null | undefined>) {
     if (m && typeof m === 'object' && m.url && m.mimeType?.startsWith('image/') && !isPlaceholderMedia(m) && !slides.some((s) => s.id === m.id)) slides.push(m)
   }
-  const whatsapp = settings.whatsapp?.replace(/\D/g, '')
-  const whatsappHref = whatsapp ? `https://wa.me/${whatsapp}?text=${encodeURIComponent(copy.whatsappText)}` : null
+  const whatsapp = whatsappHref(settings.whatsapp, copy.whatsappText)
   const packages = service?.packages ?? []
 
   return (
@@ -59,7 +59,7 @@ export default async function VacationPhotographerPage({ params }: Props) {
         subtitle={
           <>
             {copy.lead}
-            {service?.startingPrice ? (
+            {SHOW_PRICES && service?.startingPrice ? (
               <span className="mt-3 block">
                 {t.common.fromCap} <span className="font-semibold text-fg">{formatMoney(service.startingPrice, settings.currency, lang)}</span>
               </span>
@@ -69,8 +69,8 @@ export default async function VacationPhotographerPage({ params }: Props) {
         image={service?.heroImage}
         slides={slides.slice(0, 12)}
       >
-        {whatsappHref && (
-          <a href={whatsappHref} target="_blank" rel="noopener" className="btn-primary" data-cta="visitors_whatsapp">
+        {whatsapp && (
+          <a href={whatsapp} target="_blank" rel="noopener" className="btn-primary" data-cta="visitors_whatsapp">
             {copy.whatsappCta}
           </a>
         )}
@@ -120,7 +120,7 @@ export default async function VacationPhotographerPage({ params }: Props) {
                 <div key={p.id} className={`card relative flex flex-col p-8 ${p.popular ? 'border-accent ring-1 ring-accent' : ''}`}>
                   {p.popular && <span className="absolute -top-3 left-8 rounded-full bg-accent px-3 py-1 text-xs font-semibold text-white">{t.services.mostBooked}</span>}
                   <h3 className="text-xl font-bold">{p.name}</h3>
-                  <p className="mt-3 font-display text-4xl font-bold">{formatMoney(p.price, settings.currency, lang)}</p>
+                  {SHOW_PRICES && <p className="mt-3 font-display text-4xl font-bold">{formatMoney(p.price, settings.currency, lang)}</p>}
                   {p.hours && <p className="text-sm text-muted">{p.hours === 1 ? t.common.hourLong : fmt(t.common.hoursLong, { hours: p.hours })}</p>}
                   {p.description && <p className="mt-4 text-sm text-muted">{p.description}</p>}
                   <ul className="mt-6 flex-1 space-y-2 text-sm">

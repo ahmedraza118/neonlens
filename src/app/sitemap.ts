@@ -42,13 +42,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const pages: Entry[] = [
     // No lastModified on fixed pages: a date that is always "now" teaches Google to ignore it.
     { path: '/', changeFrequency: 'weekly', priority: 1 },
-    ...['/services', '/portfolio', '/pricing', '/book', '/locations', '/about', '/contact', '/reviews', '/blog', '/faq', '/team'].filter((path) => isShown(path, presence)).map((path) => ({
+    ...['/services', '/portfolio', '/book', '/locations', '/about', '/contact', '/reviews', '/blog', '/faq', '/team'].filter((path) => isShown(path, presence)).map((path) => ({
       path,
       changeFrequency: 'weekly' as const,
       priority: 0.8,
     })),
     { path: '/vacation-photographer-bucharest', changeFrequency: 'monthly', priority: 0.9 },
-  { path: '/links', changeFrequency: 'monthly', priority: 0.3 },
+    { path: '/links', changeFrequency: 'monthly', priority: 0.3 },
     { path: '/privacy', changeFrequency: 'yearly', priority: 0.2 },
     ...services.map((s, i) => ({
       path: localizedPaths(serviceSlugs[i], (x) => `/services/${x}`),

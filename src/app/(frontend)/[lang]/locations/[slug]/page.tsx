@@ -13,6 +13,7 @@ import { localeFromParams } from '@/i18n/server'
 import { getLocation, getLocations, getProjects, getServices, getSettings, getSlugs, populated } from '@/lib/queries'
 import { buildMetadata, localizedPaths } from '@/lib/seo'
 import { hasAreaPage } from '@/lib/areas'
+import { SHOW_PRICES } from '@/lib/site'
 import { formatMoney } from '@/lib/utils'
 
 export const revalidate = 3600
@@ -83,7 +84,7 @@ export default async function LocationPage({ params }: Props) {
             >
               <span>
                 <span className="block text-lg font-bold">{hasAreaPage(location, s.id) || location.isPrimary ? fmt(t.common.in, { service: s.title, city: location.name }) : s.title}</span>
-                <span className="text-sm text-muted">{t.common.from} {formatMoney(s.startingPrice, settings.currency, lang)}</span>
+                {SHOW_PRICES && <span className="text-sm text-muted">{t.common.from} {formatMoney(s.startingPrice, settings.currency, lang)}</span>}
               </span>
               <span aria-hidden className="text-accent">→</span>
             </Link>

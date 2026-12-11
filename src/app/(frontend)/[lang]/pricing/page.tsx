@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { permanentRedirect } from 'next/navigation'
 import { Suspense } from 'react'
 
 import { Breadcrumbs } from '@/components/Breadcrumbs'
@@ -10,6 +11,7 @@ import { localeFromParams } from '@/i18n/server'
 import { getLocation, getLocations, getPricing, getService, getServices, getSettings, populated } from '@/lib/queries'
 import type { AddOn, Rate } from '@/lib/quote'
 import { buildMetadata } from '@/lib/seo'
+import { SHOW_PRICES } from '@/lib/site'
 import { formatMoney } from '@/lib/utils'
 import type { Service } from '@/payload-types'
 
@@ -17,6 +19,7 @@ type Props = { params: Promise<{ lang: string }>; searchParams: Promise<{ servic
 
 export async function generateMetadata({ params }: Pick<Props, 'params'>): Promise<Metadata> {
   const { lang, t } = await localeFromParams(params)
+  if (!SHOW_PRICES) return {} // the page redirects to the booking request
   const [settings, services] = await Promise.all([getSettings(), getServices()])
   const from = Math.min(...services.map((s) => s.startingPrice))
   return buildMetadata({
@@ -30,8 +33,10 @@ export async function generateMetadata({ params }: Pick<Props, 'params'>): Promi
 const idOf = (v: Service | number | null | undefined) => (typeof v === 'object' && v ? v.id : (v ?? 0))
 
 export default async function PricingPage({ params, searchParams }: Props) {
-  const { lang, t } = await localeFromParams(params)
+  const { lang, t, href } = await localeFromParams(params)
   const { service, location } = await searchParams
+  // Prices are hidden: old links and Google results for the pricing page go to the booking request.
+  if (!SHOW_PRICES) permanentRedirect(href(service ? `/book?service=${encodeURIComponent(service)}` : '/book'))
   const [settings, pricing, services, locations, chosenService, chosenLocation] = await Promise.all([
     getSettings(),
     getPricing(),

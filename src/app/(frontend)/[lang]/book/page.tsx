@@ -1,7 +1,5 @@
 import type { Metadata } from 'next'
 
-import Link from 'next/link'
-
 import { BookingForm } from '@/components/BookingForm'
 import { Breadcrumbs } from '@/components/Breadcrumbs'
 import { Stars } from '@/components/Cards'
@@ -9,8 +7,9 @@ import { fmt } from '@/i18n/config'
 import { localeFromParams } from '@/i18n/server'
 import { getAvailabilityRules, isDateBookable } from '@/lib/availability'
 import { releasePendingBooking } from '@/lib/bookings'
-import { getPricing, getService, getServices, getSettings, getTestimonials } from '@/lib/queries'
+import { getService, getServices, getSettings, getTestimonials } from '@/lib/queries'
 import { buildMetadata } from '@/lib/seo'
+import { whatsappHref } from '@/lib/utils'
 
 export const dynamic = 'force-dynamic'
 
@@ -27,24 +26,28 @@ export async function generateMetadata({ params }: Pick<Props, 'params'>): Promi
 }
 
 export default async function BookPage({ params: routeParams, searchParams }: Props) {
-  const { t, href } = await localeFromParams(routeParams)
+  const { t } = await localeFromParams(routeParams)
   const params = await searchParams
   // Back from Stripe with "cancel": free the date this client was holding before showing the calendar.
   if (params.cancelled) await releasePendingBooking(params.cancelled)
-  const [settings, pricing, services, rules, testimonials, chosenService] = await Promise.all([
+  const [settings, services, rules, testimonials] = await Promise.all([
     getSettings(),
-    getPricing(),
     getServices(),
     getAvailabilityRules(),
     getTestimonials({ featured: true }),
     // The slug in the URL may be the other language's, after using the language switcher.
-    params.service ? getService(params.service) : null,
   ])
+  // The list already has every service; the slug lookup is only needed for a link in the other language.
+  const chosenService = params.service ? (services.find((s) => s.slug === params.service) ?? (await getService(params.service))) : null
   const review = testimonials[0]
+  const whatsapp = whatsappHref(settings.whatsapp, t.book.whatsappText)
   const googleRating = settings.googleRating?.value && settings.googleRating?.count ? settings.googleRating : null
-  const bookable = services
-    .filter((s) => s.packages && s.packages.length > 0)
-    .map((s) => ({ slug: s.slug!, title: s.title, packages: s.packages!.map((p, i) => ({ id: p.id ?? String(i), name: p.name, price: p.price, hours: p.hours, includes: p.includes, popular: p.popular })) }))
+  // Every service can be requested; package names and hours only (prices are never sent to the page).
+  const bookable = services.map((s) => ({
+    slug: s.slug!,
+    title: s.title,
+    packages: (s.packages ?? []).map((p, i) => ({ id: p.id ?? String(i), name: p.name, hours: p.hours, popular: p.popular })),
+  }))
 
   return (
     <section className="container-x pt-12 pb-24">
@@ -52,15 +55,12 @@ export default async function BookPage({ params: routeParams, searchParams }: Pr
       <div className="mt-8 mb-12 max-w-2xl">
         <p className="eyebrow mb-3">{t.book.eyebrow}</p>
         <h1 className="text-4xl font-bold sm:text-5xl">{t.book.title}</h1>
-        <p className="mt-4 text-lg text-muted">{fmt(t.book.intro, { percent: pricing.depositPercent })}</p>
+        <p className="mt-4 text-lg text-muted">{t.book.intro}</p>
         {params.cancelled && <p role="status" className="mt-4 rounded-xl border border-accent/40 bg-accent/10 p-4 text-sm">{t.book.cancelled}</p>}
       </div>
       <BookingForm
         services={bookable}
         rules={rules}
-        depositPercent={pricing.depositPercent}
-        currency={settings.currency}
-        onlinePayments={Boolean(process.env.STRIPE_SECRET_KEY)}
         initialService={chosenService?.slug ?? undefined}
         initialPackage={params.package}
         initialDate={params.date && isDateBookable(rules, params.date) ? params.date : undefined}
@@ -83,11 +83,13 @@ export default async function BookPage({ params: routeParams, searchParams }: Pr
             )}
           </figure>
         )}
-        <div className="card p-6">
-          <h2 className="text-lg font-bold">{t.book.notReady}</h2>
-          <p className="mt-2 text-sm text-muted">{t.book.notReadyText}</p>
-          <Link href={href('/contact')} data-cta="book_ask_first" className="btn-ghost mt-4">{t.book.askFirst}</Link>
-        </div>
+        {whatsapp && (
+          <div className="card p-6">
+            <h2 className="text-lg font-bold">{t.book.notReady}</h2>
+            <p className="mt-2 text-sm text-muted">{t.book.notReadyText}</p>
+            <a href={whatsapp} target="_blank" rel="noopener" data-cta="book_whatsapp" className="btn-ghost mt-4">{t.book.askFirst}</a>
+          </div>
+        )}
       </div>
     </section>
   )

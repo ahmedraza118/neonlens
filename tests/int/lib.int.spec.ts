@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { decodeClientSession, encodeClientSession, galleryEntriesFromCookieHeader, passwordVersion, validGalleryIds } from '@/lib/client-session'
 import { hashPassword, verifyPassword } from '@/lib/password'
 import { calculateQuote, depositFor, type Rate } from '@/lib/quote'
-import { isGenericFilename, slugify } from '@/lib/utils'
+import { isGenericFilename, slugify, whatsappHref } from '@/lib/utils'
 
 const rate: Rate = { serviceId: 1, baseFee: 600, hourlyRate: 160, minHours: 6, maxHours: 14 }
 
@@ -115,5 +115,14 @@ describe('seo', () => {
     expect(out.length).toBeLessThanOrEqual(155)
     expect(out.endsWith('…')).toBe(true)
     expect(out).not.toMatch(/\s…$/)
+  })
+})
+
+describe('whatsappHref', () => {
+  it('keeps only digits and encodes the message', () => {
+    expect(whatsappHref('+40 712 345 678', 'Salut, ce faci?')).toBe('https://wa.me/40712345678?text=Salut%2C%20ce%20faci%3F')
+    expect(whatsappHref('+40712345678')).toBe('https://wa.me/40712345678')
+    expect(whatsappHref('')).toBeNull()
+    expect(whatsappHref(null)).toBeNull()
   })
 })

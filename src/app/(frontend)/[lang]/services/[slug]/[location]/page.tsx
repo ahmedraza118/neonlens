@@ -13,6 +13,7 @@ import { localeFromParams } from '@/i18n/server'
 import { serviceSchema } from '@/lib/jsonld'
 import { getLocation, getLocations, getService, getServices, getSettings, getSlugs, populated } from '@/lib/queries'
 import { buildMetadata } from '@/lib/seo'
+import { SHOW_PRICES } from '@/lib/site'
 import { formatMoney } from '@/lib/utils'
 
 export const revalidate = 3600
@@ -31,14 +32,13 @@ export async function generateStaticParams({ params }: StaticProps) {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { lang, t } = await localeFromParams(params)
   const { slug, location: locationSlug } = await params
-  const [service, location, settings] = await Promise.all([getService(slug), getLocation(locationSlug), getSettings()])
+  const [service, location] = await Promise.all([getService(slug), getLocation(locationSlug)])
   if (!service || !location || !hasAreaPage(location, service.id)) return {}
   return buildMetadata({
     title: fmt(t.common.in, { service: service.title, city: location.name }),
     description: fmt(t.services.localMetaDescription, {
       service: service.title,
       place: placeName(location),
-      price: formatMoney(service.startingPrice, settings.currency, lang),
     }),
     path: await (async () => {
       const [s, l] = await Promise.all([getSlugs('services', service.id), getSlugs('locations', location.id)])
@@ -81,15 +81,17 @@ export default async function ServiceLocationPage({ params }: Props) {
           </>
         }
         subtitle={
-          <>
-            {t.common.fromCap} <span className="font-semibold text-fg">{formatMoney(service.startingPrice, settings.currency, lang)}</span>
-            {location.travelFee ? fmt(t.services.travel, { price: formatMoney(location.travelFee, settings.currency, lang) }) : t.services.noTravel}
-          </>
+          SHOW_PRICES ? (
+            <>
+              {t.common.fromCap} <span className="font-semibold text-fg">{formatMoney(service.startingPrice, settings.currency, lang)}</span>
+              {location.travelFee ? fmt(t.services.travel, { price: formatMoney(location.travelFee, settings.currency, lang) }) : t.services.noTravel}
+            </>
+          ) : undefined
         }
         image={hero}
       >
         <Link href="#inquire" className="btn-primary">{t.common.checkDate}</Link>
-        <Link href={href(`/pricing?service=${service.slug}&location=${location.slug}`)} className="btn-ghost">{t.common.instantQuoteShort}</Link>
+        {SHOW_PRICES && <Link href={href(`/pricing?service=${service.slug}&location=${location.slug}`)} className="btn-ghost">{t.common.instantQuoteShort}</Link>}
       </PageHero>
 
       <section className="container-x grid gap-12 py-16 lg:grid-cols-[2fr_1fr]">

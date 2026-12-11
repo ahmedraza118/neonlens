@@ -1,6 +1,6 @@
 import { withLocale } from '@/i18n/config'
 import { getLocations, getServices, getSettings } from '@/lib/queries'
-import { absoluteUrl, formatMoney } from '@/lib/utils'
+import { absoluteUrl } from '@/lib/utils'
 
 export const revalidate = 86400
 
@@ -23,7 +23,7 @@ export async function GET() {
     '## Services',
     ...services.map((s) => {
       const roSlug = servicesRo.find((r) => r.id === s.id)?.slug ?? s.slug
-      return `- [${s.title}](${en(`/services/${s.slug}`)}) ([RO](${ro(`/services/${roSlug}`)})): ${s.excerpt} From ${formatMoney(s.startingPrice, settings.currency)}.`
+      return `- [${s.title}](${en(`/services/${s.slug}`)}) ([RO](${ro(`/services/${roSlug}`)})): ${s.excerpt}`
     }),
     '',
     '## For visitors and tourists',
@@ -31,8 +31,7 @@ export async function GET() {
     '',
     '## Key pages',
     `- Portfolio: ${ro('/portfolio')} · ${en('/portfolio')}`,
-    `- Pricing & quote calculator: ${ro('/pricing')} · ${en('/pricing')}`,
-    `- Book a date: ${ro('/book')} · ${en('/book')}`,
+    `- Booking request (flexible dates; every client gets a tailored offer): ${ro('/book')} · ${en('/book')}`,
     `- Areas covered: ${ro('/locations')} · ${en('/locations')}`,
     `- Reviews: ${ro('/reviews')} · ${en('/reviews')}`,
     `- FAQ: ${ro('/faq')} · ${en('/faq')}`,

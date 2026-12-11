@@ -36,7 +36,9 @@
     "dev:copy": "cross-env DATABASE_URL=file:./neonlens-live-copy.db PAYLOAD_MIGRATING=true next dev",
     "growth:list": "cross-env PAYLOAD_MIGRATING=true NODE_OPTIONS=--no-deprecation payload run scripts/growth-tasks-list.ts",
     "growth:tasks": "cross-env PAYLOAD_MIGRATING=true NODE_OPTIONS=--no-deprecation payload run scripts/growth-tasks-seed.ts",
-    "content:winter": "cross-env PAYLOAD_MIGRATING=true NODE_OPTIONS=--no-deprecation payload run scripts/content-refresh/winter-post.ts"
+    "content:winter": "cross-env PAYLOAD_MIGRATING=true NODE_OPTIONS=--no-deprecation payload run scripts/content-refresh/winter-post.ts",
+    "prices:hide": "cross-env PAYLOAD_MIGRATING=true NODE_OPTIONS=--no-deprecation payload run scripts/hide-prices-content.ts",
+    "prices:hide-posts": "cross-env PAYLOAD_MIGRATING=true NODE_OPTIONS=--no-deprecation payload run scripts/hide-prices-posts.ts"
   },
   "engines": {
     "node": "22.x"

@@ -29,6 +29,16 @@
       ],
       "port": 3005,
       "autoPort": false
+    },
+    {
+      "name": "neonlens-copy-quiet",
+      "runtimeExecutable": "/bin/zsh",
+      "runtimeArgs": [
+        "-c",
+        "export PATH=$HOME/.nvm/versions/node/v22.19.0/bin:$PATH && RESEND_API_KEY= TWILIO_ACCOUNT_SID= NOTIFY_WHATSAPP_TO= npm run dev:copy -- -p 3006"
+      ],
+      "port": 3006,
+      "autoPort": false
     }
   ]
 }

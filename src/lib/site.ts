@@ -1,10 +1,16 @@
 import type { Dictionary } from '@/i18n/dictionaries'
 
+/**
+ * Prices are hidden while the studio is new: every client gets a tailored offer after sending a
+ * booking request. Set to true to show package prices, "from €X", the pricing page and the quote
+ * calculator again (the Pricing global and package prices in the admin are kept).
+ */
+export const SHOW_PRICES = false
+
 /** Main navigation; labels come from the dictionary (t.nav[key]). */
 export const NAV = [
   { href: '/portfolio', key: 'portfolio' },
   { href: '/services', key: 'services' },
-  { href: '/pricing', key: 'pricing' },
   { href: '/about', key: 'about' },
   { href: '/team', key: 'team' },
   { href: '/blog', key: 'journal' },

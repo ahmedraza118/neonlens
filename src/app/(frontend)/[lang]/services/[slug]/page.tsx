@@ -15,6 +15,7 @@ import { getLocations, getService, getServices, getSettings, getSlugs, populated
 import { buildMetadata, localizedPaths } from '@/lib/seo'
 import { hasAreaPage } from '@/lib/areas'
 import { serviceGalleryEntries } from '@/lib/gallery'
+import { SHOW_PRICES } from '@/lib/site'
 import { formatMoney, isPlaceholderMedia } from '@/lib/utils'
 import type { Media } from '@/payload-types'
 
@@ -37,7 +38,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const city = locations.find((l) => l.isPrimary)?.name ?? settings.address?.city
   return buildMetadata({
     title: fmt(t.common.in, { service: service.title, city: city ?? '' }),
-    description: `${service.excerpt} ${fmt(t.services.metaFrom, { price: formatMoney(service.startingPrice, settings.currency, lang) })}`,
+    description: SHOW_PRICES ? `${service.excerpt} ${fmt(t.services.metaFrom, { price: formatMoney(service.startingPrice, settings.currency, lang) })}` : service.excerpt ?? undefined,
     path: localizedPaths(await getSlugs('services', service.id), (s) => `/services/${s}`),
     lang,
     image: populated(service.heroImage),
@@ -69,12 +70,12 @@ export default async function ServicePage({ params }: Props) {
         crumbs={[{ name: t.nav.services, path: '/services' }, { name: service.title, path: `/services/${service.slug}` }]}
         eyebrow={service.tagline}
         title={fmt(t.services.h1, { service: service.title, area: t.common.area })}
-        subtitle={<>{t.common.fromCap} <span className="font-semibold text-fg">{formatMoney(service.startingPrice, settings.currency, lang)}</span></>}
+        subtitle={SHOW_PRICES ? <>{t.common.fromCap} <span className="font-semibold text-fg">{formatMoney(service.startingPrice, settings.currency, lang)}</span></> : undefined}
         image={service.heroImage}
         slides={slides.slice(0, 12)}
       >
         <Link href="#inquire" className="btn-primary">{t.common.checkAvailability}</Link>
-        <Link href={href(`/pricing?service=${service.slug}`)} className="btn-ghost">{t.common.instantQuote}</Link>
+        {SHOW_PRICES && <Link href={href(`/pricing?service=${service.slug}`)} className="btn-ghost">{t.common.instantQuote}</Link>}
       </PageHero>
 
       <section className="container-x grid gap-12 py-16 lg:grid-cols-[2fr_1fr]">

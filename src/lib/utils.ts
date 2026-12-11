@@ -35,6 +35,13 @@ export function isGenericFilename(name: string): boolean {
   return /^(img|dsc|dscf|dscn|pxl|mvi|gopr|_mg|p\d{3}|image|photo|untitled)[-_ ]?\d*/i.test(name)
 }
 
+/** WhatsApp chat link for a phone number in any format, optionally with a prefilled message. Null without a number. */
+export function whatsappHref(number?: string | null, text?: string): string | null {
+  const digits = number?.replace(/\D/g, '')
+  if (!digits) return null
+  return `https://wa.me/${digits}${text ? `?text=${encodeURIComponent(text)}` : ''}`
+}
+
 /** Builds an absolute URL on the public site. */
 export function absoluteUrl(path = '/'): string {
   const base = (process.env.NEXT_PUBLIC_SERVER_URL || 'http://localhost:3000').replace(/\/$/, '')

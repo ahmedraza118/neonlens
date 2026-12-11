@@ -62,11 +62,6 @@ export function Footer({ settings, services, locations, presence }: { settings: 
                 {t.footer.visitors}
               </Link>
             </li>
-            <li>
-              <Link href={href('/pricing')} className="text-muted hover:text-fg">
-                {t.footer.pricingLink}
-              </Link>
-            </li>
           </ul>
         </div>
 

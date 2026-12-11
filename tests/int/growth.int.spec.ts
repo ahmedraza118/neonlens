@@ -141,10 +141,13 @@ describe('assistant rules', () => {
   it('does not treat words that contain "rate" as a price question', async () => {
     expect((await ask('Do you do corporate events in Snagov?', 'en')).topic).not.toBe('price')
   })
-  it('answers prices only from the CMS', async () => {
+  it('never quotes a price while prices are hidden, and offers a booking request', async () => {
     const a = await ask('Cât costă fotografie de nuntă?')
-    expect(a.text).toContain('1.200')
+    expect(a.text).not.toMatch(/\d|€/)
+    expect(a.text).toContain('Fotografie de nuntă')
     expect(a.topic).toBe('price')
+    expect(a.actions.some((x) => x.type === 'link' && /service=/.test(x.href) && !x.href.includes('pric'))).toBe(true)
+    expect((await ask('Cât este avansul?')).text).not.toMatch(/\d|%/)
   })
   it('checks dates and offers booking', async () => {
     const free = await ask('E liberă data de 12 iunie 2027?')
@@ -169,7 +172,9 @@ describe('assistant rules', () => {
     expect(a.actions[0]).toMatchObject({ type: 'lead_form', location: 'Snagov' })
   })
   it('answers about a named area directly', async () => {
-    expect((await ask('Lucrați și în Snagov?')).text).toContain('Snagov, fără taxă')
+    const a = (await ask('Lucrați și în Snagov?')).text
+    expect(a).toContain('Snagov')
+    expect(a).not.toMatch(/taxă|\d/)
   })
   it('admits what it does not know and offers a person', async () => {
     const a = await ask('Faceți reduceri pentru pompieri?')

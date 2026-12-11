@@ -1,13 +1,14 @@
 import { fmt } from '@/i18n/config'
 import { getI18n } from '@/i18n/server'
+import { whatsappHref } from '@/lib/utils'
 
 export function WhatsAppButton({ number, businessName }: { number?: string | null; businessName: string }) {
-  if (!number) return null
   const { t } = getI18n()
-  const text = encodeURIComponent(fmt(t.whatsapp.text, { name: businessName }))
+  const href = whatsappHref(number, fmt(t.whatsapp.text, { name: businessName }))
+  if (!href) return null
   return (
     <a
-      href={`https://wa.me/${number.replace(/\D/g, '')}?text=${text}`}
+      href={href}
       target="_blank"
       rel="noopener"
       aria-label={t.whatsapp.label}

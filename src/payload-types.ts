@@ -791,7 +791,7 @@ export interface Inquiry {
   /**
    * How this lead reached you.
    */
-  source?: ('form' | 'quote' | 'chat') | null;
+  source?: ('form' | 'quote' | 'chat' | 'booking') | null;
   /**
    * Set automatically when the status first leaves New.
    */
