@@ -4,7 +4,7 @@ import { fmt } from '@/i18n/config'
 import { areaPageIndexable } from '@/lib/areas'
 import { ConsentSettingsButton } from './ConsentBanner'
 import { getI18n } from '@/i18n/server'
-import { type ContentPage, isShown } from '@/lib/site'
+import { type ContentPage, isShown, SOCIAL_LABELS, socialLinks } from '@/lib/site'
 import { LogoMark } from './LogoMark'
 import type { Location, Service, SiteSetting } from '@/payload-types'
 
@@ -13,7 +13,7 @@ import type { Location, Service, SiteSetting } from '@/payload-types'
  * internal links to every service and city page, which helps search engines discover them.
  */
 export function Footer({ settings, services, locations, presence }: { settings: SiteSetting; services: Service[]; locations: Location[]; presence?: Record<ContentPage, boolean> }) {
-  const social = Object.entries(settings.social ?? {}).filter(([k, v]) => k !== 'id' && typeof v === 'string' && v)
+  const social = socialLinks(settings.social)
   // Site-wide links only to service × area pages Google may index (one per area); noindex pages get no footer links.
   const popular = locations
     .map((l) => ({ l, s: services.find((s) => areaPageIndexable(l, s.id)) }))
@@ -116,8 +116,8 @@ export function Footer({ settings, services, locations, presence }: { settings: 
             <ul className="mt-6 flex flex-wrap gap-3 text-sm">
               {social.map(([name, url]) => (
                 <li key={name}>
-                  <a href={url as string} rel="noopener me" target="_blank" className="inline-block py-1.5 capitalize text-muted hover:text-accent">
-                    {name}
+                  <a href={url} rel="noopener me" target="_blank" className="inline-block py-1.5 text-muted hover:text-accent">
+                    {SOCIAL_LABELS[name]}
                   </a>
                 </li>
               ))}

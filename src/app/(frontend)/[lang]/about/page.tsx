@@ -8,8 +8,10 @@ import { Paragraphs } from '@/components/Paragraphs'
 import { TeamSection } from '@/components/Team'
 import { fmt } from '@/i18n/config'
 import { localeFromParams } from '@/i18n/server'
-import { getLocations, getSettings, getTeam } from '@/lib/queries'
+import { getLocations, getServices, getSettings, getTeam, populated } from '@/lib/queries'
 import { buildMetadata } from '@/lib/seo'
+import { isPlaceholderMedia } from '@/lib/utils'
+import type { Media as MediaDoc } from '@/payload-types'
 
 export const revalidate = 3600
 
@@ -30,8 +32,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function AboutPage({ params }: Props) {
   const { t, href } = await localeFromParams(params)
-  const [settings, locations, team] = await Promise.all([getSettings(), getLocations(), getTeam()])
+  const [settings, locations, team, services] = await Promise.all([getSettings(), getLocations(), getTeam(), getServices()])
   const about = settings.about
+  // A mix of real work, one photo per service (events, families, couples…), so the page shows what
+  // we shoot. Placeholders are skipped, so a service joins once it has a real cover photo.
+  const work = services
+    .map((s) => populated<MediaDoc>(s.heroImage))
+    .filter((m): m is MediaDoc => Boolean(m?.url && m.mimeType?.startsWith('image/') && !isPlaceholderMedia(m)))
+    .slice(0, 4)
   return (
     <>
       <section className="container-x pt-12 pb-20">
@@ -52,9 +60,19 @@ export default async function AboutPage({ params }: Props) {
               <Link href={href('/reviews')} className="btn-ghost">{t.common.readReviews}</Link>
             </div>
           </div>
-          <div className="relative aspect-[4/5] overflow-hidden rounded-2xl">
-            <Media media={about?.image} fill priority sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
-          </div>
+          {work.length >= 3 ? (
+            <div className="grid grid-cols-2 gap-3 sm:gap-4">
+              {work.map((m, i) => (
+                <div key={m.id} className={`relative aspect-[4/5] overflow-hidden rounded-2xl ${work.length === 3 && i === 0 ? 'col-span-2 aspect-[8/5]' : ''}`}>
+                  <Media media={m} fill priority={i < 2} sizes="(min-width: 1024px) 25vw, 50vw" className="object-cover" />
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className="relative aspect-[4/5] overflow-hidden rounded-2xl">
+              <Media media={about?.image} fill priority sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
+            </div>
+          )}
         </div>
       </section>
       {settings.stats && settings.stats.length > 0 && (

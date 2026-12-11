@@ -7,6 +7,7 @@ import type { Locale } from '@/i18n/config'
 import { getSettings } from '@/lib/queries'
 import { buildMetadata } from '@/lib/seo'
 import { whatsappHref } from '@/lib/utils'
+import { SOCIAL_LABELS, socialLinks } from '@/lib/site'
 
 export const revalidate = 3600
 
@@ -69,15 +70,6 @@ const copy: Record<Locale, {
   },
 }
 
-const SOCIAL_LABELS: Record<string, string> = {
-  instagram: 'Instagram',
-  tiktok: 'TikTok',
-  youtube: 'YouTube',
-  facebook: 'Facebook',
-  vimeo: 'Vimeo',
-  linkedin: 'LinkedIn',
-}
-
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { lang } = await localeFromParams(params)
   return buildMetadata({ title: copy[lang].metaTitle, description: copy[lang].metaDescription, path: PATH, lang })
@@ -92,9 +84,7 @@ export default async function LinksPage({ params }: Props) {
   const settings = await getSettings()
   const whatsapp = whatsappHref(settings.whatsapp)
   const phoneHref = settings.phone ? `tel:${settings.phone.replace(/[^\d+]/g, '')}` : null
-  const socials = Object.entries(settings.social ?? {}).filter(
-    (e): e is [string, string] => typeof e[1] === 'string' && e[1].length > 0 && e[0] in SOCIAL_LABELS,
-  )
+  const socials = socialLinks(settings.social)
 
   return (
     <section className="container-x py-12 sm:py-16">

@@ -25,3 +25,20 @@ export const isShown = (path: string, presence: Partial<Record<ContentPage, bool
   const key = CONTENT_PAGES[path as keyof typeof CONTENT_PAGES]
   return !key || !presence || presence[key] !== false
 }
+
+/** Display names for the Site settings → Social fields (used by the footer and /links). */
+export const SOCIAL_LABELS: Record<string, string> = {
+  instagram: 'Instagram',
+  tiktok: 'TikTok',
+  youtube: 'YouTube',
+  facebook: 'Facebook',
+  vimeo: 'Vimeo',
+  linkedin: 'LinkedIn',
+}
+
+/** Filled-in social profiles as [field, url] pairs, in the order above. */
+export const socialLinks = (social: Record<string, unknown> | null | undefined): [string, string][] =>
+  Object.keys(SOCIAL_LABELS).flatMap((k) => {
+    const v = social?.[k]
+    return typeof v === 'string' && v.length > 0 ? [[k, v] as [string, string]] : []
+  })

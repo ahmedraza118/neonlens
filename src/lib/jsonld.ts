@@ -2,7 +2,7 @@ import { intlLocale, type Locale, withLocale } from '@/i18n/config'
 import type { Location, Media, Post, Project, Service, SiteSetting, Team, Testimonial } from '@/payload-types'
 
 import { absoluteMediaUrl } from './media-url'
-import { SHOW_PRICES } from './site'
+import { SHOW_PRICES, socialLinks } from './site'
 import { absoluteUrl, isPlaceholderMedia } from './utils'
 
 /**
@@ -51,7 +51,7 @@ export function localBusiness(
   settings: SiteSetting,
   opts: { locations?: Location[]; services?: Service[]; rating?: { value: number; count: number } | null; lang?: Locale } = {},
 ): Json {
-  const social = Object.values(settings.social ?? {}).filter((v): v is string => typeof v === 'string' && v.length > 0)
+  const social = socialLinks(settings.social).map(([, url]) => url)
   if (settings.googleBusinessProfileUrl) social.push(settings.googleBusinessProfileUrl)
   const lang = opts.lang ?? 'ro'
   const geo = settings.geo?.lat && settings.geo?.lng ? { latitude: settings.geo.lat, longitude: settings.geo.lng } : null
