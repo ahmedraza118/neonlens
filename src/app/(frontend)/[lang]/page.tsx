@@ -26,16 +26,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const [settings, home] = await Promise.all([getSettings(), getHomepage()])
   const yearsActive = settings.foundingYear ? new Date().getFullYear() - settings.foundingYear : 0
   return buildMetadata({
-    // Keyword-first H1 text ("Fotograf și videograf de nuntă în București și Ilfov") + brand.
-    // Keyword-first; the brand is added only while the title stays short enough for Google (~65).
-    title: home.heroHeading
-      ? `${home.heroHeading} | ${settings.businessName}`.length <= 62
-        ? `${home.heroHeading} | ${settings.businessName}`
-        : home.heroHeading
-      : `${settings.businessName} — ${settings.tagline}`,
+    // Brand first: "Lumenza" is shared with lamp and hardware brands abroad, so the home page has to
+    // say plainly that this Lumenza is the Bucharest photo studio, or brand searches never find it.
+    title: fmt(t.home.metaTitle, { name: settings.businessName }),
     absoluteTitle: true,
     // One complete sentence written for the search result, not the long business description cut short.
-    description: yearsActive >= 2 ? fmt(t.home.metaDescription, { years: yearsActive }) : settings.description,
+    description: yearsActive >= 2 ? fmt(t.home.metaDescription, { name: settings.businessName, years: yearsActive }) : settings.description,
     path: '/',
     lang,
     image: populated(home.heroImage),

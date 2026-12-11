@@ -56,7 +56,8 @@ export const ro: Dictionary = {
     carousel: 'Servicii recomandate',
   },
   home: {
-    metaDescription: 'Fotograf și videograf în București și Ilfov: ședințe foto de familie și cuplu, aniversări, botezuri, evenimente, restaurante și branduri. {years} ani de experiență.',
+    metaTitle: '{name}: fotograf și videograf în București',
+    metaDescription: '{name}, studio foto-video în București și Ilfov: ședințe foto de familie și cuplu, aniversări, botezuri, evenimente, restaurante și branduri. {years} ani de experiență.',
     servicesEyebrow: 'Ce facem',
     servicesTitle: 'Foto și film, făcute să fie simțite.',
     servicesIntro: 'Ședințe foto de familie și cuplu, aniversări, evenimente, restaurante și branduri, fotografiate și filmate cu ochi cinematografic în {cities}.',

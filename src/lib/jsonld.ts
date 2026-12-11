@@ -125,6 +125,8 @@ export function website(settings: SiteSetting, lang: Locale = 'en'): Json {
     '@id': absoluteUrl('/#website'),
     url: absoluteUrl(withLocale('/', lang)),
     name: settings.businessName,
+    // Tells Google which "Lumenza" this is (the name is shared with brands abroad) and helps it show the site name.
+    alternateName: [`${settings.businessName} București`, `${settings.businessName} Foto Video`, 'lumenza.ro'],
     inLanguage: ['en-GB', 'ro-RO'],
     publisher: { '@id': ORG_ID },
   }

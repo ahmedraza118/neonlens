@@ -59,7 +59,8 @@ export const en = {
     carousel: 'Featured services',
   },
   home: {
-    metaDescription: 'English-speaking photographer and videographer in Bucharest: family and couple photoshoots, birthdays, events, restaurants and brands. {years} years of experience.',
+    metaTitle: '{name}: Photographer & Videographer in Bucharest',
+    metaDescription: '{name} is a photo and video studio in Bucharest: family and couple photoshoots, birthdays, events, restaurants and brands. English spoken, {years} years of experience.',
     servicesEyebrow: 'What we do',
     servicesTitle: 'Photo & film, made to be felt.',
     servicesIntro: 'Family and couple photoshoots, birthdays, events, restaurants and brands, shot with a cinematic eye across {cities}.',
