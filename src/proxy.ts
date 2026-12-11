@@ -46,6 +46,7 @@ export function proxy(req: NextRequest) {
 }
 
 export const config = {
-  // Skip the CMS, its API (uploads must not pass through here), Next internals and root-level files.
-  matcher: ['/((?!api|admin|_next|og|webhooks|sitemap.xml|robots.txt|manifest.webmanifest|icon.svg|apple-icon.png|brand/|favicon.ico|llms.txt).*)'],
+  // Skip the CMS, its API (uploads must not pass through here), Next internals and root-level files
+  // (including the IndexNow key file, see scripts/indexnow.mjs).
+  matcher: ['/((?!api|admin|_next|og|webhooks|sitemap.xml|robots.txt|manifest.webmanifest|icon.svg|apple-icon.png|brand/|favicon.ico|llms.txt|bd45f9b41649ca35b7baa07d1512d526.txt).*)'],
 }

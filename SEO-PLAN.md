@@ -251,3 +251,16 @@ business across many sites; (c) reviews and mentions on third-party sites.
 - **After the deploy:**
   - Google: request indexing for /rezervare, /en/book, /despre-noi, /en/about, the 4 rewritten posts, then the service-page list from 2026-12-10.
   - Bing: resubmit the same URLs.
+- **After the push (2026-12-12):**
+  - The deploy is live with no prices; the About page grid is live.
+  - Google Business Profile: categories, service areas and hours are all approved now. Social profiles were updated to Instagram `lumenza.ro`, TikTok and YouTube (pending Google review, about 10 minutes). Bing Places copies them in its weekly sync.
+  - Google indexing: `/rezervare` was requested; the daily limit was reached right after.
+  - **Next Google requests, in order:**
+    1. `/`
+    2. `/en/book`
+    3. `/despre-noi`
+    4. `/blog/cat-costa-sedinta-foto-bucuresti`
+    5. RO restaurants, birthdays and exhibitions
+    6. The EN service pages
+  - IndexNow added. The key file is `public/bd45f9b41649ca35b7baa07d1512d526.txt`, excluded from the proxy. After it deploys, run `npm run indexnow` to send every sitemap URL to Bing/Yandex in one call, and again after any content change.
+  - Bing Webmaster and Bing Places sign-in in the browser pane needs the owner to click "Sign in with Google" (the popup is blocked for automated clicks).
