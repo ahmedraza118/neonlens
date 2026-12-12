@@ -39,6 +39,7 @@
     "content:winter": "cross-env PAYLOAD_MIGRATING=true NODE_OPTIONS=--no-deprecation payload run scripts/content-refresh/winter-post.ts",
     "prices:hide": "cross-env PAYLOAD_MIGRATING=true NODE_OPTIONS=--no-deprecation payload run scripts/hide-prices-content.ts",
     "prices:hide-posts": "cross-env PAYLOAD_MIGRATING=true NODE_OPTIONS=--no-deprecation payload run scripts/hide-prices-posts.ts",
+    "collab:import": "cross-env PAYLOAD_MIGRATING=true NODE_OPTIONS=--no-deprecation payload run scripts/collab-import.ts",
     "settings:update": "cross-env PAYLOAD_MIGRATING=true NODE_OPTIONS=--no-deprecation payload run scripts/site-settings-update.ts",
     "indexnow": "node scripts/indexnow.mjs"
   },

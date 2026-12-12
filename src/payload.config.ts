@@ -12,6 +12,7 @@ import { Bookings } from './collections/Bookings'
 import { ChatConversations } from './collections/ChatConversations'
 import { ClientGalleries } from './collections/ClientGalleries'
 import { ClientMedia } from './collections/ClientMedia'
+import { Collaborators } from './collections/Collaborators'
 import { GrowthTasks } from './collections/GrowthTasks'
 import { Inquiries } from './collections/Inquiries'
 import { Locations } from './collections/Locations'
@@ -43,8 +44,11 @@ export default buildConfig({
     meta: { titleSuffix: ' · Lumenza CMS' },
     importMap: { baseDir: path.resolve(dirname) },
     components: {
-      afterNavLinks: ['@/components/admin/GrowthNavLink#GrowthNavLink'],
-      views: { growth: { Component: '@/components/admin/GrowthView#GrowthView', path: '/growth', exact: true } },
+      afterNavLinks: ['@/components/admin/GrowthNavLink#GrowthNavLink', '@/components/admin/CollaborationsNavLink#CollaborationsNavLink'],
+      views: {
+        growth: { Component: '@/components/admin/GrowthView#GrowthView', path: '/growth', exact: true },
+        collaborations: { Component: '@/components/admin/CollaborationsView#CollaborationsView', path: '/collaborations', exact: true },
+      },
     },
   },
   collections: [
@@ -60,6 +64,7 @@ export default buildConfig({
     ChatConversations,
     AnalyticsEvents,
     GrowthTasks,
+    Collaborators,
     ClientGalleries,
     ClientMedia,
     Users,

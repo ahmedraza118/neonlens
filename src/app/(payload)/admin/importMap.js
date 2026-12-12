@@ -24,8 +24,10 @@ import { ItalicFeatureClient as ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0
 import { UnsavedPhotosNotice as UnsavedPhotosNotice_585e5176c6396ba9c42508f88295c626 } from '@/components/admin/UnsavedPhotosNotice'
 import { GallerySectionLabel as GallerySectionLabel_a218e6a86b39f410fbdbfeafb5eb19a8 } from '@/components/admin/GallerySectionLabel'
 import { GrowthNavLink as GrowthNavLink_38668d8b45c509a0c60c4d38f0497f56 } from '@/components/admin/GrowthNavLink'
+import { CollaborationsNavLink as CollaborationsNavLink_09957f4614093c52d12211981c076937 } from '@/components/admin/CollaborationsNavLink'
 import { VercelBlobClientUploadHandler as VercelBlobClientUploadHandler_16c82c5e25f430251a3e3ba57219ff4e } from '@payloadcms/storage-vercel-blob/client'
 import { GrowthView as GrowthView_dfe964b4bc61f46d57b70f28a7ee5613 } from '@/components/admin/GrowthView'
+import { CollaborationsView as CollaborationsView_bd4e0d3b4cc2926f1bc461da083baa34 } from '@/components/admin/CollaborationsView'
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
 import { S3ClientUploadHandler as S3ClientUploadHandler_f97aa6c64367fa259c5bc0567239ef24 } from '@payloadcms/storage-s3/client'
 
@@ -57,8 +59,10 @@ export const importMap = {
   "@/components/admin/UnsavedPhotosNotice#UnsavedPhotosNotice": UnsavedPhotosNotice_585e5176c6396ba9c42508f88295c626,
   "@/components/admin/GallerySectionLabel#GallerySectionLabel": GallerySectionLabel_a218e6a86b39f410fbdbfeafb5eb19a8,
   "@/components/admin/GrowthNavLink#GrowthNavLink": GrowthNavLink_38668d8b45c509a0c60c4d38f0497f56,
+  "@/components/admin/CollaborationsNavLink#CollaborationsNavLink": CollaborationsNavLink_09957f4614093c52d12211981c076937,
   "@payloadcms/storage-vercel-blob/client#VercelBlobClientUploadHandler": VercelBlobClientUploadHandler_16c82c5e25f430251a3e3ba57219ff4e,
   "@/components/admin/GrowthView#GrowthView": GrowthView_dfe964b4bc61f46d57b70f28a7ee5613,
+  "@/components/admin/CollaborationsView#CollaborationsView": CollaborationsView_bd4e0d3b4cc2926f1bc461da083baa34,
   "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1,
   "@payloadcms/storage-s3/client#S3ClientUploadHandler": S3ClientUploadHandler_f97aa6c64367fa259c5bc0567239ef24
 }

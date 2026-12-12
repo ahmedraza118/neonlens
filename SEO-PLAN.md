@@ -266,3 +266,31 @@ business across many sites; (c) reviews and mentions on third-party sites.
   - Bing Webmaster and Bing Places sign-in in the browser pane needs the owner to click "Sign in with Google" (the popup is blocked for automated clicks).
 - **IndexNow live (2026-12-12):** the key file is served, and `npm run indexnow` sent all 72 sitemap URLs. The reply was 202 Accepted (Bing checks the key, then crawls). Rerun it after publishing or changing content.
 - **Brand search fix (code, needs deploy):** searching "lumenza" on Google showed only other brands (Indian hardware, US lamps, a magazine). The home titles now start with the brand: "Lumenza: fotograf și videograf în București" / "Lumenza: Photographer & Videographer in Bucharest". The descriptions name Lumenza, and the WebSite structured data has `alternateName` (Lumenza București, Lumenza Foto Video, lumenza.ro). **After deploy:** request indexing for `/` and `/en` first, then run `npm run indexnow`.
+
+**2026-12-12 (daily run, morning)**
+- **Google indexing requested (9 accepted):** `/`, `/en`, `/en/book`, `/despre-noi`, `/blog/cat-costa-sedinta-foto-bucuresti`, and EN christening, family, restaurant and corporate.
+  - Failed: EN product ("Quota Exceeded").
+  - Now indexed without a request: RO restaurants, birthdays and exhibitions; EN birthday and arts & culture.
+  - `/en` was not indexed: Google still had the old "page with redirect" result. It returns 200 now.
+- **Bing:** the brand fix is live, so `/` and `/en` were sent with IndexNow (200 OK).
+- **Search Console, last 7 days vs the 7 before:** 0 clicks (0), 59 impressions (0), average position 59.8 (no data before).
+  - Queries: "fotograf evenimente corporate" 9 impressions, position 77.9; "lumenza" 5, position 7; "fotograf produse bucuresti" 4, position 66.
+  - Pages: `/` 15 impressions, position 22.4; RO corporate 11, position 71.6. Old www, pricing and wedding URLs still appear; the pricing and wedding ones redirect.
+  - Indexing report: still "Processing data", so no indexed/not-indexed counts yet. Sitemap: Success, read Dec 11, 74 pages. No manual actions or security issues.
+- **Business Profile:** first review, 5 stars, in English, from a tourist (total 1). No reply posted. Social links show Instagram `lumenza.ro`, TikTok and YouTube; no pending edits shown. Questions were not checked.
+- **Live checks:** all pages return 200 and the home title contains "Lumenza".
+  - **Prices check failed:** the inquiry form still has a "Buget" menu with euro ranges ("Sub 1.000 €" … "Peste 5.000 €"). Seen live on `/contact`; the same form is used by the home, service, location and blog templates. It loads in the browser, so curl finds it only in the page scripts. Source: `budgets` in `src/i18n/dictionaries/{ro,en}.ts`, shown by `src/components/InquiryForm.tsx`. Not changed in this run.
+- **Next Google requests, in order:**
+  1. EN product, then EN brand video
+  2. `/en/about`
+  3. RO posts: `cat-costa-fotograf-aniversare-petrecere-bucuresti`, `brief-video-prezentare-firma-bucuresti`, `checklist-fotografie-produs-magazin-online`
+  4. The EN versions of the 4 rewritten posts
+  5. Recheck `/en`, `/en/book` and `/despre-noi`
+- **Drafts for the owner (not posted):**
+  - Review reply: "Thank you so much, Ameni! It was a pleasure photographing you during your visit to Bucharest, and we're so happy you love the photos. We hope to see you here again!"
+  - Business Profile post: "Iarna în București arată frumos în fotografii: lumini pe străzi, Centrul Vechi seara și Ateneul Român. Facem ședințe foto de iarnă și de Crăciun pentru familii, cupluri și vizitatori, în română și engleză. Suntem disponibili în fiecare zi, între 8:00 și 22:00, inclusiv de sărbători. Alege data și locul care ți se potrivesc, iar noi te ghidăm pe tot parcursul ședinței. / Winter photoshoots in Bucharest for families, couples and visitors, every day, in English too. Rezervă / Book: https://lumenza.ro/rezervare". Photo: a real evening shot of a couple or family in the Old Town or at the Ateneu, with their permission.
+- **Open owner actions:**
+  - Post the review reply and ask 2 more past clients for a review.
+  - Decide on the euro budget menu in the form.
+  - Send real winter photos (post cover, then publish post 6) and replace the other placeholders.
+  - Confirm the team name and slug. Create the Apple Business Connect and directory accounts.

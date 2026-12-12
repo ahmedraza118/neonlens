@@ -79,6 +79,7 @@ export interface Config {
     'chat-conversations': ChatConversation;
     'analytics-events': AnalyticsEvent;
     'growth-tasks': GrowthTask;
+    collaborators: Collaborator;
     'client-galleries': ClientGallery;
     'client-media': ClientMedia;
     users: User;
@@ -101,6 +102,7 @@ export interface Config {
     'chat-conversations': ChatConversationsSelect<false> | ChatConversationsSelect<true>;
     'analytics-events': AnalyticsEventsSelect<false> | AnalyticsEventsSelect<true>;
     'growth-tasks': GrowthTasksSelect<false> | GrowthTasksSelect<true>;
+    collaborators: CollaboratorsSelect<false> | CollaboratorsSelect<true>;
     'client-galleries': ClientGalleriesSelect<false> | ClientGalleriesSelect<true>;
     'client-media': ClientMediaSelect<false> | ClientMediaSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
@@ -966,6 +968,70 @@ export interface GrowthTask {
   createdAt: string;
 }
 /**
+ * The full record of each person or studio. To send messages and log replies, use the Collaborations board.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "collaborators".
+ */
+export interface Collaborator {
+  id: number;
+  name: string;
+  kind: 'freelancer' | 'studio';
+  craft: 'photo' | 'video' | 'both';
+  /**
+   * City or sector.
+   */
+  area?: string | null;
+  /**
+   * Wedding, corporate video…
+   */
+  studioType?: string | null;
+  email?: string | null;
+  /**
+   * With 07… or +40…
+   */
+  phone?: string | null;
+  website?: string | null;
+  social?: string | null;
+  profile?: string | null;
+  why?: string | null;
+  /**
+   * What they show clients, not a fee for working with you.
+   */
+  priceRange?: string | null;
+  emailSubject?: string | null;
+  emailBody?: string | null;
+  messageBody?: string | null;
+  notes?: string | null;
+  /**
+   * Everything sent and received. Filled in by the board.
+   */
+  history?:
+    | {
+        kind: 'sent' | 'reply' | 'note';
+        channel?: ('email' | 'whatsapp' | 'other' | 'call') | null;
+        date: string;
+        subject?: string | null;
+        text?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  status: 'new' | 'contacted' | 'replied' | 'agreed' | 'partner' | 'declined';
+  priority: 'a' | 'b';
+  /**
+   * Used in ready texts: "Salut, …!"
+   */
+  greeting?: string | null;
+  language: 'ro' | 'en';
+  nextStep?: string | null;
+  followUpOn?: string | null;
+  emailedAt?: string | null;
+  messagedAt?: string | null;
+  repliedAt?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * Upload photos in "Client photos" and pick this gallery. Share the link /client/<slug> + the password.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1154,6 +1220,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'growth-tasks';
         value: number | GrowthTask;
+      } | null)
+    | ({
+        relationTo: 'collaborators';
+        value: number | Collaborator;
       } | null)
     | ({
         relationTo: 'client-galleries';
@@ -1659,6 +1729,49 @@ export interface GrowthTasksSelect<T extends boolean = true> {
   link?: T;
   notes?: T;
   doneAt?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "collaborators_select".
+ */
+export interface CollaboratorsSelect<T extends boolean = true> {
+  name?: T;
+  kind?: T;
+  craft?: T;
+  area?: T;
+  studioType?: T;
+  email?: T;
+  phone?: T;
+  website?: T;
+  social?: T;
+  profile?: T;
+  why?: T;
+  priceRange?: T;
+  emailSubject?: T;
+  emailBody?: T;
+  messageBody?: T;
+  notes?: T;
+  history?:
+    | T
+    | {
+        kind?: T;
+        channel?: T;
+        date?: T;
+        subject?: T;
+        text?: T;
+        id?: T;
+      };
+  status?: T;
+  priority?: T;
+  greeting?: T;
+  language?: T;
+  nextStep?: T;
+  followUpOn?: T;
+  emailedAt?: T;
+  messagedAt?: T;
+  repliedAt?: T;
   updatedAt?: T;
   createdAt?: T;
 }
