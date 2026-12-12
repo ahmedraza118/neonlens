@@ -1,5 +1,5 @@
 /**
- * Rewrites the four journal posts that quoted prices so they carry none, to match
+ * Rewrites the journal posts that quoted prices so they carry none, to match
  * SHOW_PRICES = false in src/lib/site.ts. Slugs stay the same, so links and Google rankings keep working.
  *
  * Each change only applies when the current text is exactly the old text below, so anything the
@@ -28,6 +28,53 @@ type PostEdit = {
 }
 
 const POSTS: Record<number, Partial<Record<Locale, PostEdit>>> = {
+  // sedinta-foto-iarna-craciun-bucuresti / winter-christmas-photoshoot-bucharest (draft)
+  6: {
+    ro: {
+      title: ['Ședință foto de iarnă și de Crăciun în București: locuri, idei și prețuri', 'Ședință foto de iarnă și de Crăciun în București: locuri, lumină și idei'],
+      excerpt: [
+        'Unde să faceți o ședință foto de iarnă în București, la ce oră e lumina cea mai frumoasă, ce să purtați și cât costă. Pentru familii, cupluri și turiști.',
+        'Unde să faceți o ședință foto de iarnă în București, la ce oră e lumina cea mai frumoasă, ce să purtați și cât să dureze. Pentru familii, cupluri și turiști.',
+      ],
+      seoDescription: [
+        'Ședință foto de iarnă în București: Târgul de Crăciun, Calea Victoriei, Centrul Vechi. Ce să purtați, cea mai bună oră și prețuri de la 300 €.',
+        'Ședință foto de iarnă în București: Târgul de Crăciun, Calea Victoriei, Centrul Vechi. Ce să purtați, cea mai bună oră și cum se desfășoară ședința.',
+      ],
+      blocks: [
+        [
+          'O ședință foto de iarnă în București durează de obicei între o oră și trei ore și costă de la 300 € la Lumenza. Cele mai frumoase locuri în decembrie sunt Piața Constituției cu Târgul de Crăciun, Calea Victoriei și Centrul Vechi cu luminițele de sărbători, iar dacă ninge, parcurile Herăstrău și Cișmigiu sau Palatul Mogoșoaia. Lucrăm în română și engleză, așa că ședința e potrivită și pentru turiștii aflați în vizită.',
+          'O ședință foto de iarnă în București durează de obicei între o oră și trei ore. Cele mai frumoase locuri în decembrie sunt Piața Constituției cu Târgul de Crăciun, Calea Victoriei și Centrul Vechi cu luminițele de sărbători, iar dacă ninge, parcurile Herăstrău și Cișmigiu sau Palatul Mogoșoaia. Lucrăm în română și engleză, așa că ședința e potrivită și pentru turiștii aflați în vizită.',
+        ],
+        ['Cât costă o ședință foto de iarnă', 'Cât durează o ședință foto de iarnă'],
+        [
+          'Ședințele de iarnă folosesc aceleași pachete ca ședințele foto în București: Mini, o oră într-o singură zonă, de la 300 €; Plimbare prin oraș, două ore și două-trei locuri, de la 450 €; De la apus la noapte, trei ore cu lumina de seară, de la 650 €. Prețul include editarea fotografiilor și galeria online. Pentru detalii, vedeți pagina de prețuri sau scrieți-ne.',
+          'Puteți alege o oră într-o singură zonă, două ore cu două-trei locuri sau trei ore, de la apus până se aprind luminile orașului. Primiți fotografiile editate într-o galerie online. Spuneți-ne în cererea de rezervare ce vă doriți și când sunteți liberi, iar noi vă pregătim o ofertă potrivită.',
+        ],
+      ],
+    },
+    en: {
+      title: ['Winter & Christmas photoshoot in Bucharest: locations, ideas and prices', 'Winter & Christmas photoshoot in Bucharest: locations, light and ideas'],
+      excerpt: [
+        'Where to have a winter photoshoot in Bucharest, when the light is best, what to wear and what it costs. For families, couples and visitors.',
+        'Where to have a winter photoshoot in Bucharest, when the light is best, what to wear and how long it should last. For families, couples and visitors.',
+      ],
+      seoDescription: [
+        'Winter photoshoot in Bucharest: the Christmas Market, Calea Victoriei, the Old Town. What to wear, the best time and prices from €300.',
+        'Winter photoshoot in Bucharest: the Christmas Market, Calea Victoriei, the Old Town. What to wear, the best time and how the session works.',
+      ],
+      blocks: [
+        [
+          'A winter photoshoot in Bucharest usually lasts one to three hours and starts at €300 with Lumenza. The best spots in December are Piața Constituției with the Christmas Market, Calea Victoriei and the Old Town with their holiday lights, and, when it snows, Herăstrău and Cișmigiu parks or Mogoșoaia Palace. We work in English and Romanian, so the session suits visitors to the city too.',
+          'A winter photoshoot in Bucharest usually lasts one to three hours. The best spots in December are Piața Constituției with the Christmas Market, Calea Victoriei and the Old Town with their holiday lights, and, when it snows, Herăstrău and Cișmigiu parks or Mogoșoaia Palace. We work in English and Romanian, so the session suits visitors to the city too.',
+        ],
+        ['What a winter photoshoot costs', 'How long a winter photoshoot takes'],
+        [
+          'Winter sessions use the same packages as our Bucharest photoshoots: Mini, one hour in one area, from €300; City walk, two hours and two or three spots, from €450; Sunset to night, three hours with the evening lights, from €650. The price includes photo editing and an online gallery. See the pricing page for details, or message us.',
+          'Choose one hour in one area, two hours with two or three spots, or three hours from sunset until the city lights come on. You receive the edited photos in an online gallery. Tell us in your booking request what you have in mind and when you are free, and we will prepare an offer that fits.',
+        ],
+      ],
+    },
+  },
   // cat-costa-sedinta-foto-bucuresti / photoshoot-cost-bucharest
   1: {
     en: {
@@ -296,7 +343,10 @@ const missed: string[] = []
 for (const [idKey, byLocale] of Object.entries(POSTS)) {
   const id = Number(idKey)
   for (const [locale, edit] of Object.entries(byLocale) as [Locale, PostEdit][]) {
-    const doc = await payload.findByID({ collection: 'posts', id, locale, depth: 0, fallbackLocale: false }).catch(() => null)
+    // An unpublished draft keeps its latest text in the version history, so read and save it there.
+    const saved = await payload.findByID({ collection: 'posts', id, depth: 0 }).catch(() => null)
+    const draft = saved?._status === 'draft'
+    const doc = await payload.findByID({ collection: 'posts', id, locale, depth: 0, fallbackLocale: false, draft }).catch(() => null)
     if (!doc) {
       missed.push(`post ${id} [${locale}]: not found`)
       continue
@@ -364,7 +414,7 @@ for (const [idKey, byLocale] of Object.entries(POSTS)) {
 
     if (!changed.length) continue
     report.push(`${label}: ${changed.join(', ')}${DRY ? ' (dry run)' : ''}`)
-    if (!DRY) await payload.update({ collection: 'posts', id, locale, data: { ...data, _status: doc._status ?? 'published' }, depth: 0 })
+    if (!DRY) await payload.update({ collection: 'posts', id, locale, data: { ...data, _status: doc._status ?? 'published' }, depth: 0, draft })
   }
 }
 

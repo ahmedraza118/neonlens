@@ -179,6 +179,10 @@ export function BookingForm({ services, rules, initialService, initialPackage, i
             <input id="b-location" name="location" defaultValue={v('location')} className="input" />
           </div>
           <div className="sm:col-span-2">
+            <label htmlFor="b-budget" className="label">{t.inquiry.budget}</label>
+            <input id="b-budget" name="budget" maxLength={60} defaultValue={v('budget')} placeholder={t.inquiry.budgetPlaceholder} className="input" />
+          </div>
+          <div className="sm:col-span-2">
             <label htmlFor="b-notes" className="label">{t.book.notes}</label>
             <textarea id="b-notes" name="notes" rows={4} defaultValue={v('notes')} placeholder={t.book.notesPlaceholder} className="input" />
           </div>

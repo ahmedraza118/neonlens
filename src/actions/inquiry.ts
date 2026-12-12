@@ -15,7 +15,7 @@ const echo = (formData: FormData) =>
   Object.fromEntries(ECHO_FIELDS.map((k) => [k, String(formData.get(k) ?? '').slice(0, 5000)]))
 
 const schemaFor = (t: ReturnType<typeof getDictionary>) => z.object({
-  name: z.string().trim().min(2, t.actions.nameRequired).max(120),
+  name: z.string(t.actions.nameRequired).trim().min(2, t.actions.nameRequired).max(120),
   email: z.email(t.actions.emailInvalid).max(200),
   phone: z.string().trim().max(40).optional(),
   service: z.string().trim().max(120).optional(),

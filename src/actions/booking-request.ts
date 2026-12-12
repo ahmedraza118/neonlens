@@ -10,13 +10,13 @@ import { getServices } from '@/lib/queries'
 import { clientIp, rateLimit } from '@/lib/request-guard'
 
 /**
- * Booking requests from /book: no prices and no payment. Every request is saved as a lead
+ * Booking requests from /book: no prices and no payment (clients may write their own budget). Every request is saved as a lead
  * (Leads & bookings → Inquiries, "Came through: Booking request"), the studio gets an email and
  * the client an instant confirmation. The date is optional: clients can keep it flexible.
  */
 export type BookingRequestState = { ok: boolean; spam?: boolean; message: string; errors?: Partial<Record<string, string>>; values?: Record<string, string> }
 
-const ECHO = ['name', 'email', 'phone', 'location', 'notes']
+const ECHO = ['name', 'email', 'phone', 'location', 'budget', 'notes']
 const echo = (formData: FormData) => Object.fromEntries(ECHO.map((k) => [k, String(formData.get(k) ?? '').slice(0, 3000)]))
 
 const schemaFor = (t: ReturnType<typeof getDictionary>) =>
@@ -25,10 +25,11 @@ const schemaFor = (t: ReturnType<typeof getDictionary>) =>
     packageId: z.string().trim().max(60).optional(),
     date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
     flexible: z.literal('on').optional(),
-    name: z.string().trim().min(2, t.actions.nameShort).max(120),
+    name: z.string(t.actions.nameShort).trim().min(2, t.actions.nameShort).max(120),
     email: z.email(t.actions.emailShort).max(200),
-    phone: z.string().trim().min(6, t.actions.phoneRequired).max(40),
+    phone: z.string(t.actions.phoneRequired).trim().min(6, t.actions.phoneRequired).max(40),
     location: z.string().trim().max(160).optional(),
+    budget: z.string().trim().max(60).optional(),
     notes: z.string().trim().max(3000).optional(),
     terms: z.literal('on', { message: t.actions.acceptTerms }),
   })
@@ -69,6 +70,7 @@ export async function requestBooking(_prev: BookingRequestState, formData: FormD
       service: serviceLabel,
       eventDate: data.date,
       location: data.location,
+      budget: data.budget,
       message: [`${t.book.date}: ${when}`, data.notes].filter(Boolean).join('\n\n'),
       sourcePage: '/book',
       referrer: h.get('referer') ?? undefined,

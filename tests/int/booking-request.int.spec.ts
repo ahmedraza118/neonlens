@@ -41,10 +41,18 @@ describe('booking request (no prices)', () => {
     expect(String(lead.message)).toContain('2027-05-14')
   })
 
+  it('passes on a budget only when the client writes one', async () => {
+    await requestBooking(initial, form({ budget: 'around 400 euro' }))
+    await requestBooking(initial, form({}))
+    const leads = (createLead.mock.calls as unknown as [Record<string, unknown>][]).map(([lead]) => lead)
+    expect(leads[0].budget).toBe('around 400 euro')
+    expect(leads[1].budget).toBeUndefined()
+  })
+
   it('requires a phone number and an email', async () => {
     const res = await requestBooking(initial, form({ phone: '', email: 'not-an-email' }))
     expect(res.ok).toBe(false)
-    expect(res.errors?.phone).toBeTruthy()
+    expect(res.errors?.phone).toBe(en.actions.phoneRequired)
     expect(res.errors?.email).toBeTruthy()
     expect(res.values?.name).toBe('Ana Pop')
     expect(createLead).not.toHaveBeenCalled()

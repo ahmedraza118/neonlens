@@ -73,7 +73,7 @@ export function localBusiness(
     knowsLanguage: ['ro-RO', 'en'],
     email: settings.email,
     telephone: settings.phone,
-    priceRange: settings.priceRange ?? undefined,
+    priceRange: SHOW_PRICES ? (settings.priceRange ?? undefined) : undefined,
     image: imageUrl(settings.defaultOgImage),
     // Falls back to the brand mark in /public/brand until a logo is uploaded in Business & SEO settings.
     logo: imageUrl(settings.logo) ?? absoluteUrl('/brand/lumenza-logo-512.png'),

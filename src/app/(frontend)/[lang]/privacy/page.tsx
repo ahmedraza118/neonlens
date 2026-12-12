@@ -23,8 +23,6 @@ export default async function PrivacyPage({ params }: Props) {
       <div className={`${PROSE} mx-auto max-w-3xl`}>
         <h1>{t.privacy.title}</h1>
         <p>{fmt(t.privacy.intro, { name: settings.businessName })}</p>
-        <h2>{t.privacy.paymentsTitle}</h2>
-        <p>{t.privacy.payments}</p>
         <h2>{t.privacy.galleriesTitle}</h2>
         <p>{t.privacy.galleries}</p>
         <h2>{t.privacy.cookiesTitle}</h2>

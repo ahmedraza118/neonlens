@@ -28,7 +28,6 @@ export function InquiryForm({ services, compact, defaultService, defaultLocation
   const utmRef = useRef<HTMLInputElement>(null)
   const { lang, t, href } = useI18n()
   const startTracked = useRef(false)
-  const BUDGETS = t.inquiry.budgets
 
   // Filled after hydration (not during render) so server and client HTML match, and again after
   // every submission (React resets the form, which clears these hidden fields).
@@ -134,15 +133,7 @@ export function InquiryForm({ services, compact, defaultService, defaultLocation
       )}
       <div className={cn(compact && 'sm:col-span-2')}>
         <label htmlFor="inq-budget" className="label">{t.inquiry.budget}</label>
-        <select id="inq-budget" name="budget" className="input" defaultValue={v('budget', budget ?? '')}>
-          <option value="">{t.inquiry.selectRange}</option>
-          {budget && !BUDGETS.includes(budget) && <option value={budget}>{budget}</option>}
-          {BUDGETS.map((b) => (
-            <option key={b} value={b}>
-              {b}
-            </option>
-          ))}
-        </select>
+        <input id="inq-budget" name="budget" maxLength={60} defaultValue={v('budget', budget ?? '')} placeholder={t.inquiry.budgetPlaceholder} className="input" />
       </div>
       {compact && (
         <input type="hidden" name="location" value={defaultLocation ?? ''} />
