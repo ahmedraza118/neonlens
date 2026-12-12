@@ -19,7 +19,7 @@ import { buildMetadata } from '@/lib/seo'
 import { firstName, yearsOf } from '@/lib/team'
 import type { Media as MediaDoc, Service } from '@/payload-types'
 
-export const revalidate = 3600
+export const revalidate = 86400
 
 type Props = { params: Promise<{ lang: string; slug: string }> }
 

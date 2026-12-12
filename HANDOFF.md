@@ -124,11 +124,30 @@ Read this whole file before doing anything, then read `AGENTS.md`.
 
 ### Hosting decision
 - **Keep the site on Vercel, with Cloudflare for DNS, R2 and the media CDN.**
-- Moving the whole app to Cloudflare Workers is not practical for free:
-  - Payload's admin exceeds the Workers free size limit.
+- Moving the whole app to Cloudflare Workers is not practical for free (checked 2026-12-12):
+  - The free plan allows 10 ms of CPU per request; our pages and Payload's admin often need a
+    second or more.
   - Payload's image resizing (`sharp`) doesn't run on Workers.
 - Vercel Hobby is officially for non-commercial use. Upgrade to Pro when the business has steady
   clients.
+
+### Vercel CPU limit (Fluid Active CPU)
+- On 2026-12-12 the free plan's CPU time was at 90% (3 h 37 min of 4 h in 30 days), growing about
+  11 minutes a day. Photo-related limits had almost stopped growing after the move to R2.
+- Main causes: every page was rebuilt hourly, and the portfolio, team and booking pages ran on
+  the server at every visit.
+- Fix, live only after the next push:
+  - Pages are rebuilt once a day (`revalidate = 86400`). Saving in the admin still refreshes the
+    whole site at once; saving a booking refreshes the booking page.
+  - Filters (`?service=`, `?type=video`, `?role=`) have their own pre-built pages, chosen in
+    `src/proxy.ts` (`src/lib/filtered-pages.ts`). **Don't read `searchParams` in a page**: it makes
+    that page run on every visit.
+  - The booking form reads the link's choices and works out the first free day in the browser.
+- **Scripts run on this computer write to the live database but can't refresh the site.** After
+  one, push, or press Save on Business & SEO settings in the admin. Otherwise the change can
+  take a day or more to show.
+- [ ] 1–2 days after the push, check Vercel → Usage → Fluid Active CPU: it should be well below 11
+  minutes a day. If it isn't, look next at `/api/pulse` and the admin.
 
 ### Analytics and tools already connected
 - **Google Search Console:** domain property `sc-domain:lumenza.ro`, verified by the DNS TXT

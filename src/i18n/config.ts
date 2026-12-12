@@ -1,3 +1,5 @@
+import { withoutFilter } from '@/lib/filtered-pages'
+
 /**
  * Site languages. Romanian is the main language (the studio works in Bucharest & Ilfov) and lives
  * at the root with Romanian URLs (/servicii/fotograf-nunta). English is prefixed (/en/services/…).
@@ -94,8 +96,8 @@ export function parsePublicPath(pathname: string): { lang: Locale; path: string 
   const match = pathname.match(/^\/([a-z]{2})(?=\/|$)/)
   // Pre-rendering sees the internal rewritten path of Romanian pages (/ro/pricing), not the public one.
   const rest = match && isLocale(match[1]) ? pathname.slice(match[0].length) || '/' : pathname || '/'
-  if (match && isLocale(match[1]) && match[1] !== defaultLocale) return { lang: match[1], path: rest }
-  return { lang: defaultLocale, path: mapSegments(rest, EN_SEGMENTS, EN_SUB_SEGMENTS) }
+  if (match && isLocale(match[1]) && match[1] !== defaultLocale) return { lang: match[1], path: withoutFilter(rest) }
+  return { lang: defaultLocale, path: withoutFilter(mapSegments(rest, EN_SEGMENTS, EN_SUB_SEGMENTS)) }
 }
 
 /** Fills {placeholders} in a dictionary string. */

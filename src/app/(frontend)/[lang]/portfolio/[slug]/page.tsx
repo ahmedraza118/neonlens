@@ -22,7 +22,7 @@ import { galleryItems } from '@/lib/gallery'
 import { formatDate, PROSE } from '@/lib/utils'
 import type { Location, Media as MediaDoc, Service, Testimonial } from '@/payload-types'
 
-export const revalidate = 3600
+export const revalidate = 86400
 
 type Props = { params: Promise<{ lang: string; slug: string }> }
 

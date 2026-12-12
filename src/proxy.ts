@@ -1,12 +1,14 @@
 import { type NextRequest, NextResponse } from 'next/server'
 
 import { defaultLocale, isLocale, isTranslatedInternalSegment, LOCALE_COOKIE, parsePublicPath, withLocale } from '@/i18n/config'
+import { filteredPath } from '@/lib/filtered-pages'
 
 /**
  * Language routing. Pages live under app/(frontend)/[lang] with English folder names:
  *  - /en/...          → English, served as is
  *  - /servicii/...    → Romanian (main language): rewritten internally to /ro/services/...
  *  - /ro/...          → redirected to the Romanian URL without prefix (one address per page)
+ *  - ?service=, ?role= → the pre-built page of that filter (src/lib/filtered-pages.ts)
  *  - /services/...    → old English URLs (before Romanian became the main language): → /en/services/...
  * Visitors who picked English (cookie) are sent to /en/... when they arrive on a Romanian URL from
  * outside the site. Clicks inside the site are left alone: the visitor is choosing that page, and a
@@ -27,7 +29,14 @@ export function proxy(req: NextRequest) {
     return NextResponse.redirect(url, 308)
   }
 
-  if (isLocale(first) && first !== defaultLocale) return NextResponse.next()
+  if (isLocale(first) && first !== defaultLocale) {
+    const path = pathname.slice(first.length + 1) || '/'
+    const target = filteredPath(path, req.nextUrl.searchParams)
+    if (target === path) return NextResponse.next()
+    const url = req.nextUrl.clone()
+    url.pathname = `/${first}${target}`
+    return NextResponse.rewrite(url)
+  }
   if (first === defaultLocale) return redirect(withLocale(pathname.slice(defaultLocale.length + 1) || '/', defaultLocale))
   if (isTranslatedInternalSegment(first)) return redirect(`/en${pathname}`)
 
@@ -41,7 +50,8 @@ export function proxy(req: NextRequest) {
   }
 
   const url = req.nextUrl.clone()
-  url.pathname = `/${defaultLocale}${path === '/' ? '' : path}`
+  const target = filteredPath(path, req.nextUrl.searchParams)
+  url.pathname = `/${defaultLocale}${target === '/' ? '' : target}`
   return NextResponse.rewrite(url)
 }
 

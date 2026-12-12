@@ -18,7 +18,7 @@ import { buildMetadata, localizedPaths } from '@/lib/seo'
 import { formatDate, PROSE } from '@/lib/utils'
 import type { Service } from '@/payload-types'
 
-export const revalidate = 3600
+export const revalidate = 86400
 
 type Props = { params: Promise<{ lang: string; slug: string }> }
 

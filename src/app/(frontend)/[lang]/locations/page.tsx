@@ -10,7 +10,7 @@ import { localeFromParams } from '@/i18n/server'
 import { getLocations, getSettings } from '@/lib/queries'
 import { buildMetadata } from '@/lib/seo'
 
-export const revalidate = 3600
+export const revalidate = 86400
 
 type Props = { params: Promise<{ lang: string }> }
 

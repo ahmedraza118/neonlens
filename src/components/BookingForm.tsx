@@ -5,6 +5,7 @@ import { startTransition, useActionState, useEffect, useRef, useState } from 're
 import { type BookingRequestState, requestBooking } from '@/actions/booking-request'
 import { useI18n } from '@/i18n/client'
 import { fmt as fill } from '@/i18n/config'
+import { type AvailabilityRules, bookingWindow, isDateBookable } from '@/lib/booking-dates'
 import { track } from '@/lib/consent'
 import { pulse } from '@/lib/pulse'
 import { formatDate } from '@/lib/utils'
@@ -13,15 +14,12 @@ import { Calendar } from './Calendar'
 
 type Pkg = { id: string; name: string; hours?: number | null; popular?: boolean | null }
 type Props = {
-  services: Array<{ slug: string; title: string; packages: Pkg[] }>
-  rules: { blockedDates: string[]; blockedWeekdays: number[]; minDate: string; maxDate: string }
-  initialService?: string
-  initialPackage?: string
-  initialDate?: string
+  services: Array<{ slug: string; otherSlug?: string; title: string; packages: Pkg[] }>
+  rules: AvailabilityRules
 }
 
 /** No prices, no payment: a flexible booking request (date optional, email and phone required). */
-export function BookingForm({ services, rules, initialService, initialPackage, initialDate }: Props) {
+export function BookingForm({ services, rules: builtRules }: Props) {
   const [state, action, pending] = useActionState<BookingRequestState, FormData>(requestBooking, { ok: false, message: '' })
   const { lang, t, href } = useI18n()
   // Defaults = what was submitted, so a server-side error never clears the visitor's details.
@@ -30,12 +28,35 @@ export function BookingForm({ services, rules, initialService, initialPackage, i
     'aria-invalid': Boolean(state.errors?.[field]),
     'aria-describedby': state.errors?.[field] ? `b-${field}-error` : undefined,
   })
-  const [serviceSlug, setServiceSlug] = useState(services.find((s) => s.slug === initialService)?.slug ?? '')
+  const [serviceSlug, setServiceSlug] = useState('')
   const service = services.find((s) => s.slug === serviceSlug)
-  const [pkgId, setPkgId] = useState(service?.packages.find((p) => p.id === initialPackage || p.name === initialPackage)?.id ?? '')
-  const [date, setDate] = useState<string | null>(initialDate ?? null)
+  const [pkgId, setPkgId] = useState('')
+  const [date, setDate] = useState<string | null>(null)
   // Only meaningful once a date is picked; with no date the request is flexible anyway.
   const [flexible, setFlexible] = useState(false)
+  const [rules, setRules] = useState(builtRules)
+  const [linkedMonth, setLinkedMonth] = useState('')
+  // The page is pre-built, so the link's choices (?service=, ?package=, ?date=) and today's date are
+  // only known here, right after loading.
+  useEffect(() => {
+    const query = new URLSearchParams(window.location.search)
+    const today = { ...builtRules, ...bookingWindow(builtRules.minNoticeDays, builtRules.bookingWindowDays) }
+    const wanted = query.get('service')
+    const linked = wanted ? services.find((s) => s.slug === wanted || s.otherSlug === wanted) : undefined
+    const wantedPackage = query.get('package')
+    const linkedPackage = linked?.packages.find((p) => p.id === wantedPackage || p.name === wantedPackage)
+    const linkedDate = query.get('date')
+    /* eslint-disable react-hooks/set-state-in-effect -- once, on load */
+    setRules(today)
+    if (linked) setServiceSlug(linked.slug)
+    if (linkedPackage) setPkgId(linkedPackage.id)
+    if (linkedDate && isDateBookable(today, linkedDate)) {
+      setDate(linkedDate)
+      setLinkedMonth(linkedDate.slice(0, 7))
+    }
+    /* eslint-enable react-hooks/set-state-in-effect */
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
   const startedAtRef = useRef<HTMLInputElement>(null)
   const detailsTracked = useRef(false)
   const successRef = useRef<HTMLDivElement>(null)
@@ -128,7 +149,8 @@ export function BookingForm({ services, rules, initialService, initialPackage, i
           <p className="label">{t.book.step3}</p>
           <p className="mb-4 text-sm text-muted">{t.book.dateHint}</p>
           <input type="hidden" name="date" value={date ?? ''} />
-          <Calendar value={date} onChange={chooseDate} {...rules} />
+          {/* key: opens on the month of the link's date, or of today's first free day. */}
+          <Calendar key={`${rules.minDate}-${linkedMonth}`} value={date} onChange={chooseDate} {...rules} />
           <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2">
             <label className="flex items-center gap-2 text-sm">
               <input

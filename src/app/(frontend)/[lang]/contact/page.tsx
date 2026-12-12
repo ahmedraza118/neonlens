@@ -10,7 +10,7 @@ import { getLocations, getServices, getSettings } from '@/lib/queries'
 import { buildMetadata } from '@/lib/seo'
 import { whatsappHref } from '@/lib/utils'
 
-export const revalidate = 3600
+export const revalidate = 86400
 
 type Props = { params: Promise<{ lang: string }> }
 

@@ -39,6 +39,16 @@
       ],
       "port": 3006,
       "autoPort": false
+    },
+    {
+      "name": "neonlens-copy-prod",
+      "runtimeExecutable": "/bin/zsh",
+      "runtimeArgs": [
+        "-c",
+        "export PATH=$HOME/.nvm/versions/node/v22.19.0/bin:$PATH && DATABASE_URL=file:./neonlens-live-copy.db DATABASE_AUTH_TOKEN= PAYLOAD_MIGRATING=true RESEND_API_KEY= TWILIO_ACCOUNT_SID= NOTIFY_WHATSAPP_TO= npm run start -- -p 3007"
+      ],
+      "port": 3007,
+      "autoPort": false
     }
   ]
 }

@@ -9,7 +9,7 @@ import { buildMetadata } from '@/lib/seo'
 import { whatsappHref } from '@/lib/utils'
 import { SOCIAL_LABELS, socialLinks } from '@/lib/site'
 
-export const revalidate = 3600
+export const revalidate = 86400
 
 const PATH = '/links'
 

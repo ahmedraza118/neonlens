@@ -20,7 +20,10 @@ export function releaseToken(bookingId: number | string): string {
 }
 
 /**
- * Called when a client comes back from Stripe with "cancel": frees the date (pending → cancelled)
+ * Not called at the moment: there is no online payment and the booking page is pre-built. If payment
+ * ever returns, call it from a route handler used as Stripe's cancel URL.
+ *
+ * For a client who comes back from Stripe with "cancel": frees the date (pending → cancelled)
  * and expires the Stripe session so it can no longer be paid. Ignores invalid tokens.
  */
 export async function releasePendingBooking(token: string | undefined) {

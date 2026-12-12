@@ -17,7 +17,7 @@ import { SHOW_PRICES } from '@/lib/site'
 import { formatMoney } from '@/lib/utils'
 import type { Project, Service } from '@/payload-types'
 
-export const revalidate = 3600
+export const revalidate = 86400
 
 type Props = { params: Promise<{ lang: string }> }
 

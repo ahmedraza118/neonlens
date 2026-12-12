@@ -1,5 +1,6 @@
 import type { CollectionConfig } from 'payload'
 
+import { bookingRevalidateHooks } from '@/hooks/revalidate'
 import { isAdmin } from '@/lib/access'
 
 export const Bookings: CollectionConfig = {
@@ -12,6 +13,7 @@ export const Bookings: CollectionConfig = {
   },
   access: { read: isAdmin, create: isAdmin, update: isAdmin, delete: isAdmin },
   defaultSort: '-createdAt',
+  hooks: bookingRevalidateHooks,
   fields: [
     {
       name: 'status',

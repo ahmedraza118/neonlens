@@ -3,19 +3,20 @@ import type { Metadata } from 'next'
 import { BookingForm } from '@/components/BookingForm'
 import { Breadcrumbs } from '@/components/Breadcrumbs'
 import { Stars } from '@/components/Cards'
-import { fmt } from '@/i18n/config'
+import { fmt, otherLocale } from '@/i18n/config'
 import { localeFromParams } from '@/i18n/server'
-import { getAvailabilityRules, isDateBookable } from '@/lib/availability'
-import { releasePendingBooking } from '@/lib/bookings'
-import { getService, getServices, getSettings, getTestimonials } from '@/lib/queries'
+import { getAvailabilityRules } from '@/lib/availability'
+import { getServices, getSettings, getTestimonials } from '@/lib/queries'
 import { buildMetadata } from '@/lib/seo'
 import { whatsappHref } from '@/lib/utils'
 
-export const dynamic = 'force-dynamic'
+// Pre-built: BookingForm reads ?service=, ?package= and ?date= in the browser. Changes to bookings
+// or availability in the admin rebuild it at once (src/hooks/revalidate.ts).
+export const revalidate = 86400
 
-type Props = { params: Promise<{ lang: string }>; searchParams: Promise<{ service?: string; package?: string; cancelled?: string; date?: string }> }
+type Props = { params: Promise<{ lang: string }> }
 
-export async function generateMetadata({ params }: Pick<Props, 'params'>): Promise<Metadata> {
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { lang, t } = await localeFromParams(params)
   return buildMetadata({
     title: t.book.metaTitle,
@@ -25,26 +26,23 @@ export async function generateMetadata({ params }: Pick<Props, 'params'>): Promi
   })
 }
 
-export default async function BookPage({ params: routeParams, searchParams }: Props) {
-  const { t } = await localeFromParams(routeParams)
-  const params = await searchParams
-  // Back from Stripe with "cancel": free the date this client was holding before showing the calendar.
-  if (params.cancelled) await releasePendingBooking(params.cancelled)
-  const [settings, services, rules, testimonials] = await Promise.all([
+export default async function BookPage({ params }: Props) {
+  const { lang, t } = await localeFromParams(params)
+  const [settings, services, otherServices, rules, testimonials] = await Promise.all([
     getSettings(),
     getServices(),
+    // The slug in the URL may be the other language's, after using the language switcher.
+    getServices(otherLocale(lang)),
     getAvailabilityRules(),
     getTestimonials({ featured: true }),
-    // The slug in the URL may be the other language's, after using the language switcher.
   ])
-  // The list already has every service; the slug lookup is only needed for a link in the other language.
-  const chosenService = params.service ? (services.find((s) => s.slug === params.service) ?? (await getService(params.service))) : null
   const review = testimonials[0]
   const whatsapp = whatsappHref(settings.whatsapp, t.book.whatsappText)
   const googleRating = settings.googleRating?.value && settings.googleRating?.count ? settings.googleRating : null
   // Every service can be requested; package names and hours only (prices are never sent to the page).
   const bookable = services.map((s) => ({
     slug: s.slug!,
+    otherSlug: otherServices.find((o) => o.id === s.id)?.slug ?? undefined,
     title: s.title,
     packages: (s.packages ?? []).map((p, i) => ({ id: p.id ?? String(i), name: p.name, hours: p.hours, popular: p.popular })),
   }))
@@ -56,15 +54,8 @@ export default async function BookPage({ params: routeParams, searchParams }: Pr
         <p className="eyebrow mb-3">{t.book.eyebrow}</p>
         <h1 className="text-4xl font-bold sm:text-5xl">{t.book.title}</h1>
         <p className="mt-4 text-lg text-muted">{t.book.intro}</p>
-        {params.cancelled && <p role="status" className="mt-4 rounded-xl border border-accent/40 bg-accent/10 p-4 text-sm">{t.book.cancelled}</p>}
       </div>
-      <BookingForm
-        services={bookable}
-        rules={rules}
-        initialService={chosenService?.slug ?? undefined}
-        initialPackage={params.package}
-        initialDate={params.date && isDateBookable(rules, params.date) ? params.date : undefined}
-      />
+      <BookingForm services={bookable} rules={rules} />
       {/* Reassurance for visitors close to paying, and a way out that is not "leave the site". */}
       <div className="mt-12 grid gap-6 md:grid-cols-2">
         {(review || googleRating) && (
