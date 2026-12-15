@@ -294,3 +294,82 @@ business across many sites; (c) reviews and mentions on third-party sites.
   - Decide on the euro budget menu in the form.
   - Send real winter photos (post cover, then publish post 6) and replace the other placeholders.
   - Confirm the team name and slug. Create the Apple Business Connect and directory accounts.
+
+**2026-12-13 (daily run, morning)**
+- **Google indexing:** none accepted. EN product failed on the first try ("Oops! Something went wrong"), so the run stopped there. Yesterday's 9 requests were also made in the morning; a later start may help.
+  - Yesterday's requests are working: `/en`, `/en/book` and `/despre-noi` are now indexed.
+  - Not indexed yet: EN product (unknown to Google), EN brand video (discovered), `/en/about` (old "page with redirect" result from Nov 17).
+- **Bing:** `/contact`, `/en/contact`, `/rezervare`, `/en/book`, `/confidentialitate` and `/en/privacy` sent with IndexNow (200 OK), because the 12 Dec evening deploys changed the forms and the privacy text.
+- **Search Console, last 7 days vs the 7 before:** 0 clicks (0), 90 impressions (0), average position 59.4 (no data before). Yesterday's 7-day reading was 59 impressions, position 59.8.
+  - Queries: "fotograf evenimente corporate" 12 impressions, position 78.8; "fotograf produse bucuresti" 7, position 68.6; "lumenza" 6, position 6 (was 7).
+  - Pages: `/` 19 impressions, position 24.4; RO corporate 14, position 73.7. Old www, pricing and wedding URLs still appear.
+  - Indexing report: still "Processing data", no counts. Sitemap: Success, read Dec 12, 72 pages. No manual actions or security issues.
+- **Business Profile:** 1 review, 5.0, no new ones. The reply to it is posted. No pending edits shown. Questions were not checked.
+- **Live checks:** all passed. The euro budget menu is gone; the form now has an optional free-text budget field.
+- **Next Google requests, in order:**
+  1. EN product, then EN brand video
+  2. `/en/about`
+  3. RO posts: `cat-costa-fotograf-aniversare-petrecere-bucuresti`, `brief-video-prezentare-firma-bucuresti`, `checklist-fotografie-produs-magazin-online`
+  4. The EN versions of the 4 rewritten posts
+  5. Recheck EN christening, family, restaurant and corporate (requested 12 Dec)
+- **Growth idea: free Cylex listing** (https://www.cylex.ro/, "Înregistrare"). Draft, not submitted:
+  - Name: Lumenza. Phone: 0757 097 435. Website: https://lumenza.ro/. Hours: every day 08:00–22:00. Category: Fotograf / Servicii foto-video. Area: București and Ilfov.
+  - Text: "Lumenza este un studio foto-video din București. Facem ședințe foto de familie, cuplu și portret, ședințe foto în oraș pentru localnici și turiști, fotografii la aniversări și botezuri, evenimente corporate și culturale, fotografie pentru restaurante, hoteluri și produse, plus video de prezentare pentru firme. Lucrăm în București și Ilfov, în română și engleză, în fiecare zi între 8:00 și 22:00. Trimite o cerere de rezervare pe https://lumenza.ro/rezervare."
+- **Open owner actions:**
+  - Create the Cylex listing; ask 2 past clients for a review.
+  - Publish the winter Business Profile post (draft under 12 Dec), if not done yet.
+  - Send real winter photos (post cover, then publish post 6) and replace the other placeholders.
+  - Confirm the team name and slug. Create the Apple Business Connect account.
+
+**2026-12-14 (daily run, morning)**
+- **Google indexing requested (13 accepted):**
+  - EN product, EN brand video, `/en/about`, `/en/contact`.
+  - `/portofoliu` and `/en/portfolio`. Google's copy of `/portofoliu` was from Nov 19, when the page still had a "noindex" tag. The live pages no longer have it.
+  - RO posts: `cat-costa-fotograf-aniversare-petrecere-bucuresti`, `brief-video-prezentare-firma-bucuresti`, `checklist-fotografie-produs-magazin-online`.
+  - EN posts: `photoshoot-cost-bucharest`, `birthday-party-photographer-cost-bucharest`, `how-to-brief-company-video-bucharest`, `product-photography-checklist-bucharest`.
+  - Failed: `/zone/bucuresti` ("Quota Exceeded"), so the run stopped there.
+  - Now indexed: EN family, `/en/vacation-photographer-bucharest`, `/fotograf-vacanta-bucuresti`.
+  - Requested 12 Dec, still not indexed: EN christening, restaurant and corporate. Wait, do not request again yet.
+- **Bing:** skipped; no new commits or sitemap changes since yesterday's submission.
+- **Search Console, last 7 days vs the 7 before:** 0 clicks (0), 130 impressions (0), average position 59.4 (no data before). Yesterday's 7-day reading was 90 impressions, position 59.4.
+  - Queries: "fotograf evenimente corporate" 13 impressions, position 79.2; "lumenza" 10, position 4.9 (was 6); "fotograf produse bucuresti" 9, position 67; "sedinta foto" 9, position 92.9; "event photography" 4, position 21.8.
+  - Pages: RO product 24 impressions, position 69.6; `/` 23, position 23.8; RO corporate 15, position 74.4. The old wedding page still gets 15; it redirects.
+  - **Indexing report (first counts, data from Dec 11):** 79 indexed, 88 not indexed. Both counts include old www addresses.
+    - Reasons: noindex 36, alternate page with canonical 28, redirect 20, crawled but not indexed 4.
+    - The noindex ones are old wedding pages, service × area pages (noindex on purpose), the client area, and the old portfolio copies above.
+    - Of the 4 crawled ones, `/en`, `/en/book` and `/despre-noi` were already seen as indexed on 13 Dec; the fourth is the old www RSS feed.
+  - Sitemap: Success, read Dec 13, 72 pages. All 72 return 200 and none has a noindex tag. No manual actions or security issues.
+- **Business Profile:** 1 review, 5.0, no new ones, already replied. No pending edits shown. Questions were not checked.
+- **Live checks:** all passed (200s, title, no prices).
+- **Next Google requests, in order:**
+  1. `/zone/bucuresti`
+  2. `/en/services`
+  3. `/en/locations/bucharest`
+  4. `/en/blog/best-photoshoot-locations-bucharest-ilfov`
+  5. Recheck EN christening, restaurant and corporate, then today's 13
+  6. Inspect the other area pages (RO and EN), `/en/faq`, `/en/team` and `/en/blog`; request those not indexed
+- **Growth idea: review request to past clients.** Draft, not sent. Send it to every past client, not only the happiest ones, and offer nothing in return (Google's rules).
+  - RO: "Bună, [nume]! Îți mulțumim că ai ales Lumenza pentru [ședința foto / eveniment]. Ne-ar ajuta mult dacă ai scrie câteva cuvinte pe Google despre cum a fost: ce am fotografiat, unde și cum ți s-a părut experiența. Durează un minut: https://g.page/r/CRz8tTDc9rfdEAE/review. Mulțumim din suflet! Echipa Lumenza"
+  - EN: "Hi [name]! Thank you for choosing Lumenza for your [photoshoot / event]. It would help us a lot if you wrote a few words on Google about how it went: what we photographed, where, and how you found the experience. It takes a minute: https://g.page/r/CRz8tTDc9rfdEAE/review. Thank you so much! The Lumenza team"
+- **Open owner actions:**
+  - Send the review request to at least 2 past clients.
+  - Create the Cylex listing (text under 13 Dec) and publish the winter Business Profile post (text under 12 Dec), if not done yet.
+  - Send real winter photos (post cover, then publish post 6 before Christmas) and replace the other placeholders.
+  - Confirm the team name and slug. Create the Apple Business Connect account.
+
+**2026-12-15 (daily run, morning)**
+- **Google indexing:** none accepted. `/zone/bucuresti` (confirmed at the top, "URL is not on Google", unknown to Google) got "Quota Exceeded" on the first try, so the run stopped. Yesterday's 13 requests seem to still count; the quota looks like a rolling 24 hours.
+- **Bing:** skipped; no new commits and no CMS changes logged since the last submission.
+- **Search Console:** the data has not refreshed since yesterday. 0 clicks, 130 impressions, average position 59.4 (7 days; 0 the 7 before). Same top queries: "fotograf evenimente corporate" 13 impressions, position 79.2; "lumenza" 10, position 4.9. Indexing: 79 indexed, 88 not indexed, same 4 reasons. No manual actions.
+- **Business Profile:** 1 review, 5.0, already replied; no new reviews. New: Google changed the chat options by itself and now lists a WhatsApp link (`wa.me/40757097435`) next to SMS. Questions were not checked.
+- **Live checks:** all passed (200s, title "Lumenza: fotograf și videograf în București", no prices on /, /en, /rezervare, /servicii).
+- **Next Google requests, in order (start later in the day, after 24 h from yesterday's requests):** unchanged from 14 Dec: `/zone/bucuresti`, `/en/services`, `/en/locations/bucharest`, `/en/blog/best-photoshoot-locations-bucharest-ilfov`, then the rechecks and the other area pages.
+- **Growth idea: blog post for the top query.** "fotograf evenimente corporate" is the query with the most impressions, and December is party season. Draft topic, not written:
+  - RO: "Fotograf pentru petrecerea de Crăciun a firmei în București: ce să pregătești" (`/blog/fotograf-petrecere-craciun-firma-bucuresti`). Sections: when to book; a shot list (team photo early, before the room gets busy; speeches; awards; candid moments; decor and branding); light in restaurants and hotel ballrooms; photos for LinkedIn and the internal newsletter the next day; how to send a booking request. Link to the RO corporate page and `/rezervare`.
+  - EN: "Company Christmas party photographer in Bucharest: a planning checklist" (`/en/blog/company-christmas-party-photographer-bucharest`), same outline.
+  - Use real photos from a past corporate event only. Needs to go live this week to be useful before Christmas.
+- **Open owner actions:**
+  - Check the WhatsApp link Google added to the profile; keep it only if that number is on WhatsApp.
+  - Send the review request (text under 14 Dec) to at least 2 past clients.
+  - Create the Cylex listing (text under 13 Dec) and publish the winter Business Profile post (text under 12 Dec), if not done yet.
+  - Say yes or no to the corporate Christmas party post; send real winter photos for post 6.
